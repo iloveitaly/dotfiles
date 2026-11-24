@@ -92,7 +92,6 @@ if OS.mac?
     brew "kitty" # yet another terminal
     brew "gmailctl" # gmail filter configuration as code
     brew "cleanshot" # best screenshot tool, not sure if it's better than dropbox capture
-    brew "google-cloud-sdk" # cli tools for google cloud
     brew "certbot"
     brew "git-credential-manager"
     brew "proxychains-ng"
