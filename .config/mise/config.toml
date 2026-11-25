@@ -86,6 +86,14 @@ zig        = { version = "latest", minimum_release_age = "1mo" }
 
 "github:tbillington/kondo" = "latest"
 hunk = "latest"
+"npm:wrangler" = "latest"
+# cf 1.0 is currently published as -rc.* prereleases; without this mise resolves 0.15.0
+"npm:cf" = { version = "latest", prerelease = true }
+"npm:hostile" = "latest"
+# yalc only publishes 1.0.0-pre.* prereleases
+"npm:yalc" = { version = "latest", prerelease = true }
+"npm:@bufferapp/cli" = "latest"
+"npm:@todoist/cli" = "latest"
 
 # Amazon Linux ships an older glibc than atuin's GNU release requires. Use its
 # statically linked musl asset on Linux, while GitHub's normal asset selection

@@ -71,19 +71,6 @@ memory_limit=1024M
 # xdebug.client_port = 9000
 " >$(asdf where php)/conf.d/php.ini
 
-####################
-# Global Node Tools#
-####################
-
-# node
-# remember to use `npx npkill` to remove unneeded `node_modules` folders
-# tried bun + pnpm, but they do not have as good support by mise, it's easier to use npm for tooling
-pnpm install -g hostile
-pnpm install -g wrangler@latest
-pnpm install -g yalc
-pnpm install -g @bufferapp/cli
-pnpm install -g @doist/todoist-cli
-
 # Install and configure AI agents, skills, and MCP servers.
 "$(dirname "$0")/agents.sh"
 
