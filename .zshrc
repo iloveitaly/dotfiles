@@ -288,19 +288,24 @@ zle -N custom-backward-kill-word
 bindkey '\e^W' custom-backward-kill-word
 
 # ===============================
-# Directory-aware Autocomplete History
+# Atuin-backed autosuggest (workspace-first, global fallback)
 # https://github.com/atuinsh/atuin/issues/1618
 # ===============================
 
-# Add --cwd flag to have auto-workspace-detection active
-_zsh_autosuggest_strategy_atuin_auto() {
-    suggestion=$(atuin search --cwd . --cmd-only --limit 1 --search-mode prefix -- "$1")
+# Pass --filter-mode explicitly so autosuggest doesn't inherit filter_mode from ~/.config/atuin/config.toml.
+_zsh_autosuggest_strategy_atuin_workspace() {
+  (( $+commands[atuin] )) || return
+  typeset -g suggestion
+  suggestion=$(atuin search --cmd-only --limit 1 --filter-mode workspace --search-mode prefix -- "$1" 2>/dev/null)
 }
 
 _zsh_autosuggest_strategy_atuin_global() {
-    suggestion=$(atuin search --cmd-only --limit 1 --search-mode prefix -- "$1")
+  (( $+commands[atuin] )) || return
+  typeset -g suggestion
+  suggestion=$(atuin search --cmd-only --limit 1 --filter-mode global --search-mode prefix -- "$1" 2>/dev/null)
 }
 
-export ZSH_AUTOSUGGEST_STRATEGY=(atuin_auto atuin_global)
+# Tried in order: prefer current git repo/workspace history, fall back to global history if no match.
+ZSH_AUTOSUGGEST_STRATEGY=(atuin_workspace atuin_global)
 # autocomplete on completions as well
-# export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# ZSH_AUTOSUGGEST_STRATEGY=(history completion)
