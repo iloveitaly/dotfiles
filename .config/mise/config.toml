@@ -46,6 +46,7 @@ tealdeer = "latest"
 # git & github
 lazygit = "latest"
 gh = "latest"
+"github:nickgerace/gfold" = "latest"
 
 # containers
 lazydocker = "latest"

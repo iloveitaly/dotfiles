@@ -1918,6 +1918,77 @@ checksum = "sha256:5818cd8b3cb32c14f96c70122a0d188cf67a2ccc8f501c9be4151b412b8be
 url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_windows_x86_64.zip"
 url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422573"
 
+[[tools."github:nickgerace/gfold"]]
+version = "2026.9.0"
+backend = "github:nickgerace/gfold"
+specifiers = ["latest"]
+
+[tools."github:nickgerace/gfold"."platforms.linux-arm64"]
+checksum = "sha256:6e5e9422608bb1b8508ad202c9e3533931767e3a76b323f93e843a835d88eb56"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-gnu-aarch64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557867759"
+
+[tools."github:nickgerace/gfold"."platforms.linux-arm64-musl"]
+checksum = "sha256:1387d1f5d86a2cd2dcfd56554ef043f39499755c513a6a9133e64ac9275a4853"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-musl-aarch64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557869345"
+
+[tools."github:nickgerace/gfold"."platforms.linux-x64"]
+checksum = "sha256:d16fcd7dd3970632b7d750133090f2b468d92a68dbc2c8e7393255e932f7728d"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-gnu-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557867869"
+
+[tools."github:nickgerace/gfold"."platforms.linux-x64-baseline"]
+checksum = "sha256:d16fcd7dd3970632b7d750133090f2b468d92a68dbc2c8e7393255e932f7728d"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-gnu-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557867869"
+
+[tools."github:nickgerace/gfold"."platforms.linux-x64-musl"]
+checksum = "sha256:50a79c68b3b6a86ef7fb432d2351b7f26fc833d7aa4fdfb557013a9f6a505f1a"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-musl-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557869167"
+
+[tools."github:nickgerace/gfold"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:50a79c68b3b6a86ef7fb432d2351b7f26fc833d7aa4fdfb557013a9f6a505f1a"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-linux-musl-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557869167"
+
+[tools."github:nickgerace/gfold"."platforms.macos-arm64"]
+checksum = "sha256:141904919a7603044f44d907ee94c08e5c78ec744a8e75051c40d2e160db42e6"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-darwin-aarch64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557868473"
+
+[tools."github:nickgerace/gfold"."platforms.macos-x64"]
+checksum = "sha256:763c246a5eb9523851a4cd5f7fe453f872f7b4bd392800680ccbf1420ac2ea9b"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-darwin-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557870137"
+
+[tools."github:nickgerace/gfold"."platforms.macos-x64-baseline"]
+checksum = "sha256:763c246a5eb9523851a4cd5f7fe453f872f7b4bd392800680ccbf1420ac2ea9b"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-darwin-x86-64"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557870137"
+
+[tools."github:nickgerace/gfold"."platforms.windows-x64"]
+checksum = "sha256:68cb70476fb1c75cf906e42656e501bb5122c638299f3a7c5cac202449653937"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-windows-x86-64.exe"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557869615"
+
+[tools."github:nickgerace/gfold"."platforms.windows-x64-baseline"]
+checksum = "sha256:68cb70476fb1c75cf906e42656e501bb5122c638299f3a7c5cac202449653937"
+checksum_source = "mise-versions"
+url = "https://github.com/nickgerace/gfold/releases/download/2026.9.0/gfold-windows-x86-64.exe"
+url_api = "https://api.github.com/repos/nickgerace/gfold/releases/assets/557869615"
+
 [[tools."github:nnnkkk7/lazyactions"]]
 version = "0.0.13"
 backend = "github:nnnkkk7/lazyactions"
