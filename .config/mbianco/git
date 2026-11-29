@@ -790,3 +790,64 @@ hunk-stack() {
 
   hunk diff --watch --transparent-bg "$target" "$@"
 }
+
+# Search local git repositories via cached `gfold -d json` output.
+# Usage: find-git-repo [-r|--refresh] [keyword]
+find-git-repo() {
+  emulate -L zsh
+  setopt pipefail
+
+  local gfold_bin="${HOME}/.local/bin/gfold"
+  local cache_file="${XDG_CACHE_HOME:-$HOME/.cache}/gfold/repos.json"
+  local cache_days=14
+  local force_refresh=0
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      -r|--refresh)
+        force_refresh=1
+        shift
+        ;;
+      --)
+        shift
+        break
+        ;;
+      -*)
+        print -u2 "Usage: find-git-repo [-r|--refresh] [keyword]"
+        return 1
+        ;;
+      *)
+        break
+        ;;
+    esac
+  done
+
+  local query="${1:-}"
+
+  if (( force_refresh )) || [[ ! -s "$cache_file" || -z "$(command find "$cache_file" -mtime -"$cache_days" 2>/dev/null)" ]]; then
+    if [[ ! -x "$gfold_bin" ]]; then
+      print -u2 "find-git-repo: $gfold_bin not found or not executable"
+      return 1
+    fi
+
+    mkdir -p "${cache_file:h}" || return 1
+    local tmp_file="${cache_file}.tmp.$$"
+
+    print -u2 "find-git-repo: refreshing cache ($cache_file)..."
+    if "$gfold_bin" -qqq -d json > "$tmp_file" && [[ -s "$tmp_file" ]]; then
+      mv -f "$tmp_file" "$cache_file"
+    else
+      rm -f "$tmp_file"
+      print -u2 "find-git-repo: failed to refresh cache"
+      return 1
+    fi
+  fi
+
+  if [[ -n "$query" ]]; then
+    jq --arg q "$query" \
+      'map(select(.name | ascii_downcase | contains($q | ascii_downcase)))' \
+      "$cache_file"
+  else
+    jq '.' "$cache_file"
+  fi
+}
