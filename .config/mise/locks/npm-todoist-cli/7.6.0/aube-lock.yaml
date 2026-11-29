@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 7.5.0
-        version: 7.5.0(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 7.6.0
+        version: 7.6.0(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -235,8 +235,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@todoist/cli-core@2.0.2':
-    resolution: {integrity: sha512-3lN3KUxBPKKVEj9qiXfo8GjnQqhp5qYHNsUM1F3yeIiLDDaoX+R9pkKJRaol7Ca/mns/sttn51POyhbT/bo/YA==}
+  '@todoist/cli-core@2.0.3':
+    resolution: {integrity: sha512-i8d7c9xurigZ8Zn1jRsuyqSoxhCM5tWG7TJcQR/TM3d4g2ClIECX6EcH7NYDZAKJWg20p9tsreVwJ8qE3p/xhw==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       commander: '>=14'
@@ -262,13 +262,13 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@7.5.0':
-    resolution: {integrity: sha512-mgLeBfLeYTM3fHIfDDtQRr/9vbj9yzVrK40HbH/mJZmPRf+8q30W7x6PiVmgcHe+symqmSsIE0KCZDzt06L3TQ==}
+  '@todoist/cli@7.6.0':
+    resolution: {integrity: sha512-15+lo1dzePmWD8Nsw7Ry9KUk+Kcsr7IuG7lV+rp8SI1tXJ83GVghKLdLPlUsySCHu0XF6zGBt+K+WRyekAxYCA==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
-  '@todoist/sdk@24.1.3':
-    resolution: {integrity: sha512-52pjGvpIp2Jr9FMskDrDlDVOUVDpuHM4Z0ur9QxbQrotN+RT8nIEnttY2zYvedFrbdzPa7VdcYILNFda8CMvAw==}
+  '@todoist/sdk@24.1.4':
+    resolution: {integrity: sha512-YllTYEB3BkgEVYo4VPhAciL1felVTEcLptIX/C1yfMB9HZQnDXw2FJzBDI9bEWhL/bf8YA9fqdp/9sJY7ZmNOQ==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       type-fest: ^4.12.0 || ^5.5.0
@@ -645,8 +645,8 @@ packages:
     resolution: {integrity: sha512-S48WzZW777zhNIrn7gxOlISNAqi9ZC/uQFnRdbeIHhZhCA6UqpkOT8T1G7BvfdgP4Er8gF4sUbaS0i7QvIfCWw==}
     engines: {node: '>=8'}
 
-  oauth4webapi@3.8.8:
-    resolution: {integrity: sha512-8N28E+a/oxfXWBgOMt+ZP/JUf/XR+IFbvkAEPP3gznXOMv9BpAAwiIj0TFNz3tGTPc0ZQ8zmWBNgN1nAys0gng==}
+  oauth4webapi@3.8.9:
+    resolution: {integrity: sha512-gyn4jpaxyYFm1epl3mwqc1sFShLjT9eq/63JW+Nvk286Lz6FC72pVv/SyhJHxo+sQiHEcjIHs4TtFKX/+Md07A==}
 
   object-assign@4.1.1:
     resolution: {integrity: sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==}
@@ -1245,7 +1245,7 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@todoist/cli-core@2.0.2(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.2.1)(oauth4webapi@3.8.8)(open@11.0.4)(zod@4.6.7)':
+  '@todoist/cli-core@2.0.3(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.2.1)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)':
     dependencies:
       chalk: 6.0.1
       yocto-spinner: 1.2.2
@@ -1254,22 +1254,22 @@ snapshots:
       commander: 15.1.0
       marked: 18.2.1
       marked-terminal-renderer: 2.2.0(supports-color@10.2.2)
-      oauth4webapi: 3.8.8
+      oauth4webapi: 3.8.9
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@7.5.0(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@7.6.0(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.2
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)
-      '@todoist/cli-core': 2.0.2(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.2.1)(oauth4webapi@3.8.8)(open@11.0.4)(zod@4.6.7)
-      '@todoist/sdk': 24.1.3(type-fest@5.10.0)
+      '@todoist/cli-core': 2.0.3(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.2.1)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)
+      '@todoist/sdk': 24.1.4(type-fest@5.10.0)
       chalk: 6.0.1
       commander: 15.1.0
       date-fns: 4.4.0
       marked: 18.2.1
       marked-terminal-renderer: 2.2.0(supports-color@10.2.2)
-      oauth4webapi: 3.8.8
+      oauth4webapi: 3.8.9
       open: 11.0.4
       zod: 4.6.7
     transitivePeerDependencies:
@@ -1277,7 +1277,7 @@ snapshots:
       - type-fest
       - vitest
 
-  '@todoist/sdk@24.1.3(type-fest@5.10.0)':
+  '@todoist/sdk@24.1.4(type-fest@5.10.0)':
     dependencies:
       '@doist/sdk-kmp': 0.6.0
       camelcase: 6.3.0
@@ -1664,7 +1664,7 @@ snapshots:
     dependencies:
       path-key: 3.1.1
 
-  oauth4webapi@3.8.8: {}
+  oauth4webapi@3.8.9: {}
 
   object-assign@4.1.1: {}
 
