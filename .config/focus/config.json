@@ -9,11 +9,14 @@
       "task": "/Users/mike/.config/focus/block_urls.sh",
       "schedule": "0 */15 * * * *"
     },
-    // {
-    //   "task": "/Users/mike/.config/focus/claude_keepalive.sh",
-    //   // every 4 hours
-    //   "schedule": "0 */4 * * *"
-    // }
+//     # must run as non-root user!
+// # su - mike -c "~/.time-machine-includes.sh"
+
+    {
+      "task": "/Users/mike/.config/focus/ai_keepalive.sh",
+      // every hour
+      "schedule": "0 0 * * * *"
+    }
   ],
   "pause_limit": 5,
   "schedule": [
@@ -52,7 +55,9 @@
         "https://www.google.com/search?q=vxus",
         "https://www.google.com/search?q=vteb",
         // I want to look at individual repos
-        "https://www.linkedin.com/feed/"
+        "https://www.linkedin.com/feed/",
+        "https://www.linkedin.com/notifications",
+        "https://www.linkedin.com/notifications/"
       ],
       "block_apps": ["Spotify", "Podcasts"]
     },
@@ -69,7 +74,6 @@
         "feedbin.com",
         "youtube.com",
         "my.lunchmoney.com",
-        "mail.google.com",
         "news.ycombinator.com",
 
         "instacart.com",
@@ -169,15 +173,15 @@
         "https://www.google.com/search?q=vxus",
         "https://www.google.com/search?q=vteb",
         "https://github.com/iloveitaly",
-        "https://www.linkedin.com/feed/"
+        "https://www.linkedin.com/feed/",
+        "https://www.linkedin.com/notifications",
+        "https://www.linkedin.com/notifications/"
       ]
     },
     // {
     //   "name": "Research",
     //   "description": "Reading blogs, listening to podcasts, etc.",
     //   "block_hosts": [
-    //     "mail.google.com",
-
     //     "airbnb.com",
     //     "my.lunchmoney.app",
     //     "investor.vanguard.com",
@@ -196,7 +200,6 @@
     //   "block_apps": [
     //     "Texts",
     //     "Superhuman",
-    //     "Gmail",
     //     "Messages",
     //     "Slack",
     //     "Discord"
