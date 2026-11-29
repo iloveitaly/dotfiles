@@ -19,7 +19,6 @@ lnav = "latest"
 "fd" = "latest"
 "github:gitleaks/gitleaks" = "latest"
 "github:iloveitaly/richclip" = "latest"
-"github:googleworkspace/cli" = "latest" # gws
 "1password-cli" = "latest"
 fzf = "latest"
 yazi = "latest"
