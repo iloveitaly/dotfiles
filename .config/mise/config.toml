@@ -29,7 +29,6 @@ qdns = "latest" # q is a modern dns tool
 "aqua:dandavison/delta" = "latest"
 # macOS release binaries are not published yet: https://github.com/eza-community/eza/issues/228
 "github:eza-community/eza" = "latest"
-azure-cli = "latest"
 gcloud = "latest"
 opentofu = "latest"
 "pypi:aiautocommit" = "latest"
