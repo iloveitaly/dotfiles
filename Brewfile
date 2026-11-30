@@ -262,7 +262,6 @@ if OS.mac?
     brew "px"
     brew "sslscan"
     brew "odiff"
-    brew "asmvik/formulae/yabai"
 
     # homerow
 
