@@ -73,13 +73,13 @@ export RIPGREP_CONFIG_PATH=$HOME/.ripgreprc
 # - ctrl-{u,d} scroll the preview
 # - ctrl-o opens the file in cursor
 # - ctrl-y copies the current line to the clipboard
-# - alt-y copies marked lines to the clipboard (no-op when nothing is marked)
+# - alt-y copies marked lines to the clipboard
 # - ctrl-alt-y copies every match to the clipboard
 # - ctrl-e opens the file in a CLI editorb
 export FZF_DEFAULT_OPTS="\
 --bind='ctrl-y:execute-silent(pbcopy <<< {})' \
---bind='alt-y:execute-silent(if [ \"\$FZF_SELECT_COUNT\" -gt 0 ]; then pbcopy < {+f}; fi)' \
---bind='ctrl-alt-y:execute-silent(if [ \"\$FZF_MATCH_COUNT\" -gt 0 ]; then pbcopy < {*f}; fi)' \
+--bind='alt-y:execute-silent(pbcopy < {+f})' \
+--bind='ctrl-alt-y:execute-silent(pbcopy < {*f})' \
 --bind='ctrl-u:preview-half-page-up' \
 --bind='ctrl-d:preview-half-page-down' \
 --bind='ctrl-o:execute-silent(open-in-editor --editor cursor -- {})' \
