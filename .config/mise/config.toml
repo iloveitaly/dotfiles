@@ -77,7 +77,7 @@ bun        = { version = "latest", minimum_release_age = "1mo" }
 nodejs     = { version = "22",     minimum_release_age = "1mo" }
 erlang     = { version = "28",     minimum_release_age = "1mo" }
 elixir     = { version = "1",      minimum_release_age = "1mo" }
-python     = { version = "3.14", minimum_release_age = "1mo" }
+python     = { version = "3.15", minimum_release_age = "1mo" }
 ruby       = { version = "3",      minimum_release_age = "1mo" }
 rust       = { version = "latest", minimum_release_age = "1mo" }
 golang     = { version = "latest", minimum_release_age = "1mo" }
@@ -93,6 +93,7 @@ hunk = "latest"
 "npm:yalc" = { version = "latest", prerelease = true }
 "npm:@bufferapp/cli" = "latest"
 "npm:@todoist/cli" = "latest"
+"npm:chrome-devtools-mcp" = "latest"
 
 # Amazon Linux ships an older glibc than atuin's GNU release requires. Use its
 # statically linked musl asset on Linux, while GitHub's normal asset selection
