@@ -1,4 +1,5 @@
 .git/
+/.gitignore
 install/
 omarchy/
 osx.sh
@@ -6,6 +7,7 @@ Justfile
 Brewfile
 Brewfile.lock.json
 brew.sh
+agents.sh
 TODO
 backup.sh
 bootstrap.sh
@@ -24,3 +26,10 @@ metadata.json
 AGENTS.md
 pty.plist
 tmux.plist
+/.cursor
+/.gemini
+/.grok
+/.config/opencode
+/.agents
+/.codex
+/opencode.json
