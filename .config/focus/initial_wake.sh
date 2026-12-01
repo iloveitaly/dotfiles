@@ -107,18 +107,10 @@ quit_and_reopen_app "iMCP" || true
 
 # there can be some lingering chrome mcp processes hanging around
 
-# prompt user for context on what's left in the browser tabs
-dialogResult=$(
-  osascript <<EOT
-set dialogResult to display dialog "What were you working on yesterday?" buttons {"OK"} default button "OK" giving up after 300 default answer ""
-return text returned of dialogResult
-EOT
-)
-
 # cleanup browser tabs
 echo "Cleaning workspace..."
 export UV_LOCK_TIMEOUT=3
-uvx clean-workspace@latest --tab-description "$dialogResult"
+uvx clean-workspace@latest
 
 echo "Cleaning cache..."
 # `uv cache clean` ignores UV_LOCK_TIMEOUT and waits out a lock left by the uvx above.
