@@ -33,7 +33,7 @@ sync:
 
     # install hub config to ~/.gitconfig, then inject macOS auth include
     cp .config/git/config ~/.gitconfig
-    uvx lineinfile@latest add --bof "[include] path = ./.config/git/auth-macos" ~/.gitconfig
+    lineinfile add --bof "[include] path = ./.config/git/auth-macos" ~/.gitconfig
 
 [macos]
 watch:

@@ -10,7 +10,7 @@ export PATH="$HOME/.local/bin:/sbin:/usr/sbin:/opt/homebrew/bin:$PATH"
 
 eval "$(~/.local/bin/mise activate)"
 
-npx hostile load ~/.config/distracting_sites.txt
+hostile load ~/.config/distracting_sites.txt
 
 source ~/.config/focus/functions.sh
 flush-dns
