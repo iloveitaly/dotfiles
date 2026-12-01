@@ -1,6 +1,6 @@
 # replace common utilities with some improved replacements
 # be careful about doing this with utilities that are piped (find, cat, etc) since agents assume these are default
-alias cat='bat --wrap=never'
+alias cat='bat'
 
 # shortcuts for commonly used utilities
 alias j='just'
