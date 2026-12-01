@@ -6,6 +6,7 @@
 
 # playwright-style browser automation
 uv tool install 'camoufox[gui,geoip]'
+uv tool install notebooklm-mcp-cli
 
 # all of the cli coding tools
 bun install -g @github/copilot@latest
@@ -37,6 +38,15 @@ pnpx skills add github/gh-actions-lock -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpm dlx skills add shadcn/ui -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpx skills add GoogleChrome/modern-web-guidance -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpx skills add https://github.com/anthropics/claude-plugins-official -g --skill skill-creator --agent "${SKILLS_AGENTS[@]}" -y
+
+# gwscli only extracts files to --dir (no per-agent symlinks, errors on re-run without --overwrite).
+# Stage into a temp dir so `skills add -g` copies to ~/.agents/skills and links all SKILLS_AGENTS idempotently.
+if command -v gwscli >/dev/null; then
+  gwscli_skills_dir="$(mktemp -d)"
+  gwscli skills install --dir "$gwscli_skills_dir"
+  pnpx skills add "$gwscli_skills_dir" -g --agent "${SKILLS_AGENTS[@]}" -y
+  rm -rf "$gwscli_skills_dir"
+fi
 
 # we want to be careful about mcps and only globally install (a) what is not included by default and (b) what is geniunely globally useful 
 # claude doesn't support dynamic ENV vars?
