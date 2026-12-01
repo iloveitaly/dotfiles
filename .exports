@@ -14,6 +14,9 @@ export PYTHON_DEVELOPMENT_TOGGLE="$HOME/Projects/python"
 # mise will manage our py versions
 export UV_PYTHON_DOWNLOADS=never
 
+# pnpm 11+ replacement for manage-package-manager-versions=false (left off globally to avoid lockfile/major-version drift on repos pinning older pnpm)
+# export PNPM_CONFIG_PM_ON_FAIL=ignore
+
 # more documentation on this in Justfile
 # conditional to support linux / non-orbstack systems
 if [[ -f "$HOME/.orbstack/certs/bundle.pem" ]]; then
@@ -140,3 +143,6 @@ export PYTHONDONTWRITEBYTECODE=0
 # this does not override the above, but makes sure packages are precompiled and run more quickly
 export UV_COMPILE_BYTECODE=1
 export IPDB_CONTEXT_SIZE=10
+
+# Keep Playwright browsers in one XDG location instead of splitting across ~/Library/Caches and ~/.cache
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
