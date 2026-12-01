@@ -1,0 +1,11 @@
+# MCP & local AI agent config (e.g. superlogical MCP, synced skill links)
+/.agents/
+/.claude/skills/
+/.codex/
+/.config/opencode/skills/
+/.cursor/mcp.json
+/.cursor/skills/
+/.gemini/
+/.grok/
+/.mcp.json
+/opencode.json
