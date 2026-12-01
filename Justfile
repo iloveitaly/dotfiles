@@ -6,7 +6,7 @@ set script-interpreter := ["zsh", "-euBh", "-o", "pipefail"]
 set unstable
 
 upgrade:
-    brew upgrade -y awscli git zsh gmailctl dolt block-buzz yabai fx tmux imcp httpie eza telnet speedtest yt-dlp
+    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp httpie eza telnet speedtest yt-dlp
     gh extension upgrade --all
 
     mise self-update -y
@@ -16,6 +16,7 @@ upgrade:
     if command -v uv >/dev/null; then uv tool upgrade --all; fi
 
     ya pkg upgrade --discard
+    pnpm update -g --latest -y
     pnpx skills update -g -y
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
 
@@ -93,21 +94,42 @@ export-orbstack-ca:
 # wipe (mise prune only removes unreferenced versions).
 clean:
     npm cache clean --force
-    pnpm store prune
     # `bun pm cache rm` requires a package.json; wipe the global install cache instead
     rm -rf "$HOME/.cache/.bun/install" "$HOME/.cache/.bun/bin"
+    # Wipe pnpm dlx revisions (and legacy macOS cache dir) before `pnpm store prune` so unlinked packages are freed
+    rm -rf "$HOME/.cache/pnpm/dlx" "$HOME/Library/Caches/pnpm"
+    rm -rf "$HOME/Library/Caches/node-gyp" "$HOME/.cache/yarn"
 
     # Python
-    uv cache clean
+    # Long-lived `uvx` MCP servers hold ~/.cache/uv/.lock; fail fast instead of hanging 300s
+    UV_LOCK_TIMEOUT=3 uv cache clean || echo "Skipping uv cache clean (cache locked by running uv/uvx processes; re-run with \`uv cache clean --force\` if desired)"
     pip cache purge
+    # Centralized PYTHONPYCACHEPREFIX accumulates orphaned bytecode from deleted venvs/uvx envs
+    rm -rf "$HOME/.cache/pycache" "$HOME/Library/Caches/pip" "$HOME/.cache/pyright-python"
 
-    # Go module + build caches
+    # Go, Rust, Zig & CLI caches
     go clean -cache -testcache -modcache
+    rm -rf "$HOME/.cargo/registry/cache" "$HOME/.cargo/registry/src"
+    rm -rf "$HOME/.cache/zig" "$HOME/.cache/gh" "$HOME/.cache/pre-commit"
+    rm -rf "$HOME/Library/Caches/trivy" "$HOME/.cache/trivy"
+
+    # Headless browser binaries (reinstalled on demand; preserves chrome-devtools-mcp/chrome-profile logins)
+    rm -rf "$HOME/.cache/ms-playwright" "$HOME/Library/Caches/ms-playwright"
+    rm -rf "$HOME/.cache/camoufox" "$HOME/Library/Caches/camoufox"
+    rm -rf "$HOME/.cache/puppeteer" "$HOME/Library/Caches/Cypress"
 
     # Toolchain managers
     mise cache prune
     mise prune
+    brew autoremove
     brew cleanup --prune=all
+
+    # Project build artifacts (node_modules, .venv, target, etc.) untouched for 30+ days
+    if [[ -d "$HOME/Projects" ]]; then kondo -o 30d -a "$HOME/Projects"; fi
+
+    # Run after kondo + mise + dlx cleanup so newly unlinked store packages and stale pnpm metadata are pruned
+    pnpm store prune
+    pnpm cache prune
 
 # Reclaim Docker/OrbStack disk (dangling images, stopped containers, build cache,
 # unused volumes). Prompts once; does not remove tagged in-use images (-a would).
