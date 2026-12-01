@@ -116,6 +116,7 @@ function M.setup(opts)
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
       local res, err = rex.block.call("com.superlogical.terminal", "format", {
+        session_id = ctx.session_id,
         block_id = ctx.block_id,
         format = "text",
         trim = true,

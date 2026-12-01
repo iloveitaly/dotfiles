@@ -6,7 +6,7 @@ Rex is the Superlogical terminal multiplexer. This directory holds its Lua confi
 
 - `init.lua` puts `plugins/` on `package.path` and calls `require(<name>).setup()` for every entry in `plugins/` (either `<name>.lua` or `<name>/init.lua`).
 - `~/.config/rex` is a **real directory, not a symlink** to `~/dotfiles/.config/rex`. After editing a file in dotfiles, copy it to `~/.config/rex/` before reloading, or Rex keeps running the old version.
-- `plugins/rex-extrakto/` is its own Git repository and exists only in `~/.config/rex/plugins/`, not in dotfiles.
+- `plugins/rex-extrakto/` and `plugins/remote-open/` are their own Git repositories and exist only in `~/.config/rex/plugins/`, not in dotfiles.
 
 ## Writing a Plugin
 
@@ -58,12 +58,11 @@ local layer, err = rex.session.new_layer({
   layout = rex.layout.block({
     flavor = "com.superlogical.terminal.shell",
     options = {
-      shell = "zsh",
-      login = true,
+      shell = "none",                  -- command already invokes zsh -l -c
       theme = { background = "#282c34" },
       command = {
         "zsh", "-l", "-c",
-        [[<command> "$1" "$2"; rex focus -s "$1" -b "$2" >/dev/null 2>&1]],
+        [[<command> "$1" "$2"; rex focus -s "$1" "$2" >/dev/null 2>&1]],
         "<process-name>",               -- becomes $0
         ctx.session_id, ctx.block_id,   -- become $1, $2
       },
@@ -74,8 +73,16 @@ if not layer then error("my_action: " .. tostring(err), 0) end
 ```
 
 - **Pass values as positional arguments** (`$1`, `$2`, …), not by splicing them into the script string. That avoids quoting bugs with paths and IDs.
-- **Return focus:** Closing a layer doesn't refocus the originating pane. End the script with `rex focus -s "$1" -b "$2"` (session and block IDs passed in).
+- **Avoid double login shells:** Set `shell = "none"` when `command` invokes `zsh -l -c` directly, otherwise Rex wraps it in an extra login shell.
+- **Return focus:** Closing a layer doesn't refocus the originating pane. End the script with `rex focus -s "$1" "$2"` (positional block target, not `-b`).
 - **Clean up temp files** with `trap 'rm -f "$tmp"' EXIT INT TERM`.
+
+## Current Rex Architecture Notes
+
+- **Home-server execution:** `init.lua` actions run on the local home server. When an action is triggered on a remote host (`ctx.server` set), `rex.session.*`, `rex.block.call`, and `rex.call` target `ctx.server` — always pass explicit `session_id` and `block_id` on `rex.block.call` — while `rex.exec` always runs locally on the home server.
+- **Native Command Palette (`rex.ui.pick` / `rex.ui.input`):** Available on Rex API rev 17+ (`0.1.0-preview.26+`). Must be called directly from `run` (or a direct helper), never through `pcall`/`xpcall` or `rex.invoke`.
+- **Client actions & program status:** Use `rex.client.queue` (inside an action) or `client.perform` (via `rex.call`) for client-owned actions like `session.select`, and `program_status` on `com.superlogical.terminal` to read OSC 7501 status records.
+- **Bundled CLI path:** On macOS, the latest Rex.app CLI lives at `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`.
 
 ### PATH & Tool Resolution
 

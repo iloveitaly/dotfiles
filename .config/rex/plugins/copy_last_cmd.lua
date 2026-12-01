@@ -90,14 +90,24 @@ local function get_last_cmd_and_output(content)
   return join_lines(result_lines), cmd_text, #result_lines
 end
 
-function M.setup()
+function M.setup(opts)
+  opts = opts or {}
+  local key = (opts.key ~= nil) and opts.key or "ctrl+h>y"
+
   rex.action({
     name = "copy_last_cmd_and_output",
     title = "Copy Last Command and Output",
+    description = "Copy the most recent completed shell command and its output to the macOS clipboard",
     category = "Workflows",
+    keywords = "copy last command output scrollback clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
-      local res, err = rex.block.call("com.superlogical.terminal", "format", { block_id = ctx.block_id, format = "text", trim = true })
+      local res, err = rex.block.call("com.superlogical.terminal", "format", {
+        session_id = ctx.session_id,
+        block_id = ctx.block_id,
+        format = "text",
+        trim = true,
+      })
       if not res or not res.content then
         error(err or "Failed to read terminal content", 0)
       end
@@ -117,7 +127,9 @@ function M.setup()
     end,
   })
 
-  rex.bind("ctrl+h>y", "copy_last_cmd_and_output")
+  if key and key ~= false then
+    rex.bind(key, "copy_last_cmd_and_output")
+  end
 end
 
 return M

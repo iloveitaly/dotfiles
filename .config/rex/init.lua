@@ -24,25 +24,35 @@ package.path = table.concat({
 local function use_plugin(name, opts)
   local ok, plugin = pcall(require, name)
   if not ok then
+    rex.log("error", "init.lua: failed to require " .. tostring(name) .. ": " .. tostring(plugin))
     return nil, plugin
   end
   if type(plugin) == "table" and type(plugin.setup) == "function" then
     local setup_ok, err = pcall(plugin.setup, opts or {})
-    if not setup_ok then return nil, err end
+    if not setup_ok then
+      rex.log("error", "init.lua: setup failed for " .. tostring(name) .. ": " .. tostring(err))
+      return nil, err
+    end
   end
   return plugin
 end
 
 -- 3. Auto-load all plugins found in ~/.config/rex/plugins/
 local function load_all_plugins()
-  local r = rex.exec({ "/bin/sh", "-c", "ls -1d " .. plugins_dir .. "/* 2>/dev/null" })
-  if not r or not r.ok or not r.stdout then return end
+  local r, exec_err = rex.exec({ "/bin/ls", "-1", plugins_dir })
+  if not r or not r.ok or not r.stdout then
+    rex.log("warn", "init.lua: could not list plugins in " .. plugins_dir .. ": " .. tostring(exec_err or (r and r.stderr)))
+    return
+  end
 
-  for path in r.stdout:gmatch("[^\r\n]+") do
-    local basename = path:match("([^/]+)$")
-    if basename and not basename:match("^%.") then
-      local mod_name = basename:gsub("%.lua$", "")
-      use_plugin(mod_name)
+  local seen = {}
+  for entry in r.stdout:gmatch("[^\r\n]+") do
+    if entry ~= "" and not entry:match("^%.") then
+      local mod_name = entry:gsub("%.lua$", "")
+      if mod_name ~= "" and not seen[mod_name] then
+        seen[mod_name] = true
+        use_plugin(mod_name)
+      end
     end
   end
 end

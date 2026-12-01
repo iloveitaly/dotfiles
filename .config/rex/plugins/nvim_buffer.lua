@@ -9,7 +9,7 @@ function M.setup(opts)
   local key = opts.key or "ctrl+h>v"
   local bounds = opts.bounds or { 0.05, 0.05, 0.9, 0.9 }
   local bg_color = opts.bg_color or "#282c34"
-  local unwrap_flag = opts.unwrap and "--unwrap" or ""
+  local default_unwrap = (opts.unwrap == true)
 
   rex.action({
     name = "open_buffer_in_nvim",
@@ -17,13 +17,19 @@ function M.setup(opts)
     description = "Open the current terminal pane's scrollback buffer in Neovim in a popup layer",
     category = "Workflows",
     keywords = "nvim neovim buffer scrollback popup editor",
-    run = function(ctx)
+    args = {
+      unwrap = "boolean?",
+    },
+    run = function(ctx, args)
       if not ctx.block_id then
         error("open_buffer_in_nvim: no active pane", 0)
       end
       if not ctx.session_id then
         error("open_buffer_in_nvim: no active session", 0)
       end
+
+      local unwrap = (args and args.unwrap ~= nil) and args.unwrap or default_unwrap
+      local unwrap_flag = unwrap and "--unwrap" or ""
 
       local vim_cmds = table.concat({
         "set clipboard=unnamedplus",
@@ -40,7 +46,7 @@ tmp=$(mktemp -t rex-buffer.XXXXXX) || exit 1
 trap 'rm -f "$tmp"' EXIT INT TERM
 rex capture -s "$1" -b "$2" --trim %s > "$tmp" || exit 1
 nvim -n -i NONE -c "%s" "$tmp"
-rex focus -s "$1" -b "$2" >/dev/null 2>&1
+rex focus -s "$1" "$2" >/dev/null 2>&1
 ]=],
         unwrap_flag,
         vim_cmds
@@ -52,8 +58,7 @@ rex focus -s "$1" -b "$2" >/dev/null 2>&1
         layout = rex.layout.block({
           flavor = "com.superlogical.terminal.shell",
           options = {
-            shell = "zsh",
-            login = true,
+            shell = "none",
             theme = {
               background = bg_color,
             },

@@ -12,16 +12,22 @@ local function show_toast(title, msg)
   })
 end
 
-local function get_block_pwd(block_id)
+local function get_block_pwd(session_id, block_id)
   -- 1. Check reported PWD (e.g. from OSC 7)
-  local pwd_res = rex.block.call("com.superlogical.terminal", "pwd", { block_id = block_id })
+  local pwd_res = rex.block.call("com.superlogical.terminal", "pwd", {
+    session_id = session_id,
+    block_id = block_id,
+  })
   if pwd_res and pwd_res.pwd and pwd_res.pwd ~= "" then
     local path = pwd_res.pwd:gsub("^file://[^/]*", "")
     if path ~= "" then return path end
   end
 
   -- 2. Inspect active foreground or ancestor process cwd
-  local proc_res = rex.block.call("com.superlogical.terminal", "process", { block_id = block_id })
+  local proc_res = rex.block.call("com.superlogical.terminal", "process", {
+    session_id = session_id,
+    block_id = block_id,
+  })
   if proc_res then
     if proc_res.foreground and proc_res.foreground.cwd and proc_res.foreground.cwd ~= "" then
       return proc_res.foreground.cwd
@@ -57,14 +63,14 @@ function M.setup(opts)
         error("No active pane found", 0)
       end
 
-      local pwd = get_block_pwd(block_id)
+      local pwd = get_block_pwd(ctx.session_id, block_id)
       if not pwd or pwd == "" then
         error("Failed to determine working directory for pane", 0)
       end
 
       local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = pwd })
-      if exec_err or (r and not r.ok) then
-        error("pbcopy failed: " .. (r and r.stderr or exec_err), 0)
+      if exec_err or not r or not r.ok then
+        error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)
       end
 
       show_toast("Rex", string.format("Copied '%s'", pwd))
