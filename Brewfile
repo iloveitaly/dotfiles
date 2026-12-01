@@ -166,7 +166,7 @@ if OS.mac?
     cask "cloudapp"
     cask "chromedriver"
     # you must open up the docker macos app in order to symlink docker cli
-    cask "monitorcontrol"
+    cask "betterdisplay"
     cask "activitywatch"
     cask "discord"
     cask "keybase"
