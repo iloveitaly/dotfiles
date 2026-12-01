@@ -20,7 +20,41 @@ package.path = table.concat({
   package.path,
 }, ";")
 
--- 2. Helper to safely require and setup a plugin
+-- 2. Program Resume rules
+rex.set("resume.trust.agy", {
+  command = { "agy", { "--resume", "--conversation", "-r" }, rex.match.uuid },
+  flags = {
+    ["--dangerously-skip-permissions"] = "keep",
+    ["--sandbox"] = "keep",
+    ["--remote-agent"] = "keep",
+    ["--remote-control"] = "keep",
+    ["--mode"] = { "keep", values = 1 },
+    ["--model"] = { "keep", values = 1 },
+    ["--effort"] = { "keep", values = 1 },
+    ["--agent"] = { "keep", values = 1 },
+    ["--project"] = { "keep", values = 1 },
+    ["--add-dir"] = { "keep", values = 1 },
+    ["--continue"] = "drop",
+    ["-c"] = "drop",
+    ["--prompt-interactive"] = { "drop", values = 1 },
+    ["-i"] = { "drop", values = 1 },
+  },
+  except = {
+    "acp", "agent", "agents", "changelog", "conversations", "help",
+    "install", "mcp", "mic-serve", "models", "plugin", "plugins",
+    "remote-control", "update",
+  },
+  detect = true,
+})
+rex.set("resume.trust.agy_continue", {
+  command = { "agy" },
+  run = { "agy", "--continue" },
+  detect = true,
+})
+rex.set("resume.trust.btop", { command = { "btop" }, detect = true })
+rex.set("resume.trust.lazygit", { command = { "lazygit" }, detect = true })
+
+-- 3. Helper to safely require and setup a plugin
 local function use_plugin(name, opts)
   local ok, plugin = pcall(require, name)
   if not ok then
@@ -37,7 +71,7 @@ local function use_plugin(name, opts)
   return plugin
 end
 
--- 3. Auto-load all plugins found in ~/.config/rex/plugins/
+-- 4. Auto-load all plugins found in ~/.config/rex/plugins/
 local function load_all_plugins()
   local r, exec_err = rex.exec({ "/bin/ls", "-1", plugins_dir })
   if not r or not r.ok or not r.stdout then

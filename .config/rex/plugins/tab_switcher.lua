@@ -128,17 +128,11 @@ local function find_local_rex_bin()
     end
   end
 
-  local home = os.getenv("HOME") or ""
-  local candidates = {
-    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex",
-    home .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
-  }
-  for _, candidate in ipairs(candidates) do
-    local chk = rex.exec({ "test", "-x", candidate })
-    if chk and chk.ok then
-      cached_rex_bin = candidate
-      return candidate
-    end
+  local bundled_cli = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+  local chk = rex.exec({ "test", "-x", bundled_cli })
+  if chk and chk.ok then
+    cached_rex_bin = bundled_cli
+    return bundled_cli
   end
 
   cached_rex_bin = "rex"
@@ -183,6 +177,35 @@ local function pick_program_status(records)
   return best_label
 end
 
+local function format_ports(ports_list)
+  if type(ports_list) ~= "table" or #ports_list == 0 then
+    return ""
+  end
+  local seen = {}
+  local nums = {}
+  for _, p in ipairs(ports_list) do
+    local port = type(p) == "table" and tonumber(p.port) or nil
+    if port and not seen[port] then
+      seen[port] = true
+      nums[#nums + 1] = port
+    end
+  end
+  if #nums == 0 then
+    return ""
+  end
+  table.sort(nums)
+  local shown = {}
+  local limit = math.min(#nums, 3)
+  for i = 1, limit do
+    shown[i] = ":" .. tostring(nums[i])
+  end
+  local out = table.concat(shown, ",")
+  if #nums > 3 then
+    out = out .. ",+" .. tostring(#nums - 3)
+  end
+  return out
+end
+
 local function get_block_metadata(api, session_id, block)
   local is_terminal = (not block.creator_name or block.creator_name == TERMINAL_CREATOR)
   if not is_terminal then
@@ -193,6 +216,7 @@ local function get_block_metadata(api, session_id, block)
       pwd = nil,
       app = non_term_app,
       status = "",
+      ports = "",
     }
   end
 
@@ -201,6 +225,7 @@ local function get_block_metadata(api, session_id, block)
   local block_home = nil
   local term_title = nil
   local status = ""
+  local ports = ""
 
   local pwd_res = api.block.call(TERMINAL_CREATOR, "pwd", {
     session_id = session_id,
@@ -264,11 +289,20 @@ local function get_block_metadata(api, session_id, block)
     status = pick_program_status(status_res.records)
   end
 
+  local ports_res = api.block.call(TERMINAL_CREATOR, "ports", {
+    session_id = session_id,
+    block_id = block.block_id,
+  })
+  if ports_res and ports_res.ports then
+    ports = format_ports(ports_res.ports)
+  end
+
   return {
     title = term_title,
     pwd = shorten_home(pwd_path, block_home),
     app = app_name,
     status = status,
+    ports = ports,
   }
 end
 
@@ -398,6 +432,7 @@ local function collect_server_entries(api, server_label, machine_name, preferred
                 pwd = sanitize_field(meta.pwd, "-"),
                 app = sanitize_field(meta.app, "-"),
                 status = sanitize_field(meta.status, ""),
+                ports = sanitize_field(meta.ports, ""),
                 is_current = is_current,
                 is_window_focused = (w.focused_block_id == blk.block_id),
               }
@@ -501,6 +536,13 @@ local function format_status_badge(status)
   end
 end
 
+local function format_ports_badge(ports)
+  if not ports or ports == "" then
+    return ""
+  end
+  return string.format("  \27[38;2;86;182;194m%s\27[0m", ports)
+end
+
 local function format_fzf_rows(entries)
   local w_machine, w_session, w_loc, w_title, w_pwd, w_app = 0, 0, 0, 0, 0, 0
   for _, e in ipairs(entries) do
@@ -524,7 +566,7 @@ local function format_fzf_rows(entries)
 
     local title_col = pad_right(utf8_truncate(e.title, 52), w_title)
     local display = string.format(
-      "%s \27[38;2;86;182;194m%s\27[0m  \27[1;38;2;97;175;239m%s\27[0m  \27[38;2;229;192;123m%s\27[0m  \27[38;2;220;223;228m%s\27[0m  \27[38;2;152;195;121m%s\27[0m  \27[38;2;198;120;221m%s\27[0m%s",
+      "%s \27[38;2;86;182;194m%s\27[0m  \27[1;38;2;97;175;239m%s\27[0m  \27[38;2;229;192;123m%s\27[0m  \27[38;2;220;223;228m%s\27[0m  \27[38;2;152;195;121m%s\27[0m  \27[38;2;198;120;221m%s\27[0m%s%s",
       marker,
       pad_right(e.machine, w_machine),
       pad_right(e.session_name, w_session),
@@ -532,7 +574,8 @@ local function format_fzf_rows(entries)
       title_col,
       pad_right(e.pwd, w_pwd),
       pad_right(e.app, w_app),
-      format_status_badge(e.status)
+      format_status_badge(e.status),
+      format_ports_badge(e.ports)
     )
 
     rows[#rows + 1] = table.concat({
@@ -698,7 +741,7 @@ local function switch_entry_in_lua(ctx, entry, local_rex_bin)
     block_id = entry.block_id,
   })
 
-  if entry.server == active_server and ctx.client_id and ctx.client_id ~= "" and rex.client and type(rex.client.queue) == "function" then
+  if entry.server == active_server and ctx.client_id and ctx.client_id ~= "" then
     rex.client.queue("session.select", {
       session_id = entry.session_id,
       window_id = entry.window_id,
@@ -814,8 +857,8 @@ if [[ -n "$selection" ]]; then
     fi
   fi
 else
-  if [[ -n "$orig_sid" && -n "$orig_bid" ]]; then
-    rex focus -s "$orig_sid" "$orig_bid" >/dev/null 2>&1
+  if [[ -n "$orig_bid" ]]; then
+    rex focus ${orig_sid:+-s "$orig_sid"} "$orig_bid" >/dev/null 2>&1
   fi
 fi
 ]=]
@@ -865,10 +908,14 @@ local function build_pick_items(entries)
   for i = 1, limit do
     local e = entries[i]
     local detail = e.status ~= "" and e.status or (e.is_current and "current" or nil)
+    local subtitle = string.format("%s · %s · %s", e.machine, e.pwd, e.app)
+    if e.ports and e.ports ~= "" then
+      subtitle = subtitle .. " · " .. e.ports
+    end
     items[i] = {
       id = tostring(i),
       title = string.format("%s › %s  %s", e.session_name, e.loc, e.title),
-      subtitle = string.format("%s · %s · %s", e.machine, e.pwd, e.app),
+      subtitle = subtitle,
       detail = detail,
       icon = (e.server ~= "local") and "server" or "terminal",
     }
@@ -889,7 +936,7 @@ local function run_switcher(ctx, ui_mode, preview, bounds, bg_color)
   end
 
   local want_pick = (ui_mode == "pick" or ui_mode == "auto")
-  if want_pick and rex.ui and type(rex.ui.pick) == "function" then
+  if want_pick then
     local items = build_pick_items(entries)
     local picked_id, why = rex.ui.pick({
       title = "Switch Pane",
@@ -904,7 +951,7 @@ local function run_switcher(ctx, ui_mode, preview, bounds, bg_color)
       end
       return
     end
-    if why ~= "unsupported" and why ~= "no_client" then
+    if why ~= "no_client" then
       return
     end
   end
@@ -919,6 +966,7 @@ function M.setup(opts)
     key = "ctrl+h>tab"
   end
   local palette_key = opts.palette_key
+  local last_key = opts.last_key
   local bounds = opts.bounds or { 0.06, 0.10, 0.88, 0.78 }
   local bg_color = opts.bg_color or "#282c34"
   local default_ui = opts.ui or "fzf"
@@ -927,9 +975,9 @@ function M.setup(opts)
   rex.action({
     name = "tab_switcher",
     title = "Switch Pane (fzf)",
-    description = "Fuzzy search all panes/blocks across all connected machines by session, tab, title, directory, app, and status",
+    description = "Fuzzy search all panes/blocks across all connected machines by session, tab, title, directory, app, ports, and status",
     category = "Workflows",
-    keywords = "tab window pane block split switch fzf cwd pwd directory session host machine",
+    keywords = "tab window pane block split switch fzf cwd pwd directory session host machine port",
     args = {
       ui = "string?",
       preview = "boolean?",
@@ -947,9 +995,41 @@ function M.setup(opts)
     title = "Switch Pane (Palette)",
     description = "Search all panes/blocks across all connected machines using the native Command Palette picker",
     category = "Workflows",
-    keywords = "tab window pane block split switch palette pick cwd pwd directory session host machine",
+    keywords = "tab window pane block split switch palette pick cwd pwd directory session host machine port",
     run = function(ctx)
       return run_switcher(ctx, "pick", default_preview, bounds, bg_color)
+    end,
+  })
+
+  rex.action({
+    name = "tab_switcher_last",
+    title = "Switch to Previous Pane",
+    description = "Jump back to the most recently focused pane across sessions and tabs",
+    category = "Workflows",
+    keywords = "last previous pane tab session back mru history",
+    run = function(ctx)
+      local res = rex.call("focus_history.reverse", {})
+      if res and res.reversed and res.session_id and res.window_id then
+        if ctx.client_id and ctx.client_id ~= "" then
+          rex.client.queue("session.select", {
+            session_id = res.session_id,
+            window_id = res.window_id,
+          })
+        else
+          local cid = resolve_target_client_id(rex, ctx.client_id)
+          if cid ~= "" then
+            rex.call("client.perform", {
+              client_id = cid,
+              action = "session.select",
+              args = {
+                session_id = res.session_id,
+                window_id = res.window_id,
+              },
+            })
+          end
+        end
+      end
+      return res
     end,
   })
 
@@ -958,6 +1038,9 @@ function M.setup(opts)
   end
   if palette_key and palette_key ~= false then
     rex.bind(palette_key, "tab_switcher_palette")
+  end
+  if last_key and last_key ~= false then
+    rex.bind(last_key, "tab_switcher_last")
   end
 end
 

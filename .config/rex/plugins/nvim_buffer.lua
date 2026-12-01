@@ -32,12 +32,13 @@ function M.setup(opts)
       local unwrap_flag = unwrap and "--unwrap" or ""
 
       local vim_cmds = table.concat({
+        "lua if vim.fn.has('mac') == 0 and vim.ui and vim.ui.clipboard and vim.ui.clipboard.osc52 then vim.g.clipboard = { name = 'OSC 52', copy = { ['+'] = vim.ui.clipboard.osc52.copy('+'), ['*'] = vim.ui.clipboard.osc52.copy('*') }, paste = { ['+'] = function() return {} end, ['*'] = function() return {} end } } end",
         "set clipboard=unnamedplus",
         "setlocal buftype=nofile bufhidden=wipe nomodifiable readonly signcolumn=no nonumber norelativenumber",
         "nnoremap <silent><buffer> q <Cmd>qa!<CR>",
         "vnoremap <silent><buffer> <CR> y",
         "execute 'normal! Gzb'",
-        "autocmd TextYankPost <buffer> call timer_start(0, {-> execute('qa!')})",
+        "autocmd TextYankPost <buffer> call timer_start(30, {-> execute('qa!')})",
       }, " | ")
 
       local shell_script = string.format(

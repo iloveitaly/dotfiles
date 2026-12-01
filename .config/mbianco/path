@@ -21,6 +21,10 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 # poetry, orb, mise, etc
 export PATH="$HOME/.local/bin:$PATH"
 
+if [[ "$OSTYPE" == linux* && -n "${REX_BLOCK:-}" ]] && command -v rex >/dev/null 2>&1; then
+  export BROWSER="rex open"
+fi
+
 # for latest gnu make
 export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
 
@@ -40,6 +44,11 @@ fi
 # Tailscale CLI (macOS app bundle; Linux uses the system binary)
 if [[ -d "/Applications/Tailscale.app/Contents/MacOS" ]]; then
   export PATH="$PATH:/Applications/Tailscale.app/Contents/MacOS"
+fi
+
+# Rex CLI (macOS app bundle; Linux uses the system package)
+if [[ -d "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS" ]]; then
+  export PATH="$PATH:/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
 fi
 
 # https://specifications.freedesktop.org/basedir/latest/

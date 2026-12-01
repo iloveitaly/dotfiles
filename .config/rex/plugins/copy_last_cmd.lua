@@ -31,10 +31,13 @@ local function show_toast(title, msg)
   })
 end
 
-local function join_lines(lines)
-  local n = #lines
+local MAX_FORMAT_BYTES = 983040
+local MAX_TOTAL_BYTES = 8 * 1024 * 1024
+
+local function join_strings(items, sep)
+  local n = #items
   if n <= 500 then
-    return table.concat(lines, "\n")
+    return table.concat(items, sep)
   end
   -- gopher-lua's table.concat pushes every element onto the registry stack and overflows
   -- around ~16k-20k items, so join in bounded chunks.
@@ -43,11 +46,62 @@ local function join_lines(lines)
     local e = math.min(s + 499, n)
     local chunk = {}
     for j = s, e do
-      chunk[#chunk + 1] = lines[j]
+      chunk[#chunk + 1] = items[j]
     end
-    chunks[#chunks + 1] = table.concat(chunk, "\n")
+    chunks[#chunks + 1] = table.concat(chunk, sep)
   end
-  return join_lines(chunks)
+  return join_strings(chunks, sep)
+end
+
+local function join_lines(lines)
+  return join_strings(lines, "\n")
+end
+
+local function read_terminal_content(session_id, block_id)
+  local res, err = rex.block.call("com.superlogical.terminal", "format", {
+    session_id = session_id,
+    block_id = block_id,
+    format = "text",
+    trim = true,
+    max_bytes = MAX_FORMAT_BYTES,
+  })
+  if not res or not res.content then
+    error(err or "Failed to read terminal content", 0)
+  end
+  if not res.id then
+    return res.content
+  end
+
+  local total = res.total or #res.content
+  local trimmed_head = total > MAX_TOTAL_BYTES
+  local offset = trimmed_head and (total - MAX_TOTAL_BYTES) or #res.content
+  local chunks = trimmed_head and {} or { res.content }
+
+  while true do
+    local part, berr = rex.block.call("com.superlogical.terminal", "blob_read", {
+      session_id = session_id,
+      block_id = block_id,
+      id = res.id,
+      offset = offset,
+      max_bytes = MAX_FORMAT_BYTES,
+    })
+    if not part or type(part.data) ~= "string" then
+      error(berr or "Failed to read terminal blob", 0)
+    end
+    if #part.data > 0 then
+      chunks[#chunks + 1] = part.data
+      offset = offset + #part.data
+    end
+    if part.eof or #part.data == 0 then
+      break
+    end
+  end
+
+  local text = join_strings(chunks, "")
+  if trimmed_head then
+    text = text:gsub("^[^\n]*\n", "")
+  end
+  return text
 end
 
 local function get_last_cmd_and_output(content)
@@ -102,17 +156,9 @@ function M.setup(opts)
     keywords = "copy last command output scrollback clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
-      local res, err = rex.block.call("com.superlogical.terminal", "format", {
-        session_id = ctx.session_id,
-        block_id = ctx.block_id,
-        format = "text",
-        trim = true,
-      })
-      if not res or not res.content then
-        error(err or "Failed to read terminal content", 0)
-      end
+      local content = read_terminal_content(ctx.session_id, ctx.block_id)
 
-      local text_to_copy, cmd_name, line_count = get_last_cmd_and_output(res.content)
+      local text_to_copy, cmd_name, line_count = get_last_cmd_and_output(content)
       local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = text_to_copy })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)

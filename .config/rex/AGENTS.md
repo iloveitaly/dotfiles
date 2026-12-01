@@ -6,7 +6,7 @@ Rex is the Superlogical terminal multiplexer. This directory holds its Lua confi
 
 - `init.lua` puts `plugins/` on `package.path` and calls `require(<name>).setup()` for every entry in `plugins/` (either `<name>.lua` or `<name>/init.lua`).
 - `~/.config/rex` is a **real directory, not a symlink** to `~/dotfiles/.config/rex`. After editing a file in dotfiles, copy it to `~/.config/rex/` before reloading, or Rex keeps running the old version.
-- `plugins/rex-extrakto/` and `plugins/remote-open/` are their own Git repositories and exist only in `~/.config/rex/plugins/`, not in dotfiles.
+- `plugins/rex-extrakto/` is its own Git repository and exists only in `~/.config/rex/plugins/`, not in dotfiles.
 
 ## Writing a Plugin
 
@@ -80,9 +80,11 @@ if not layer then error("my_action: " .. tostring(err), 0) end
 ## Current Rex Architecture Notes
 
 - **Home-server execution:** `init.lua` actions run on the local home server. When an action is triggered on a remote host (`ctx.server` set), `rex.session.*`, `rex.block.call`, and `rex.call` target `ctx.server` — always pass explicit `session_id` and `block_id` on `rex.block.call` — while `rex.exec` always runs locally on the home server.
-- **Native Command Palette (`rex.ui.pick` / `rex.ui.input`):** Available on Rex API rev 17+ (`0.1.0-preview.26+`). Must be called directly from `run` (or a direct helper), never through `pcall`/`xpcall` or `rex.invoke`.
-- **Client actions & program status:** Use `rex.client.queue` (inside an action) or `client.perform` (via `rex.call`) for client-owned actions like `session.select`, and `program_status` on `com.superlogical.terminal` to read OSC 7501 status records.
-- **Bundled CLI path:** On macOS, the latest Rex.app CLI lives at `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`.
+- **Session inference via `REX_BLOCK`:** Rex sets `REX_BLOCK` (not `REX_SESSION`) in terminals; CLI commands infer the session automatically when `-s` is omitted.
+- **Native Command Palette (`rex.ui.pick` / `rex.ui.input`):** Must be called directly from `run` (or a direct helper), never through `pcall`/`xpcall` or `rex.invoke`.
+- **Client actions, ports, status & history:** Use `rex.client.queue` (inside an action) or `client.perform` (via `rex.call`) for client-owned actions like `session.select`, `program_status` / `ports` on `com.superlogical.terminal`, `focus_history.reverse` for MRU jumps, and `rex.set("resume.trust.*", ...)` in `init.lua` for Program Resume.
+- **Built-in remote open:** Use `rex open <url|file>` (including `BROWSER="rex open"` inside Linux Rex terminals) to open URLs, port-forwarded `localhost` links, and files on the connected Rex app.
+- **Bundled CLI path:** On macOS, the Rex.app CLI lives at `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` (added to `PATH` in `.config/mbianco/path`).
 
 ### PATH & Tool Resolution
 
@@ -131,8 +133,8 @@ rex keymap                                             # confirm the binding and
 Try an action against a specific pane without pressing keys:
 
 ```zsh
-rex do -s <session> -b <block> <action_name>
-rex do -s <session> -b <block> -e 'return rex.block.call("com.superlogical.terminal", "pwd", {})' --json
+rex do -b "$REX_BLOCK" <action_name>
+rex do -b "$REX_BLOCK" -e 'return rex.block.call("com.superlogical.terminal", "pwd", {})' --json
 ```
 
-Find session and block IDs with `rex ls --json` and `rex block ls -s <session> --json`.
+Find session and block IDs with `rex ls --json` and `rex block ls --json`.

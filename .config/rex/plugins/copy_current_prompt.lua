@@ -3,11 +3,12 @@
 --
 -- Approach:
 -- Rex does not currently expose native semantic prompt/input zones (OSC 133) or
--- in-progress input line APIs to Lua. We parse the captured terminal content ('format'
--- with format = "text", trim = true). We find the newest prompt line (detecting Starship
--- '❯' / '❮' prompt symbols with optional module prefixes such as mise/direnv and trailing
--- NBSP \194\160 or whitespace), extract the in-progress command line, and include any
--- continuation lines (multi-line commands, zsh PS2 / Starship '∙').
+-- in-progress input line APIs to Lua. We read the terminal tail via `format` with
+-- `max_bytes` and `blob_read` (so large scrollbacks >960 KiB do not fail with
+-- `too_large`), find the newest prompt line (detecting Starship '❯' / '❮' prompt
+-- symbols with optional module prefixes such as mise/direnv and trailing NBSP \194\160
+-- or whitespace), extract the in-progress command line, and include any continuation
+-- lines (multi-line commands, zsh PS2 / Starship '∙').
 --
 -- Limitation:
 -- In plain text capture (format = "text"), zsh-autosuggestions (grey ghost text) appear
@@ -103,6 +104,56 @@ local function show_toast(title, msg)
   })
 end
 
+local MAX_FORMAT_BYTES = 983040
+local PROMPT_TAIL_BYTES = 262144
+
+local function read_terminal_tail(session_id, block_id)
+  local res, err = rex.block.call("com.superlogical.terminal", "format", {
+    session_id = session_id,
+    block_id = block_id,
+    format = "text",
+    trim = true,
+    max_bytes = MAX_FORMAT_BYTES,
+  })
+  if not res or not res.content then
+    error(err or "Failed to read terminal content", 0)
+  end
+  if not res.id then
+    return res.content
+  end
+
+  local total = res.total or #res.content
+  local start_offset = math.max(0, total - PROMPT_TAIL_BYTES)
+  local offset = start_offset
+  local chunks = {}
+
+  while true do
+    local part, berr = rex.block.call("com.superlogical.terminal", "blob_read", {
+      session_id = session_id,
+      block_id = block_id,
+      id = res.id,
+      offset = offset,
+      max_bytes = MAX_FORMAT_BYTES,
+    })
+    if not part or type(part.data) ~= "string" then
+      error(berr or "Failed to read terminal blob", 0)
+    end
+    if #part.data > 0 then
+      chunks[#chunks + 1] = part.data
+      offset = offset + #part.data
+    end
+    if part.eof or #part.data == 0 then
+      break
+    end
+  end
+
+  local text = table.concat(chunks)
+  if start_offset > 0 then
+    text = text:gsub("^[^\n]*\n", "")
+  end
+  return text
+end
+
 function M.setup(opts)
   opts = opts or {}
   -- Keybinding: ctrl+h>p matches tmux prefix+p convention in ~/.tmux.conf
@@ -115,17 +166,9 @@ function M.setup(opts)
     description = "Copy the currently typed shell command to the macOS clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
-      local res, err = rex.block.call("com.superlogical.terminal", "format", {
-        session_id = ctx.session_id,
-        block_id = ctx.block_id,
-        format = "text",
-        trim = true,
-      })
-      if not res or not res.content then
-        error(err or "Failed to read terminal content", 0)
-      end
+      local content = read_terminal_tail(ctx.session_id, ctx.block_id)
 
-      local text_to_copy = get_current_prompt(res.content)
+      local text_to_copy = get_current_prompt(content)
       local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = text_to_copy })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)
