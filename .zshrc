@@ -10,7 +10,8 @@ source "${HOME}/.config/mbianco/agent-bootstrap"
 
 # if an agent is running the terminal, we can assume the necessary config has been setup
 # and we can exit early to avoid loading unnecessary plugins and completions.
-if ai_is_agent_terminal; then
+# Set AGENT_SKIP_CHECK to force the full interactive config path instead.
+if ai_is_agent_terminal && [[ -z "${AGENT_SKIP_CHECK:-}" ]]; then
   ai_load_agent_configuration
 
   # simple prompt with pwd and $
@@ -79,6 +80,10 @@ setopt prompt_subst
 setopt extended_glob            # Allow extended matchers like ^file, etc
 setopt long_list_jobs
 setopt auto_cd
+setopt auto_pushd               # Push old dir onto the stack on cd
+setopt pushd_ignore_dups        # Don't push duplicate directories onto the stack
+setopt pushd_minus              # Swap +/- so `cd -<Tab>` completes the directory stack
+DIRSTACKSIZE=50
 setopt menu_complete            # Auto pick a menu match
 
 # Set history behavior
@@ -133,7 +138,7 @@ bindkey -e
 bindkey "^[[A" history-substring-search-up # Up
 bindkey "^[[B" history-substring-search-down # Down
 
-# match vscode's ^k functionality
+# match Cursor's ^k functionality
 bindkey "^K" kill-line
 
 # cmd+shift+k is not possible in the terminal without remapping cmd, which is not a good idea given it's lack of support
@@ -207,10 +212,6 @@ WORDCHARS=':@*?_-.[]~=&;!#$%^(){}<>/ '$'\n'$'\u00A0'
 autoload -Uz select-word-style
 select-word-style normal
 zstyle ':zle:*' word-style unspecified
-
-# TODO couldn't get the async piece of this working
-# async_start_worker kill_detached_sessions -n
-# async_job kill_detached_sessions tmux list-sessions \| grep -v attached \| grep -E '^\d{1,3}' \| awk -F: '{print $1}' \| xargs -I {} tmux kill-session -t {}
 
 # ======================
 # Custom Word Navigation
