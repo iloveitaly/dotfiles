@@ -4,9 +4,11 @@
 # AI Configuration #
 ####################
 
-# playwright-style browser automation
+# playwright-style browser automation & persistent Python CLI/MCP tools
 uv tool install 'camoufox[gui,geoip]'
 uv tool install notebooklm-mcp-cli
+uv tool install clean-workspace
+uv tool install lineinfile
 
 # all of the cli coding tools
 bun install -g @github/copilot@latest
@@ -19,6 +21,7 @@ curl -fsSL https://x.ai/cli/install.sh | bash
 curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash
 curl -fsSL https://dev.meta.ai/install.sh | bash
 curl -fsSL https://opencode.ai/browse/install | bash
+curl -fsSL https://dl.google.com/workspace-cli/install.sh | bash
 
 pnpm approve-builds -g
 
@@ -38,6 +41,7 @@ pnpx skills add github/gh-actions-lock -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpm dlx skills add shadcn/ui -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpx skills add GoogleChrome/modern-web-guidance -g --agent "${SKILLS_AGENTS[@]}" -y
 pnpx skills add https://github.com/anthropics/claude-plugins-official -g --skill skill-creator --agent "${SKILLS_AGENTS[@]}" -y
+pnpx skills add anthropics/skills -g --skill docx --agent "${SKILLS_AGENTS[@]}" -y
 
 # gwscli only extracts files to --dir (no per-agent symlinks, errors on re-run without --overwrite).
 # Stage into a temp dir so `skills add -g` copies to ~/.agents/skills and links all SKILLS_AGENTS idempotently.
@@ -49,15 +53,12 @@ if command -v gwscli >/dev/null; then
 fi
 
 # we want to be careful about mcps and only globally install (a) what is not included by default and (b) what is geniunely globally useful 
-# claude doesn't support dynamic ENV vars?
-claude mcp add --transport http github https://api.githubcopilot.com/mcp -H "Authorization: Bearer $(gh auth token)"
 claude mcp add --transport http grep https://mcp.grep.app
 
-codex mcp add github --url https://api.githubcopilot.com/mcp --bearer-token-env-var GITHUB_TOKEN
-codex mcp add chrome-devtools -- pnpx -y chrome-devtools-mcp@latest
+codex mcp add chrome-devtools -- mise x -- chrome-devtools-mcp
 codex mcp add grep --url https://mcp.grep.app
 
-pnpx ~/Projects/javascript/mcp-add --name chrome-mcp --command "pnpx -y chrome-devtools-mcp@latest" --type studio --scope global --clients antigravity
+pnpx ~/Projects/javascript/mcp-add --name chrome-mcp --command "mise x -- chrome-devtools-mcp" --type stdio --scope global --clients antigravity
 pnpx ~/Projects/javascript/mcp-add --name grep --url https://mcp.grep.app --type http --scope global --clients antigravity
 
 # cursor-agent has it's own browser
