@@ -94,6 +94,8 @@ hunk = "latest"
 "npm:@bufferapp/cli" = "latest"
 "npm:@todoist/cli" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
+"npm:@jtalk22/slack-mcp" = "latest"
+"npm:@askjo/camofox-browser-mcp" = "latest"
 
 # Amazon Linux ships an older glibc than atuin's GNU release requires. Use its
 # statically linked musl asset on Linux, while GitHub's normal asset selection
