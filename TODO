@@ -1,9 +1,8 @@
+- [ ] agent zsh early-returns before .exports, so BASH_ENV is never set and child bash shells skip bash-agent-bootstrap
 - [ ] ctrl+. does not work in tmux https://grok.com/share/bGVnYWN5_943467ba-1adb-4ef8-a46b-d4bf08de8cb5
 - [ ] documentation on zsh functions https://grok.com/share/bGVnYWN5_0a94dbb8-f069-47fd-8500-d01d07cc9117
 - [ ] https://github.com/MenkeTechnologies/zsh-more-completions
 - [ ] path diff helper https://gemini.google.com/app/c2e3b9ad56056311
-- [ ] micro improvements
-  - [ ] https://github.com/nazya/micro-opener
 - [ ] https://github.com/ck3mp3r/laio-cli tmux plugin for layout management
 - [ ] https://github.com/jeffkaufman/icdiff i swear there was a different one
   - [ ] https://github.com/homeport/dyff yaml specific diff tgool 
@@ -25,11 +24,6 @@
 - [ ] should understand this git upstream stuff https://grok.com/share/bGVnYWN5_078771a0-9019-4858-83c0-422971413413
 - [ ] https://github.com/nikitabobko/AeroSpace?tab=readme-ov-file
 - [ ] ITERM_ENABLE_SHELL_INTEGRATION_WITH_TMUX https://iterm2.com/documentation-shell-integration.html
-- [ ] vsc shell integration
-  - [ ] main issue is custom shell escapes getting blocked by tmux; there's a PR for it but it's not complete and is not supported
-  - [ ] https://github.com/microsoft/vscode/issues/233074
-  - [ ] https://github.com/microsoft/vscode-remote-release/issues/2763
-  - [ ] https://github.com/microsoft/vscode/pull/233526 this is the fix, but only for bash :/
 - [ ] markdown => slack
   - [ ] https://joshuatz.com/posts/2023/writing-slack-messages-with-markdown/
 - [ ] there's a neat LLM completer in ipython https://ipython.readthedocs.io/en/stable/whatsnew/version9.html#ipython-9-3
@@ -154,7 +148,6 @@
 - [ ] neat chrome command bar https://www.alyssax.com/omni
 - [ ] https://github.com/zsh-users/zsh-completions/issues/983#issuecomment-1381196013 fly.io conflict
 - [ ] global mute for google meet https://github.com/aezell/mutemeet/blob/master/MuteMeet.scpt and https://github.com/stffffn/muute
-- [ ] neat window space thing https://github.com/koekeishiya/yabai
   - [ ] There's a keyboard shortcut tool as well
 - [ ] https://github.com/asdf-community/asdf-poetry/issues/27 poetry completions maybe do this statically https://python-poetry.org/docs/
   - [ ] poetry completions zsh > ~/.asdf/completions/_poetry (I think there's an ASDF issue for this?)
@@ -213,7 +206,6 @@
 - [ ] look into https://github.com/unixorn/awesome-zsh-plugins#themes
 - [ ] https://wakatime.com/pricing they have a zsh plugin. Interesting programming productivity tool.
 - [ ] gpg-suite didn't work as well as pinentry for me, not sure if I was doing something wrong
-- [ ] micro editor plugin https://github.com/Neko-Box-Coder/MicroOmni?tab=readme-ov-file#-diff-view
 
 ## Server
 
@@ -238,5 +230,3 @@
 
 ## Editors
 
-- [ ] https://github.com/pjg11/micro-urlopen?referrer=grok.com - url open for micro
-- [ ] https://github.com/google-gemini/gemini-cli/issues/24580 micro and gemini don't like each other
