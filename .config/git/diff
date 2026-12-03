@@ -9,7 +9,8 @@
 
 [diff]
   # --color always: git runs external diffs with a non-TTY pipe, so auto is monochrome
-  external = difft --color always
+  # --syntax-highlight off: difftastic colors unchanged strings bright magenta, which clashes with red removals in Snazzy
+  external = difft --color always --syntax-highlight off
   tool = ksdiff
   renames = copies                    # identify renames and copies
   mnemonicprefix = true               # use better symbols than A and B
