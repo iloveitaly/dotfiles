@@ -1,2 +1,8 @@
 #!/bin/bash
-exec "${HOME}/.local/bin/mise" exec -- osc paste "$@"
+# macOS pbpaste shim for Linux: prefer Wayland clipboard, fall back to osc paste.
+set -euo pipefail
+
+if [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v wl-paste >/dev/null; then
+  exec wl-paste --no-newline "$@"
+fi
+exec osc paste "$@"

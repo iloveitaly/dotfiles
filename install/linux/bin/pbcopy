@@ -1,2 +1,12 @@
 #!/bin/bash
-exec "${HOME}/.local/bin/mise" exec -- osc copy "$@"
+# macOS pbcopy shim for Linux: emit OSC 52 directly to the controlling terminal
+# (handled natively by Rex, Ghostty, tmux, and SSH terminals).
+set -euo pipefail
+
+if { exec 3>/dev/tty; } 2>/dev/null; then
+  { printf '\033]52;c;'; base64 | tr -d '\r\n'; printf '\033\\'; } >&3
+elif [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v wl-copy >/dev/null; then
+  exec wl-copy "$@"
+else
+  { printf '\033]52;c;'; base64 | tr -d '\r\n'; printf '\033\\'; }
+fi
