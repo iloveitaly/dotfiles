@@ -102,10 +102,16 @@ zinit wait'0b' lucid for \
     zdharma-continuum/null
 
 # post-compinit only. fzf-tab must remain last in this group.
+# Zinit unconditionally stubs `compdef` (and `bashcompinit`'s `complete -F`) into
+# ZINIT_COMPDEF_REPLAY while sourcing `multisrc`, even after compinit has run.
+# Plain `atload` (no leading `!`) runs after Zinit restores real `compdef`, so
+# `zicdreplay` flushes 0c/*.zsh registrations into `_comps`.
+# `ZSH_COMP_DEBUG=1` is an opt-in diagnostic check (note: `wintermi/zsh-gcloud`
+# loads after `local-0c`, so its `complete -F` calls are queued after this replay).
 zinit wait'0c' lucid for \
   as"null" id-as"local-0c" \
     atinit'autoload -Uz bashcompinit; bashcompinit' \
-    atload'zicdreplay; [[ ${ZSH_COMP_DEBUG:-0} == 1 ]] && print -l "az=${_comps[az]:-none}" "gcloud=${_comps[gcloud]:-none}" "grok=${_comps[grok]:-none}"' \
+    atload'zicdreplay; [[ ${ZSH_COMP_DEBUG:-0} == 1 ]] && print -l "gcloud=${_comps[gcloud]:-none}" "grok=${_comps[grok]:-none}"' \
     multisrc"${HOME}/.config/mbianco/zsh_plugins/0c/*.zsh" \
     zdharma-continuum/null \
   wintermi/zsh-gcloud \
