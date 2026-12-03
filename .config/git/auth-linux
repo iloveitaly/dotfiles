@@ -1,7 +1,7 @@
 [user]
   name = Michael Bianco
   email = mike@mikebian.co
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMbrReXvrTiYMN1QBFSJgnh69DIDT3qwUf6Hn/2/y2E8
+  signingkey = ~/.ssh/id_ed25519
 
 [github]
   user = iloveitaly
@@ -9,8 +9,14 @@
 [credential]
   helper = libsecret
 
+[gpg]
+  format = ssh
+
 [gpg "ssh"]
   program = ssh-keygen
+
+[commit]
+  gpgsign = true
 
 # use ssh for github urls to avoid requiring gh cli auth
 [url "git@github.com:"]
