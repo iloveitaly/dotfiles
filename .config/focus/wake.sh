@@ -8,7 +8,7 @@ export USER=mike
 # add `mise` bin to path
 export PATH="$HOME/.local/bin:/sbin:/usr/sbin:/opt/homebrew/bin:$PATH"
 
-eval "$(~/.local/bin/mise activate)"
+eval "$(~/.local/bin/mise activate zsh)"
 
 hostile load ~/.config/distracting_sites.txt
 
