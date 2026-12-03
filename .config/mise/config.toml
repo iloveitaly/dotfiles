@@ -93,6 +93,7 @@ hunk = "latest"
 "npm:yalc" = { version = "latest", prerelease = true }
 "npm:@bufferapp/cli" = "latest"
 "npm:@todoist/cli" = "latest"
+"npm:@todoist/mcp" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
 "npm:@jtalk22/slack-mcp" = "latest"
 "npm:@askjo/camofox-browser-mcp" = "latest"

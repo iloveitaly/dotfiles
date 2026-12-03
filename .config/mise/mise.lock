@@ -2891,6 +2891,12 @@ aube = { path = "locks/npm-todoist-cli/7.6.0", digest = "sha256:b62a7544f3a15d23
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
+[[tools."npm:@todoist/mcp"]]
+version = "21.0.1"
+aube = { path = "locks/npm-todoist-mcp/21.0.1", digest = "sha256:5f01ebb43b5a92c0c3e0cefb331e67d27f3dc39cec5c82f4d65e0f63610e82af" }
+backend = "npm:@todoist/mcp"
+specifiers = ["latest"]
+
 [[tools."npm:cf"]]
 version = "1.0.0-rc.6"
 aube = { path = "locks/npm-cf/1.0.0-rc.6", digest = "sha256:795198bb54ea6b2255ba8c9449397539c18df395ce395258e4531471cf8f0e85" }
