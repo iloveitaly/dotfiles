@@ -43,6 +43,9 @@ sudo apt install -y \
   rsync watch iotop powertop libreadline-dev libffi-dev libyaml-dev \
   nmap
 
+# Rex Server & CLI (sets up apt repo if missing and upgrades package)
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
+
 eval "$(mise activate bash)"
 
 # leave the clone: mise treats a `.config/mise/config.toml` relative to cwd as

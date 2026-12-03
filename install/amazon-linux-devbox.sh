@@ -52,6 +52,9 @@ fi
 sudo systemctl enable --now docker
 sudo usermod -aG docker "$(whoami)"
 
+# Rex Server & CLI (sets up dnf repo if missing and upgrades package)
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
+
 # mise
 if command -v mise &>/dev/null; then
   mise self-update --yes

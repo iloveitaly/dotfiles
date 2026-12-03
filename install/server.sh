@@ -110,6 +110,10 @@ if [[ "$package_manager" == "pacman" ]]; then
   run_sudo "enable Docker at boot and start its system service" systemctl enable --now docker
 fi
 
+# Rex Server & CLI (sets up repo if missing and upgrades package)
+run_sudo "configure Rex's repository and install or upgrade Rex" \
+  bash -o pipefail -c 'curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh'
+
 # mise (musl to avoid glibc issues on some servers/pis)
 if command -v mise &>/dev/null; then
   mise self-update --yes

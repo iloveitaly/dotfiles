@@ -3,7 +3,5 @@ btop = "latest"
 
 [settings]
 # Erlang, Elixir, and Ruby compile from source on Linux and are unneeded outside macOS.
-# Bun's musl release isn't statically linked (it hard-requires a real musl libc
-# runtime), unlike this box's other musl artifacts, so it can't run on glibc-only
-# distros like Amazon Linux while libc = "musl" is forced above.
-disable_tools = ["erlang", "elixir", "ruby", "bun"]
+disable_tools = ["erlang", "elixir", "ruby"]
+
