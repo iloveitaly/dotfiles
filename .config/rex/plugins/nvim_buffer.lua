@@ -31,7 +31,9 @@ function M.setup(opts)
       local unwrap = (args and args.unwrap ~= nil) and args.unwrap or default_unwrap
       local unwrap_flag = unwrap and "--unwrap" or ""
 
-      local vim_cmds = table.concat({
+      -- Pass each command as its own `-c` flag: `:lua`, `:nnoremap`, `:vnoremap`,
+      -- and `:autocmd` all consume `|` as part of their own body rather than as an Ex separator.
+      local vim_cmds = {
         "lua if vim.fn.has('mac') == 0 and vim.ui and vim.ui.clipboard and vim.ui.clipboard.osc52 then vim.g.clipboard = { name = 'OSC 52', copy = { ['+'] = vim.ui.clipboard.osc52.copy('+'), ['*'] = vim.ui.clipboard.osc52.copy('*') }, paste = { ['+'] = function() return {} end, ['*'] = function() return {} end } } end",
         "set clipboard=unnamedplus",
         "setlocal buftype=nofile bufhidden=wipe nomodifiable readonly signcolumn=no nonumber norelativenumber",
@@ -39,18 +41,23 @@ function M.setup(opts)
         "vnoremap <silent><buffer> <CR> y",
         "execute 'normal! Gzb'",
         "autocmd TextYankPost <buffer> call timer_start(30, {-> execute('qa!')})",
-      }, " | ")
+      }
+
+      local nvim_c_args = {}
+      for _, cmd in ipairs(vim_cmds) do
+        table.insert(nvim_c_args, string.format('-c "%s"', cmd))
+      end
 
       local shell_script = string.format(
         [=[
 tmp=$(mktemp -t rex-buffer.XXXXXX) || exit 1
 trap 'rm -f "$tmp"' EXIT INT TERM
 rex capture -s "$1" -b "$2" --trim %s > "$tmp" || exit 1
-nvim -n -i NONE -c "%s" "$tmp"
+nvim -n -i NONE %s "$tmp"
 rex focus -s "$1" "$2" >/dev/null 2>&1
 ]=],
         unwrap_flag,
-        vim_cmds
+        table.concat(nvim_c_args, " ")
       )
 
       local layer, err = rex.session.new_layer({

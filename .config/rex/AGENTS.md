@@ -79,6 +79,7 @@ if not layer then error("my_action: " .. tostring(err), 0) end
 
 ## Current Rex Architecture Notes
 
+- **Target the latest Rex API/features:** Always write config and plugins using the latest documented Rex API and features, even if the currently running server or `rex` binary on `PATH` is on an older version. Do not downgrade code or add legacy compatibility guards for older server versions; flag if the server needs to be updated/restarted instead.
 - **Home-server execution:** `init.lua` actions run on the local home server. When an action is triggered on a remote host (`ctx.server` set), `rex.session.*`, `rex.block.call`, and `rex.call` target `ctx.server` — always pass explicit `session_id` and `block_id` on `rex.block.call` — while `rex.exec` always runs locally on the home server.
 - **Session inference via `REX_BLOCK`:** Rex sets `REX_BLOCK` (not `REX_SESSION`) in terminals; CLI commands infer the session automatically when `-s` is omitted.
 - **Native Command Palette (`rex.ui.pick` / `rex.ui.input`):** Must be called directly from `run` (or a direct helper), never through `pcall`/`xpcall` or `rex.invoke`.
