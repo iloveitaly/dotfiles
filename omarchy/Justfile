@@ -8,7 +8,7 @@ sync:
 	rsync -a --exclude-from={{ root }}/../install/standard-exclude.txt --exclude='.config/git/config' {{ root }}/../ ~/
 	# install hub config to ~/.gitconfig, then inject Linux auth include
 	cp {{ root }}/../.config/git/config ~/.gitconfig
-	uvx lineinfile@latest add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
+	lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
 	# Omarchy host overlay (anchor / so hypr/scripts still syncs)
 	rsync -a --exclude '/Justfile' --exclude '/AGENTS.md' --exclude '/README.md' --exclude '/scripts/' --exclude '/etc/' {{ root }}/ ~/
 	# macOS clipboard shims (relay OSC 52 over SSH/tmux via osc, same as linux-devbox / server.sh)
@@ -57,7 +57,7 @@ sync:
 configure:
 	# install hub config to ~/.gitconfig, then inject Linux auth include
 	cp {{ root }}/../.config/git/config ~/.gitconfig
-	uvx lineinfile@latest add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
+	lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
 	# shared .gitconfig pins macOS GCM / 1Password SSH-sign paths — Arch overrides
 	git config --global --replace-all gpg.format ssh
 	git config --global --replace-all gpg.ssh.program /opt/1Password/op-ssh-sign
@@ -115,6 +115,8 @@ install-pkgs:
 	sudo systemctl enable --now tailscaled.service
 	# Tailscale: exit node sysctl forwarding and routing
 	just install-tailscale
+	# Rex Server & CLI (ensures /etc/pacman.d/rex.conf and upgrades rex without triggering omarchy-update-pacman-guard)
+	curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
 	omarchy pkg drop wayvnc 2>/dev/null || true
 	omarchy pkg aur add slack-desktop
 	# Todoist: webapp (always current) — drop legacy AppImage if present
