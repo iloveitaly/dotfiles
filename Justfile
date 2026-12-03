@@ -14,6 +14,8 @@ upgrade:
     mise prune -y
 
     if command -v uv >/dev/null; then uv tool upgrade --all; fi
+    if command -v gcloud >/dev/null; then gcloud components update --quiet; fi
+    if command -v gwscli >/dev/null; then curl -fsSL https://dl.google.com/workspace-cli/install.sh | bash && tmp=$(mktemp -d) && gwscli skills install --dir "$tmp" && pnpx skills add "$tmp" -g --agent claude-code cursor codex opencode github-copilot gemini-cli antigravity-cli antigravity -y && rm -rf "$tmp"; fi
 
     ya pkg upgrade --discard
     pnpm update -g --latest -y
