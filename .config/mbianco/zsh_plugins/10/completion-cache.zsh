@@ -1,9 +1,18 @@
-# Rebuild daily in the background. Existing shells keep their completions.
+# Rebuild daily in the background, or sooner when 0b/ gained a newer _* completion.
+# Existing shells keep their completions.
 (
   emulate zsh
   cache_file=${ZINIT[ZCOMPDUMP_PATH]:-${ZDOTDIR:-$HOME}/.zcompdump}
 
-  if [[ -f "$cache_file" && -n $(/usr/bin/find "$cache_file" -mtime -1 -print) ]]; then
+  has_newer_0b=0
+  for f in "${HOME}/.config/mbianco/zsh_plugins/0b"/_*(N); do
+    if [[ ! -f "$cache_file" || "$f" -nt "$cache_file" ]]; then
+      has_newer_0b=1
+      break
+    fi
+  done
+
+  if (( ! has_newer_0b )) && () { (( $# )) } "$cache_file"(Nm-1L+0); then
     exit 0
   fi
 

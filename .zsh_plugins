@@ -52,8 +52,8 @@
 # Completion registration conventions:
 #   | Kind                              | Slot              | How to register                          |
 #   |-----------------------------------|-------------------|------------------------------------------|
-#   | #compdef file on fpath (_cmd)     | 0b (before pivot) | fpath+=… only; zicompinit discovers it   |
-#   | source/eval clap script           | 0c                | source; trailing compdef + zicdreplay   |
+#   | #compdef file on fpath (_cmd)     | 0b (before pivot) | fpath=("$dir" $fpath); zicompinit stubs  |
+#   | custom func / non-_cmd / init     | 0c                | source; trailing compdef + zicdreplay    |
 #   | argcomplete / complete -F         | 0c                | bashcompinit; prefer _comps[cmd]=_func   |
 #   | pure PATH / aliases / UX          | 0b or 1           | no completion API                        |
 #
@@ -79,6 +79,8 @@ zinit wait'0a' lucid for \
 zinit wait'0b' lucid for \
   toku-sa-n/zsh-dot-up \
   zdharma-continuum/fast-syntax-highlighting \
+  atload'bindkey "^[[A" history-substring-search-up; bindkey "^[[B" history-substring-search-down' \
+    zsh-users/zsh-history-substring-search \
   OMZ::lib/functions.zsh \
   trystan2k/zsh-tab-title \
   hlissner/zsh-autopair \
@@ -86,7 +88,9 @@ zinit wait'0b' lucid for \
   mafredri/zsh-async \
   as"program" pick"bin/git-fuzzy" bigH/git-fuzzy \
   iloveitaly/zsh-ai-completions \
-  multisrc"${HOME}/.config/mbianco/zsh_plugins/0b/*.zsh" \
+  as"null" id-as"local-0b" \
+    multisrc"${HOME}/.config/mbianco/zsh_plugins/0b/*.zsh" \
+    zdharma-continuum/null \
   'http://github.com/dolthub/dolt/blob/main/dolt.plugin.zsh' \
   'https://github.com/railwayapp/railpack/blob/main/railpack.plugin.zsh' \
   'https://github.com/junegunn/fzf/blob/v0.58.0/shell/completion.zsh' \
@@ -106,15 +110,14 @@ zinit wait'0b' lucid for \
 # ZINIT_COMPDEF_REPLAY while sourcing `multisrc`, even after compinit has run.
 # Plain `atload` (no leading `!`) runs after Zinit restores real `compdef`, so
 # `zicdreplay` flushes 0c/*.zsh registrations into `_comps`.
-# `ZSH_COMP_DEBUG=1` is an opt-in diagnostic check (note: `wintermi/zsh-gcloud`
-# loads after `local-0c`, so its `complete -F` calls are queued after this replay).
+# `ZSH_COMP_DEBUG=1` is an opt-in diagnostic check.
 zinit wait'0c' lucid for \
   as"null" id-as"local-0c" \
     atinit'autoload -Uz bashcompinit; bashcompinit' \
     atload'zicdreplay; [[ ${ZSH_COMP_DEBUG:-0} == 1 ]] && print -l "gcloud=${_comps[gcloud]:-none}" "grok=${_comps[grok]:-none}"' \
     multisrc"${HOME}/.config/mbianco/zsh_plugins/0c/*.zsh" \
     zdharma-continuum/null \
-  wintermi/zsh-gcloud \
+  atload'zicdreplay' wintermi/zsh-gcloud \
   Aloxaf/fzf-tab
 
 # TODO pnpm is just working off of npm completions for now :/
@@ -131,9 +134,11 @@ zinit wait'0c' lucid for \
 #   - lib/spectrum.zsh: 'spectrum_ls' alias to visually inspect colors
 #   - git-open: gh browse doesn't always work for repos I did not clone from my user
 zinit wait'1' lucid for \
-  multisrc"${HOME}/.config/mbianco/zsh_plugins/1/*.zsh" \
+  as"null" id-as"local-1" \
+    multisrc"${HOME}/.config/mbianco/zsh_plugins/1/*.zsh" \
+    zdharma-continuum/null \
   if'[[ "$OSTYPE" == darwin* || $+commands[notify-send] -eq 1 ]]' \
-  MichaelAquilina/zsh-auto-notify \
+    MichaelAquilina/zsh-auto-notify \
   chrissicool/zsh-256color \
   zpm-zsh/colors \
   OMZ::lib/spectrum.zsh \
@@ -157,13 +162,29 @@ zinit wait'10' lucid for \
     multisrc"${HOME}/.config/mbianco/zsh_plugins/10/*.zsh" \
     zdharma-continuum/null
 
-# Prompt : https://github.com/starship/starship
-zinit ice from"gh-r" as"command" atload'eval "$(starship init zsh)"'
-zinit load starship/starship
+# Prompt : https://github.com/starship/starship (installed via mise)
+# Cache `starship init zsh` keyed on both resolved binary path (handles mise
+# version switches / tarball mtimes) and binary mtime (handles in-place updates).
+() {
+  local starship_bin="${commands[starship]:-${XDG_DATA_HOME:-$HOME/.local/share}/mise/installs/starship/global/starship}"
+  [[ -x "$starship_bin" ]] || starship_bin="${XDG_DATA_HOME:-$HOME/.local/share}/mise/installs/starship/latest/starship"
+  [[ -x "$starship_bin" ]] || return 0
+
+  local real_bin="${starship_bin:A}"
+  local cache_file="${XDG_CACHE_HOME:-$HOME/.cache}/starship-init.zsh"
+  local header=""
+  [[ -r "$cache_file" ]] && IFS= read -r header < "$cache_file"
+
+  if [[ "$header" != "# $real_bin" || "$real_bin" -nt "$cache_file" ]]; then
+    mkdir -p "${cache_file:h}"
+    {
+      print -r -- "# $real_bin"
+      "$real_bin" init zsh --print-full-init
+    } >| "$cache_file" || command rm -f "$cache_file"
+  fi
+
+  [[ -s "$cache_file" ]] && source "$cache_file"
+}
 
 # zoxide needs to override this zinit alias
 unalias zi
-
-zinit load zsh-users/zsh-history-substring-search
-# zinit load zdharma-continuum/fast-syntax-highlighting
-# zinit load zsh-users/zsh-syntax-highlighting

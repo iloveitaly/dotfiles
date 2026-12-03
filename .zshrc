@@ -135,8 +135,7 @@ source ~/.zsh_plugins
 # Keep emacs bindings; $EDITOR can still be nvim for edit-command-line / external tools.
 bindkey -e
 
-bindkey "^[[A" history-substring-search-up # Up
-bindkey "^[[B" history-substring-search-down # Down
+# Up/Down history-substring-search bound in ~/.zsh_plugins (wait'0b')
 
 # match Cursor's ^k functionality
 bindkey "^K" kill-line
@@ -167,7 +166,7 @@ bindkey '^X^P' push-input
 # ===========
 
 # https://til.hashrocket.com/posts/7evpdebn7g-remove-duplicates-in-zsh-path
-typeset -aU path
+typeset -aU path fpath
 
 # https://github.com/ohmyzsh/ohmyzsh/blob/master/lib/misc.zsh
 autoload -Uz url-quote-magic

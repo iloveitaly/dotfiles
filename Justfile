@@ -22,9 +22,8 @@ upgrade:
     pnpx skills update -g -y
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
 
-    # this will update starship as well
     # zinit update has job-control/pager quirks in non-interactive subshells
-    echo "Please run \`zinit update\` in an interactive shell to update zinit plugins like starship."
+    echo "Please run \`zinit update\` in an interactive shell to update zinit plugins."
 
     just sync
 
@@ -32,6 +31,7 @@ upgrade:
 [macos]
 sync:
     rsync --exclude-from=install/standard-exclude.txt --exclude=.config/git/config -av . ~
+    rsync -av --delete --exclude='_*' .config/mbianco/zsh_plugins/ ~/.config/mbianco/zsh_plugins/
 
     # install hub config to ~/.gitconfig, then inject macOS auth include
     cp .config/git/config ~/.gitconfig

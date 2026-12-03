@@ -65,11 +65,9 @@ disabled = false
 # No native "missing venv" signal yet (https://github.com/starship/starship/issues/3251)
 [custom.novenv]
 description = "show indicator when venv is missing"
-command = """
-print "no-venv"
-"""
-when = '''[[ -f "requirements.txt" || -f "pyproject.toml" || -f "uv.lock" || -f "poetry.lock" || -f "Pipfile" || -f ".python-version" ]] && [[ -z "$VIRTUAL_ENV" ]]'''
-format = '[$output ](red)'
+when = '[ -z "$VIRTUAL_ENV" ] && { [ -f requirements.txt ] || [ -f pyproject.toml ] || [ -f uv.lock ] || [ -f poetry.lock ] || [ -f Pipfile ] || [ -f .python-version ]; }'
+shell = ["/bin/sh"]
+format = '[no-venv ](red)'
 
 [direnv]
 format = '[$symbol($loaded/)($allowed)]($style) '

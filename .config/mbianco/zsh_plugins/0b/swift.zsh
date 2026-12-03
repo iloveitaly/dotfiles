@@ -7,10 +7,10 @@ plugin_dir="${0:A:h}"
 cache_file="$plugin_dir/_swift"
 
 if (( $+commands[swift] )); then
-  if [[ ! -f "$cache_file" || ! $(/usr/bin/find "$cache_file" -mtime -15 2>/dev/null) ]]; then
-    swift package completion-tool generate-zsh-script > "$cache_file"
+  if () { (( ! $# )) } "$cache_file"(Nm-15L+0); then
+    swift package completion-tool generate-zsh-script >| "$cache_file" || command rm -f "$cache_file"
   fi
 
   # swift completion script cannot be executed directly, path to completion directory must be specified
-  fpath+=$plugin_dir
+  [[ -s "$cache_file" ]] && fpath=("$plugin_dir" $fpath)
 fi

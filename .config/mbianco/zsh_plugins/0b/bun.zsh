@@ -6,29 +6,28 @@
 
 # https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/bun/bun.plugin.zsh
 
-if (( ! $+commands[bun] )); then
-  return
-fi
+() {
+  (( $+commands[bun] )) || return 0
 
-# Match bun's global bin resolution:
-# https://github.com/oven-sh/bun/blob/main/src/install/PackageManager/PackageManagerOptions.zig
-local bun_bin_dir
-if [[ -n "${XDG_CACHE_HOME:-}" ]]; then
-  bun_bin_dir="$XDG_CACHE_HOME/.bun/bin"
-else
-  bun_bin_dir="$HOME/.bun/bin"
-fi
+  # Match bun's global bin resolution:
+  # https://github.com/oven-sh/bun/blob/main/src/install/PackageManager/PackageManagerOptions.zig
+  local bun_bin_dir
+  if [[ -n "${XDG_CACHE_HOME:-}" ]]; then
+    bun_bin_dir="$XDG_CACHE_HOME/.bun/bin"
+  else
+    bun_bin_dir="$HOME/.bun/bin"
+  fi
 
-# add the binary directory to the path
-export PATH="$bun_bin_dir:$PATH"
+  # add the binary directory to the path
+  export PATH="$bun_bin_dir:$PATH"
 
-local plugin_dir="${0:A:h}/${0:t:r}"
-mkdir -p "$plugin_dir"
-local cache_file="$plugin_dir/_bun"
+  local plugin_dir="$1"
+  local cache_file="$plugin_dir/_bun"
 
-if [[ ! -f "$cache_file" || ! $(/usr/bin/find "$cache_file" -mtime -15 2>/dev/null) ]]; then
-  SHELL=zsh bun completions >| "$cache_file"
-fi
+  if () { (( ! $# )) } "$cache_file"(Nm-15L+0); then
+    SHELL=zsh bun completions >| "$cache_file" || command rm -f "$cache_file"
+  fi
 
-# completion script cannot be executed directly, we must add the folder containing the completion script to the fpath
-fpath+="$plugin_dir"
+  # completion script cannot be executed directly, we must add the folder containing the completion script to the fpath
+  [[ -s "$cache_file" ]] && fpath=("$plugin_dir" $fpath)
+} "${0:A:h}"

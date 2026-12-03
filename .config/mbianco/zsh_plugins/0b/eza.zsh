@@ -3,11 +3,13 @@
 #
 # fpath + #compdef cache — must load in 0b/ before the compinit pivot.
 
-if (( $+commands[eza] )); then
-  local plugin_dir="${0:A:h}"
+() {
+  (( $+commands[eza] )) || return 0
+
+  local plugin_dir="$1"
   local cache_file="$plugin_dir/_eza"
 
-  if [[ ! -f "$cache_file" || ! $(/usr/bin/find "$cache_file" -mtime -15 2>/dev/null) ]]; then
+  if () { (( ! $# )) } "$cache_file"(Nm-15L+0); then
     local temporary_file="$cache_file.$$.tmp"
 
     if curl -fsSL \
@@ -19,5 +21,5 @@ if (( $+commands[eza] )); then
     fi
   fi
 
-  [[ -r "$cache_file" ]] && fpath+=$plugin_dir
-fi
+  [[ -s "$cache_file" ]] && fpath=("$plugin_dir" $fpath)
+} "${0:A:h}"
