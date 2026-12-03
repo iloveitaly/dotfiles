@@ -1,6 +1,7 @@
 # Navigation
 alias p="cd ~/Projects"
 alias e="cursor ."
+alias a="~/Assistants/"
 
 # File/Search/List
 alias ls='eza -l --group-directories-first'
