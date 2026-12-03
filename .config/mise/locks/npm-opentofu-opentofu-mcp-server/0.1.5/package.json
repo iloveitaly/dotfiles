@@ -1,0 +1,7 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "dependencies": {
+    "@opentofu/opentofu-mcp-server": "0.1.5"
+  }
+}
