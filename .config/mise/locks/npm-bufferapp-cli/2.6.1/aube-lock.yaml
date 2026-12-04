@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@bufferapp/cli':
-        specifier: 2.5.0
-        version: 2.5.0
+        specifier: 2.6.1
+        version: 2.6.1
 
 packages:
 
-  '@bufferapp/cli@2.5.0':
-    resolution: {integrity: sha512-E2bg6lk0udsFwXQ4VYu32oAS+Xy0ES+yG+TG8kQeWMGg2jB0C/oudxfVFpndYOrBSm4tX5VjJPPtAE9XStFjKg==}
+  '@bufferapp/cli@2.6.1':
+    resolution: {integrity: sha512-2CUWpH4Ry8Uxjw7klFxTunjeobOPCjqUGZGBJafojCmDdbYXoNF9+faK+mzYKP6BxAwjO37PIH998fMnx98P9w==}
     hasBin: true
 
   '@inquirer/ansi@2.1.1':
@@ -189,7 +189,7 @@ packages:
 
 snapshots:
 
-  '@bufferapp/cli@2.5.0':
+  '@bufferapp/cli@2.6.1':
     dependencies:
       '@inquirer/prompts': 8.5.2
       commander: 9.5.0

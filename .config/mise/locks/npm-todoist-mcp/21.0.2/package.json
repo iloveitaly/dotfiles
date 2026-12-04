@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "cf": "1.0.0-rc.6"
+    "@todoist/mcp": "21.0.2"
   }
 }
