@@ -110,17 +110,6 @@ asset_pattern = "*x86_64*musl*"
 [tools."github:atuinsh/atuin".platforms.linux-arm64]
 asset_pattern = "*aarch64*musl*"
 
-# Trippy's GNU release can target a newer glibc than older distros (e.g. Amazon Linux)
-# ship. Use its statically linked musl asset on Linux while leaving macOS defaults intact.
-[tools."github:fujiapple852/trippy"]
-version = "latest"
-
-[tools."github:fujiapple852/trippy".platforms.linux-x64]
-asset_pattern = "*x86_64*musl*"
-
-[tools."github:fujiapple852/trippy".platforms.linux-arm64]
-asset_pattern = "*aarch64*musl*"
-
 [settings]
 experimental = true
 
