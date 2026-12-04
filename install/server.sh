@@ -53,12 +53,12 @@ case "${ID:-}" in
     package_manager=pacman
     # Arch does not support partial upgrades; update the system with its packages.
     run_sudo "upgrade system packages and install bootstrap dependencies with pacman" \
-      pacman -Syu --needed --noconfirm zsh curl ca-certificates git rsync
+      pacman -Syu --needed --noconfirm zsh curl ca-certificates git rsync mtr
     ;;
   debian|ubuntu)
     package_manager=apt
     run_sudo "refresh apt package lists" apt-get update
-    run_sudo "install bootstrap dependencies" apt-get install -y zsh curl ca-certificates git rsync build-essential
+    run_sudo "install bootstrap dependencies" apt-get install -y zsh curl ca-certificates git rsync build-essential mtr-tiny
     ;;
   *)
     echo "Unsupported distribution: ${ID:-unknown}. Expected debian, ubuntu, arch, or omarchy." >&2

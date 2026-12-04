@@ -11,7 +11,7 @@ brew "wget"
 brew "ngrep" # network grep
 brew "optipng"
 brew "iftop" # network top
-brew "trippy" # traceroute
+brew "mtr" # traceroute + ping
 brew "lftp"
 brew "iproute2mac"
 brew "wakeonlan"

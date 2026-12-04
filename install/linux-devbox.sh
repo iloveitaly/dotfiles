@@ -41,7 +41,7 @@ sudo apt install -y \
   git vim lynx rename wget ngrep iftop lftp httpie ncdu curl gawk jq sqlite3 zsh \
   entr prettyping less bc tree htop dnsutils moreutils qpdf \
   rsync watch iotop powertop libreadline-dev libffi-dev libyaml-dev \
-  nmap
+  nmap mtr-tiny
 
 # Rex Server & CLI (sets up apt repo if missing and upgrades package)
 curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
