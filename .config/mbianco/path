@@ -21,6 +21,11 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 # poetry, orb, mise, etc
 export PATH="$HOME/.local/bin:$PATH"
 
+# OpenCode CLI
+if [[ -d "$HOME/.opencode/bin" ]]; then
+  export PATH="$HOME/.opencode/bin:$PATH"
+fi
+
 if [[ "$OSTYPE" == linux* && -n "${REX_BLOCK:-}" ]] && command -v rex >/dev/null 2>&1; then
   export BROWSER="rex open"
 fi
