@@ -35,7 +35,4 @@ mackup backup
 # mysql + postgres should be managed in containers
 
 cp ~/Library/Application\ Support/Code/User/{settings,keybindings}.json .vscode/
-cp ~/Library/Application\ Support/Cursor/User/{settings,keybindings}.json .cursor/
-
-cp ~/.gemini/settings.json .gemini/
-cp ~/.claude/settings.json .claude/
+cp ~/.config/karabiner/karabiner.json .config/karabiner/
