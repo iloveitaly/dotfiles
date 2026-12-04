@@ -8,7 +8,10 @@ sync:
 	rsync -a --exclude-from={{ root }}/../install/standard-exclude.txt --exclude='.config/git/config' {{ root }}/../ ~/
 	# install hub config to ~/.gitconfig, then inject Linux auth include
 	cp {{ root }}/../.config/git/config ~/.gitconfig
-	lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
+	export PATH="${HOME}/.local/bin:${PATH}"; (( $+commands[lineinfile] )) || { { (( $+commands[uv] )) && uv tool install lineinfile || mise -C ~ exec -- uv tool install lineinfile; } && rehash; }; lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
+	# Merge Docker client defaults (.config/docker/defaults.json) into ~/.docker/config.json
+	# without clobbering runtime auths/contexts (Docker has no config.d or env var for psFormat).
+	just --justfile {{ root }}/../Justfile --working-directory ~ sync-docker-config
 	# Omarchy host overlay (anchor / so hypr/scripts still syncs)
 	rsync -a --exclude '/Justfile' --exclude '/AGENTS.md' --exclude '/README.md' --exclude '/scripts/' --exclude '/etc/' {{ root }}/ ~/
 	# macOS clipboard shims (relay OSC 52 over SSH/tmux via osc, same as linux-devbox / server.sh)
@@ -44,29 +47,25 @@ sync:
 	if (( $+commands[hyprctl] )); then if [[ -z ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then hypr_dirs=( "${XDG_RUNTIME_DIR:-/run/user/$UID}"/hypr/*(N) ); (( ${#hypr_dirs} > 0 )) && export HYPRLAND_INSTANCE_SIGNATURE="${hypr_dirs[-1]:t}"; fi; if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then hyprctl reload >/dev/null 2>&1 || true; else echo "hyprctl: skipped (no active Hyprland session)"; fi; fi
 	# keyd-application-mapper only starts via Hyprland exec-once; re-ensure after sync
 	bash {{ root }}/scripts/ensure-keyd-application-mapper.sh
-	# shared .gitconfig pins macOS GCM / 1Password SSH-sign paths — rewrite Arch overrides after rsync
+	# Arch git overrides after rsync (gpg.ssh.program=ssh-keygen + signingkey live in .config/git/auth-linux)
 	git config --global --replace-all gpg.format ssh
-	git config --global --replace-all gpg.ssh.program /opt/1Password/op-ssh-sign
 	git config --global --unset-all gpg.program 2>/dev/null || true
 	[[ -x /usr/lib/git-core/git-credential-libsecret ]] && git config --global --replace-all credential.helper libsecret || git config --global --replace-all credential.helper store
 	git config --global --replace-all commit.gpgsign true
 	git config --global --replace-all core.editor "nvim +startinsert"
 	@echo "{{GREEN}}ok{{NORMAL}}  omarchy sync"
 
-# Arch git/1Password SSH-sign + docker + keyd group + login shell. Each recipe line is a new shell.
+# Arch git + keyd group + login shell + Tailscale + sshd. Each recipe line is a new shell.
 configure:
 	# install hub config to ~/.gitconfig, then inject Linux auth include
 	cp {{ root }}/../.config/git/config ~/.gitconfig
-	lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
-	# shared .gitconfig pins macOS GCM / 1Password SSH-sign paths — Arch overrides
+	export PATH="${HOME}/.local/bin:${PATH}"; (( $+commands[lineinfile] )) || { { (( $+commands[uv] )) && uv tool install lineinfile || mise -C ~ exec -- uv tool install lineinfile; } && rehash; }; lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
+	# Arch git overrides (gpg.ssh.program=ssh-keygen + signingkey live in .config/git/auth-linux)
 	git config --global --replace-all gpg.format ssh
-	git config --global --replace-all gpg.ssh.program /opt/1Password/op-ssh-sign
 	git config --global --unset-all gpg.program 2>/dev/null || true
 	[[ -x /usr/lib/git-core/git-credential-libsecret ]] && git config --global --replace-all credential.helper libsecret || git config --global --replace-all credential.helper store
 	git config --global --replace-all commit.gpgsign true
 	git config --global --replace-all core.editor "nvim +startinsert"
-	# Drop macOS Docker leftovers (OrbStack / osxkeychain). Docker recreates config as needed.
-	rm -f ~/.docker/config.json
 	getent group keyd >/dev/null 2>&1 && sudo usermod -aG keyd "$USER"
 	# Login shell → zsh (install-pkgs ensures the package). Skip if already set.
 	zsh_path="$(command -v zsh)"; if [[ -n "$zsh_path" && -x "$zsh_path" ]]; then grep -qxF "$zsh_path" /etc/shells 2>/dev/null || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null; [[ "$(getent passwd "$USER" | cut -d: -f7)" == "$zsh_path" ]] || sudo chsh -s "$zsh_path" "$USER"; fi
@@ -104,23 +103,45 @@ install-tailscale:
 
 install: install-pkgs sync configure
 
+# Update Omarchy/Arch/AUR packages, user-local Vicinae, and Omarchy-specific mise setup (does not run root `upgrade`).
+upgrade *args:
+	# Sync shared + Omarchy dotfiles first so ~/.config/mise/config.toml & lockfile are current before upgrading
+	just sync
+	# Self-update official ~/.local/bin/mise (pacman only updates /usr/bin/mise)
+	export PATH="${HOME}/.local/bin:${PATH}"; [[ -x "${HOME}/.local/bin/mise" ]] && mise self-update -y || true
+	# Run from ~ so omarchy-update-mise upgrades ~/.config/mise/ instead of mutating the dotfiles repo's mise.lock
+	# Scope lockfile resolution to linux-x64 so mise doesn't re-resolve 10+ irrelevant platforms from the synced lockfile
+	cd ~ && export PATH="${HOME}/.local/bin:${PATH}" MISE_LOCKFILE_PLATFORMS=linux-x64 && omarchy update {{ args }}
+	# Ensure newly synced tools in ~/.config/mise/config.toml are installed and upgrade yazi plugins (avoid pruning under live sessions)
+	export PATH="${HOME}/.local/bin:${PATH}" MISE_LOCKFILE_PLATFORMS=linux-x64; mise -C ~ install -y
+	export PATH="${HOME}/.local/bin:${PATH}"; mise -C ~ exec -- ya pkg upgrade --discard 2>/dev/null || mise -C ~ exec -- ya pkg install --discard 2>/dev/null || true
+	# Re-apply Omarchy/Linux permissions that get reset when mise replaces versioned binaries
+	if getent group onepassword-cli >/dev/null 2>&1; then for op in ~/.local/share/mise/installs/1password-cli/*/op(N); do [[ "$(stat -c '%U:%G %a' "$op")" == "root:onepassword-cli 2755" ]] || { sudo chown root:onepassword-cli "$op"; sudo chmod 2755 "$op"; }; done; fi
+	# Update user-local Vicinae (outside pacman/AUR) and restore input-server capabilities
+	if [[ -d "$HOME/.local/lib/vicinae" ]]; then curl -fsSL https://vicinae.com/install | bash -s -- --prefix "$HOME/.local"; input_server="$HOME/.local/lib/vicinae/usr/libexec/vicinae/vicinae-input-server"; if [[ -x "$input_server" ]] && ! getcap "$input_server" 2>/dev/null | grep -q cap_dac_override; then sudo setcap cap_dac_override=ep "$input_server"; fi; systemctl --user daemon-reload && systemctl --user try-restart vicinae.service 2>/dev/null || true; fi
+	@echo "{{GREEN}}ok{{NORMAL}}  omarchy upgrade"
+
 install-pkgs:
+	# Prompt for sudo upfront so unattended steps below don't stall and time out mid-recipe
+	sudo -v
 	# mise → ~/.local/bin/mise (same install script as install/server.sh)
 	[[ -x "${HOME}/.local/bin/mise" ]] || curl https://mise.run | sh
+	# lineinfile used by `sync` / `configure` to prepend git auth include
+	export PATH="${HOME}/.local/bin:${PATH}"; (( $+commands[lineinfile] )) || { (( $+commands[uv] )) && uv tool install lineinfile || mise -C "{{ root }}/.." exec -- uv tool install lineinfile; }
 	# yazi + plugins (install from package.toml or add git plugin)
 	export PATH="${HOME}/.local/bin:${PATH}"; mise install yazi; mise exec -- ya pkg install --discard 2>/dev/null || mise exec -- ya pkg add yazi-rs/plugins:git 2>/dev/null || true
 	# bc: git-fuzzy layout math (preview %); without it fzf gets "invalid preview window option: %"
 	# bind: dig / host / nslookup (package provides bind-tools / dnsutils)
-	sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind tailscale
-	sudo systemctl enable --now tailscaled.service
+	pacman -Qq zsh tmux gnupg entr bc bind mtr tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind mtr tailscale
+	systemctl is-enabled --quiet tailscaled.service && systemctl is-active --quiet tailscaled.service || sudo systemctl enable --now tailscaled.service
 	# Tailscale: exit node sysctl forwarding and routing
 	just install-tailscale
-	# Rex Server & CLI (ensures /etc/pacman.d/rex.conf and upgrades rex without triggering omarchy-update-pacman-guard)
-	curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
+	# Rex Server & CLI (ensures /etc/pacman.d/rex.conf; subsequent upgrades flow through pacman/`just upgrade`)
+	[[ -f /etc/pacman.d/rex.conf ]] && (( $+commands[rex] )) || curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
 	omarchy pkg drop wayvnc 2>/dev/null || true
-	omarchy pkg aur add slack-desktop
+	pacman -Qq slack-desktop >/dev/null 2>&1 || omarchy pkg aur add slack-desktop
 	# Todoist: webapp (always current) — drop legacy AppImage if present
-	omarchy pkg drop todoist-appimage
+	omarchy pkg drop todoist-appimage 2>/dev/null || true
 	# Vicinae (Raycast-style launcher). User-local install avoids AUR sudo in some envs.
 	# Prefer AUR when available: omarchy pkg aur add vicinae-bin
 	command -v vicinae >/dev/null || curl -fsSL https://vicinae.com/install | bash -s -- --prefix "$HOME/.local"
@@ -130,30 +151,33 @@ install-pkgs:
 	systemctl --user enable --now vicinae.service 2>/dev/null || true
 	# Snippet expansion / paste need evdev/uinput via input-server capabilities
 	input_server="$HOME/.local/lib/vicinae/usr/libexec/vicinae/vicinae-input-server"; if [[ -x "$input_server" ]] && ! getcap "$input_server" 2>/dev/null | grep -q cap_dac_override; then sudo setcap cap_dac_override=ep "$input_server"; fi
-	omarchy install browser chrome
+	(( $+commands[google-chrome-stable] )) || omarchy install browser chrome
 	omarchy default browser chrome 2>/dev/null || true
 	# Stock Omarchy base ships Chromium; drop it — Chrome is the only browser here
-	omarchy pkg drop chromium
+	omarchy pkg drop chromium 2>/dev/null || true
 	# Webapps: Superhuman needs dedicated launchers — omarchy-launch-or-focus-webapp eval-splits
 	# "--profile-directory=Profile 1" into Profile + 1 and opens the wrong Chrome profile.
 	# Window class patterns: ...__-Default / ...__-Profile_1. Prefer duckduckgo icons.
-	icon="https://icons.duckduckgo.com/ip3/superhuman.com.ico" url="https://mail.superhuman.com" \
-		&& omarchy webapp install "Superhuman Work" "$url" "$icon" "omarchy-launch-or-focus mail.superhuman.com__-Default superhuman-work" \
-		&& omarchy webapp install "Superhuman Personal" "$url" "$icon" "omarchy-launch-or-focus mail.superhuman.com__-Profile_1 superhuman-personal"
-	icon="https://icons.duckduckgo.com/ip3/music.youtube.com.ico" url="https://music.youtube.com/" && omarchy webapp install "YouTube Music" "$url" "$icon" "omarchy-launch-or-focus-webapp \"YouTube Music\" $url"
+	just _install-webapp "Superhuman Work" "https://mail.superhuman.com" "https://icons.duckduckgo.com/ip3/superhuman.com.ico" "omarchy-launch-or-focus mail.superhuman.com__-Default superhuman-work"
+	just _install-webapp "Superhuman Personal" "https://mail.superhuman.com" "$HOME/.local/share/icons/hicolor/256x256/apps/superhuman-work.png" "omarchy-launch-or-focus mail.superhuman.com__-Profile_1 superhuman-personal"
+	just _install-webapp "YouTube Music" "https://music.youtube.com/" "https://icons.duckduckgo.com/ip3/music.youtube.com.ico" 'omarchy-launch-or-focus-webapp "YouTube Music" https://music.youtube.com/'
 	# Grok web UI: normal Chrome window (tabs). Launcher is grok-web — do NOT overwrite
 	# ~/.local/bin/grok (xAI Grok Build CLI → ~/.grok/bin/grok).
-	icon="https://icons.duckduckgo.com/ip3/grok.com.ico" url="https://grok.com" && omarchy webapp install "Grok" "$url" "$icon" "grok-web"
+	just _install-webapp "Grok" "https://grok.com" "https://icons.duckduckgo.com/ip3/grok.com.ico" "grok-web"
 	# Ensure CLI symlink is not a webapp script (agent-style install layout)
 	[[ -L ~/.local/bin/grok || ! -e ~/.local/bin/grok ]] || true
 	[[ -x ~/.grok/bin/grok ]] && ln -sfn ~/.grok/bin/grok ~/.local/bin/grok
-	icon="https://icons.duckduckgo.com/ip3/app.grammarly.com.ico" url="https://app.grammarly.com/" && omarchy webapp install "Grammarly" "$url" "$icon" "omarchy-launch-or-focus-webapp app.grammarly.com $url"
+	just _install-webapp "Grammarly" "https://app.grammarly.com/" "https://icons.duckduckgo.com/ip3/app.grammarly.com.ico" "omarchy-launch-or-focus-webapp app.grammarly.com https://app.grammarly.com/"
 	# Gemini webapp: Default Chrome profile. Launcher gemini-web — not the gemini CLI stub.
-	icon="https://icons.duckduckgo.com/ip3/gemini.google.com.ico" url="https://gemini.google.com" && omarchy webapp install "Gemini" "$url" "$icon" "gemini-web"
+	just _install-webapp "Gemini" "https://gemini.google.com" "https://icons.duckduckgo.com/ip3/gemini.google.com.ico" "gemini-web"
 	# Todoist webapp (replaces todoist-appimage). One window per workspace via todoist launcher.
-	icon="https://icons.duckduckgo.com/ip3/todoist.com.ico" url="https://app.todoist.com/app" && omarchy webapp install "Todoist" "$url" "$icon" "todoist"
+	just _install-webapp "Todoist" "https://app.todoist.com/app" "https://icons.duckduckgo.com/ip3/todoist.com.ico" "todoist"
 	rm -f ~/.local/share/applications/todoist.desktop
 	omarchy webapp remove Superhuman Basecamp Figma X Fizzy 2>/dev/null || true
 	# mise `op` must be setgid root:onepassword-cli or it won't talk to the 1Password desktop app
-	if getent group onepassword-cli >/dev/null 2>&1; then for op in ~/.local/share/mise/installs/1password-cli/*/op(N); do sudo chown root:onepassword-cli "$op"; sudo chmod 2755 "$op"; done; fi
+	if getent group onepassword-cli >/dev/null 2>&1; then for op in ~/.local/share/mise/installs/1password-cli/*/op(N); do [[ "$(stat -c '%U:%G %a' "$op")" == "root:onepassword-cli 2755" ]] || { sudo chown root:onepassword-cli "$op"; sudo chmod 2755 "$op"; }; done; fi
 	@echo "{{GREEN}}ok{{NORMAL}}  omarchy install-pkgs"
+
+# Idempotent webapp installer: reuses cached icon if already present (avoids DuckDuckGo timeouts on re-runs) and retries once on fresh fetch.
+_install-webapp name url icon exec:
+	@slug="$(printf '%s\n' {{ quote(name) }} | tr '[:upper:]' '[:lower:]' | sed 's/[^[:alnum:]]\+/-/g; s/^-//; s/-$//')"; icon={{ quote(icon) }}; [[ -s "$HOME/.local/share/icons/hicolor/256x256/apps/$slug.png" ]] && icon="$slug"; omarchy webapp install {{ quote(name) }} {{ quote(url) }} "$icon" {{ quote(exec) }} || { sleep 2; omarchy webapp install {{ quote(name) }} {{ quote(url) }} "$icon" {{ quote(exec) }}; }

@@ -242,8 +242,9 @@ Intentionally **not** remapped in keyd: **C/V/X** (clipboard, Hyprland), **Q** (
 ```bash
 cd omarchy
 just install    # packages + sync + configure
+just upgrade    # omarchy update + user-local Vicinae + Omarchy mise fixups (op/yazi)
 just sync       # keyd + Hyprland + sshd drop-in + ghostty local, reload
-just configure  # docker cleanup, keyd, login shell, editor, Tailscale, sshd
+just configure  # git, keyd, login shell, editor, Tailscale, sshd
 just configure-ssh  # sshd on Tailscale IPs only + UFW on tailscale0
 ```
 
