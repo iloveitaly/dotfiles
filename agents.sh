@@ -5,7 +5,7 @@
 ####################
 
 # playwright-style browser automation & persistent Python CLI/MCP tools
-uv tool install 'camoufox[gui,geoip]'
+uv tool install 'camoufox[geoip]'
 uv tool install notebooklm-mcp-cli
 uv tool install clean-workspace
 uv tool install lineinfile
