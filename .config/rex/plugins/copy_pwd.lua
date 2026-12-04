@@ -12,6 +12,16 @@ local function show_toast(title, msg)
   })
 end
 
+local function decode_file_uri(raw)
+  if raw:sub(1, 7) ~= "file://" then
+    return raw
+  end
+  local path = raw:gsub("^file://[^/]*", "")
+  return (path:gsub("%%(%x%x)", function(hex)
+    return string.char(tonumber(hex, 16))
+  end))
+end
+
 local function get_block_pwd(session_id, block_id)
   -- 1. Check reported PWD (e.g. from OSC 7)
   local pwd_res = rex.block.call("com.superlogical.terminal", "pwd", {
@@ -19,7 +29,7 @@ local function get_block_pwd(session_id, block_id)
     block_id = block_id,
   })
   if pwd_res and pwd_res.pwd and pwd_res.pwd ~= "" then
-    local path = pwd_res.pwd:gsub("^file://[^/]*", "")
+    local path = decode_file_uri(pwd_res.pwd)
     if path ~= "" then return path end
   end
 
@@ -68,7 +78,7 @@ function M.setup(opts)
         error("Failed to determine working directory for pane", 0)
       end
 
-      local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = pwd })
+      local r, exec_err = rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = pwd })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)
       end

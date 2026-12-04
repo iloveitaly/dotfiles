@@ -39,7 +39,7 @@ return M
 - **Uppercase keys:** Write `ctrl+h>shift+y`, not `ctrl+h>Y`. Rex normalizes `Y` to `y`, which silently collides with the lowercase binding.
 - **Errors:** `rex.session.*` and `rex.block.call` return `nil, err` on failure instead of raising. Check the result and call `error(msg, 0)` so the message reaches the user.
 - **Notifications:** Rex has no native toast API. Use `osascript -e 'display notification ...'` via `rex.exec` (see `copy_last_cmd.lua`).
-- **Clipboard:** `rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = text })`. The `LC_CTYPE` keeps non-ASCII text intact under the daemon's environment.
+- **Clipboard:** `rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = text })`. The `LC_CTYPE` keeps non-ASCII text intact under the daemon's environment.
 
 ## Shell Execution for Blocks & Layers
 
@@ -57,6 +57,7 @@ local layer, err = rex.session.new_layer({
   focus = true,
   layout = rex.layout.block({
     flavor = "com.superlogical.terminal.shell",
+    label = "<label>",
     options = {
       shell = "none",                  -- command already invokes zsh -l -c
       theme = { background = "#282c34" },
@@ -83,8 +84,8 @@ if not layer then error("my_action: " .. tostring(err), 0) end
 - **Home-server execution:** `init.lua` actions run on the local home server. When an action is triggered on a remote host (`ctx.server` set), `rex.session.*`, `rex.block.call`, and `rex.call` target `ctx.server` — always pass explicit `session_id` and `block_id` on `rex.block.call` — while `rex.exec` always runs locally on the home server.
 - **Session inference via `REX_BLOCK`:** Rex sets `REX_BLOCK` (not `REX_SESSION`) in terminals; CLI commands infer the session automatically when `-s` is omitted.
 - **Native Command Palette (`rex.ui.pick` / `rex.ui.input`):** Must be called directly from `run` (or a direct helper), never through `pcall`/`xpcall` or `rex.invoke`.
-- **Client actions, ports, status & history:** Use `rex.client.queue` (inside an action) or `client.perform` (via `rex.call`) for client-owned actions like `session.select`, `program_status` / `ports` on `com.superlogical.terminal`, `focus_history.reverse` for MRU jumps, and `rex.set("resume.trust.*", ...)` in `init.lua` for Program Resume.
-- **Built-in remote open:** Use `rex open <url|file>` (including `BROWSER="rex open"` inside Linux Rex terminals) to open URLs, port-forwarded `localhost` links, and files on the connected Rex app.
+- **Client actions, ports, status & history:** Use `rex.client.queue` (inside an action) or `client.perform` (via `rex.call`) for client-owned actions like `session.select`, `rex.session.set_layer_state` (with `focus = true`) for floating layer restoration, `tiled_zoomed_block_id` alongside `zoomed_block_id` on `session.view`, `program_status` / `ports` / `modes` on `com.superlogical.terminal`, `focus_history.reverse` for MRU jumps, and `rex.set("resume.trust.*", ...)` in `init.lua` for Program Resume.
+- **Built-in remote open:** Use `rex open <url|file>` (or `rex-open`) to open URLs, port-forwarded `localhost` links, and files on the connected Rex app. Rex terminals automatically set `BROWSER=rex-open` unless `BROWSER` is already set (or `REX_BROWSER=off` in the server env).
 - **Bundled CLI path:** On macOS, the Rex.app CLI lives at `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` (added to `PATH` in `.config/mbianco/path`).
 
 ### PATH & Tool Resolution
@@ -108,9 +109,9 @@ Floating layers have a transparent backdrop by default. Always set `options.them
 ## Reading Terminal Content
 
 - **Large scrollback:** In a shell script inside the layer, prefer `rex capture -s "$1" -b "$2" --trim > "$tmp"`. Calling `rex.block.call(terminal, "format", ...)` from Lua fails with `too_large` once output passes about 960 KiB unless you page it with `max_bytes` and `blob_read`.
-- **Small reads in Lua** (last command, title) are fine with `rex.block.call("com.superlogical.terminal", "format", { format = "text", trim = true })`.
+- **Small reads in Lua** (last command, title) are fine with `rex.block.call("com.superlogical.terminal", "format", { format = "text", trim = true, unwrap = true })` (add `max_bytes` + `blob_read` for unbounded scrollback).
 - **Formats:** `text` is plain, `html` keeps styling and `<a href>` links, and `vt` keeps raw escape sequences (including OSC 8 hyperlinks).
-- **Alternate screen:** Full-screen programs (nvim, Claude Code, lazygit) have no scrollback, so capture returns only the visible screen.
+- **Alternate screen:** Full-screen programs (nvim, Claude Code, lazygit) have no scrollback, so capture returns only the visible screen. Check `rex.block.call("com.superlogical.terminal", "modes", ...).screen == "alternate"` to detect full-screen programs without waking an idle terminal.
 - **Working directory:** `pwd` is empty unless the shell emits OSC 7. Fall back to `process` → `foreground.cwd` (see `copy_pwd.lua`).
 
 ## Finding API Details

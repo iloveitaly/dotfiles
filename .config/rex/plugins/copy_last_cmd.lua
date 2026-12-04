@@ -57,12 +57,23 @@ local function join_lines(lines)
   return join_strings(lines, "\n")
 end
 
+local function ensure_primary_screen(session_id, block_id)
+  local modes_res = rex.block.call("com.superlogical.terminal", "modes", {
+    session_id = session_id,
+    block_id = block_id,
+  })
+  if modes_res and modes_res.screen == "alternate" then
+    error("Cannot copy last command while in a full-screen program (alternate screen)", 0)
+  end
+end
+
 local function read_terminal_content(session_id, block_id)
   local res, err = rex.block.call("com.superlogical.terminal", "format", {
     session_id = session_id,
     block_id = block_id,
     format = "text",
     trim = true,
+    unwrap = true,
     max_bytes = MAX_FORMAT_BYTES,
   })
   if not res or not res.content then
@@ -156,10 +167,11 @@ function M.setup(opts)
     keywords = "copy last command output scrollback clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
+      ensure_primary_screen(ctx.session_id, ctx.block_id)
       local content = read_terminal_content(ctx.session_id, ctx.block_id)
 
       local text_to_copy, cmd_name, line_count = get_last_cmd_and_output(content)
-      local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = text_to_copy })
+      local r, exec_err = rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = text_to_copy })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)
       end

@@ -3,8 +3,9 @@
 --
 -- Approach:
 -- Rex does not currently expose native semantic prompt/input zones (OSC 133) or
--- in-progress input line APIs to Lua. We read the terminal tail via `format` with
--- `max_bytes` and `blob_read` (so large scrollbacks >960 KiB do not fail with
+-- in-progress input line APIs to Lua. We first check `modes` to skip alternate-screen
+-- full-screen TUIs, then read the unwrapped terminal tail via `format` (`unwrap = true`,
+-- `max_bytes`, and `blob_read` so large scrollbacks >960 KiB do not fail with
 -- `too_large`), find the newest prompt line (detecting Starship '❯' / '❮' prompt
 -- symbols with optional module prefixes such as mise/direnv and trailing NBSP \194\160
 -- or whitespace), extract the in-progress command line, and include any continuation
@@ -107,12 +108,23 @@ end
 local MAX_FORMAT_BYTES = 983040
 local PROMPT_TAIL_BYTES = 262144
 
+local function ensure_primary_screen(session_id, block_id)
+  local modes_res = rex.block.call("com.superlogical.terminal", "modes", {
+    session_id = session_id,
+    block_id = block_id,
+  })
+  if modes_res and modes_res.screen == "alternate" then
+    error("Cannot copy prompt while in a full-screen program (alternate screen)", 0)
+  end
+end
+
 local function read_terminal_tail(session_id, block_id)
   local res, err = rex.block.call("com.superlogical.terminal", "format", {
     session_id = session_id,
     block_id = block_id,
     format = "text",
     trim = true,
+    unwrap = true,
     max_bytes = MAX_FORMAT_BYTES,
   })
   if not res or not res.content then
@@ -164,12 +176,14 @@ function M.setup(opts)
     title = "Copy Current Prompt",
     category = "Workflows",
     description = "Copy the currently typed shell command to the macOS clipboard",
+    keywords = "copy current prompt command input line clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
+      ensure_primary_screen(ctx.session_id, ctx.block_id)
       local content = read_terminal_tail(ctx.session_id, ctx.block_id)
 
       local text_to_copy = get_current_prompt(content)
-      local r, exec_err = rex.exec({ "env", "LC_CTYPE=UTF-8", "pbcopy" }, { stdin = text_to_copy })
+      local r, exec_err = rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = text_to_copy })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)
       end

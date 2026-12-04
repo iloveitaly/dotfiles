@@ -8,6 +8,7 @@ local M = {}
 local TERMINAL_CREATOR = "com.superlogical.terminal"
 local SWITCH_TITLE_PREFIX = "__REX_TAB_SWITCH__:"
 local SELF_PROCESS_NAME = "rex-tab-switcher"
+local SELF_BLOCK_LABEL = "tab-switcher"
 local MAX_PICK_ITEMS = 2000
 
 local STATUS_PRIORITY = {
@@ -128,11 +129,17 @@ local function find_local_rex_bin()
     end
   end
 
-  local bundled_cli = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
-  local chk = rex.exec({ "test", "-x", bundled_cli })
-  if chk and chk.ok then
-    cached_rex_bin = bundled_cli
-    return bundled_cli
+  local home = os.getenv("HOME") or ""
+  local fallback_bins = {
+    home ~= "" and (home .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex") or nil,
+    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex",
+  }
+  for _, candidate in ipairs(fallback_bins) do
+    local chk = rex.exec({ "test", "-x", candidate })
+    if chk and chk.ok then
+      cached_rex_bin = candidate
+      return candidate
+    end
   end
 
   cached_rex_bin = "rex"
@@ -171,6 +178,9 @@ local function pick_program_status(records)
         else
           best_label = rec.state
         end
+        if type(rec.progress) == "number" and rec.progress >= 0 and rec.progress <= 100 then
+          best_label = best_label .. " " .. tostring(rec.progress) .. "%"
+        end
       end
     end
   end
@@ -206,6 +216,16 @@ local function format_ports(ports_list)
   return out
 end
 
+local function decode_file_uri(raw)
+  if raw:sub(1, 7) ~= "file://" then
+    return raw
+  end
+  local path = raw:gsub("^file://[^/]*", "")
+  return (path:gsub("%%(%x%x)", function(hex)
+    return string.char(tonumber(hex, 16))
+  end))
+end
+
 local function get_block_metadata(api, session_id, block)
   local is_terminal = (not block.creator_name or block.creator_name == TERMINAL_CREATOR)
   if not is_terminal then
@@ -232,7 +252,7 @@ local function get_block_metadata(api, session_id, block)
     block_id = block.block_id,
   })
   if pwd_res and type(pwd_res.pwd) == "string" and pwd_res.pwd ~= "" then
-    local stripped = pwd_res.pwd:gsub("^file://[^/]*", "")
+    local stripped = decode_file_uri(pwd_res.pwd)
     if stripped ~= "" then
       pwd_path = stripped
     end
@@ -355,11 +375,14 @@ local function resolve_target_client_id(api, preferred_client_id)
 
   local apps = {}
   for _, c in ipairs(res.clients) do
-    if preferred_client_id and c.client_id == preferred_client_id then
-      return preferred_client_id
-    end
-    if c.info and c.info.kind == "app" then
-      apps[#apps + 1] = c
+    local is_connected = (c.connection_state == nil or c.connection_state == "connected")
+    if is_connected then
+      if preferred_client_id and c.client_id == preferred_client_id then
+        return preferred_client_id
+      end
+      if c.info and c.info.kind == "app" then
+        apps[#apps + 1] = c
+      end
     end
   end
 
@@ -390,9 +413,10 @@ local function collect_server_entries(api, server_label, machine_name, preferred
   for _, s in ipairs(list_res.sessions or {}) do
     local view = api.session.view({ session_id = s.session_id })
     if not view then
-      -- Fresh streams (such as rex.server() or rex do) may need attaching before session.view
-      api.session.attach({ session_id = s.session_id })
-      view = api.session.view({ session_id = s.session_id })
+      -- Fresh streams (such as rex.server() or rex do) may need attaching before session.view;
+      -- session.attach returns the current view directly.
+      local att = api.session.attach({ session_id = s.session_id })
+      view = (att and att.view) or api.session.view({ session_id = s.session_id })
     end
 
     local session_name = sanitize_field(s.label, s.session_id)
@@ -400,11 +424,11 @@ local function collect_server_entries(api, server_label, machine_name, preferred
     for w_idx, w in ipairs((view and view.windows) or {}) do
       for _, layer in ipairs(w.layers or {}) do
         for b_idx, blk in ipairs(layer.blocks or {}) do
-          if blk.block_id and blk.block_id ~= "" then
+          if blk.block_id and blk.block_id ~= "" and blk.label ~= SELF_BLOCK_LABEL then
             local meta = get_block_metadata(api, s.session_id, blk)
             if meta.app ~= SELF_PROCESS_NAME then
               local loc = format_location(w, w_idx, layer, b_idx)
-              if w.zoomed_block_id == blk.block_id then
+              if w.zoomed_block_id == blk.block_id or w.tiled_zoomed_block_id == blk.block_id then
                 loc = loc .. " [zoom]"
               end
 
@@ -728,7 +752,7 @@ local function switch_entry_in_lua(ctx, entry, local_rex_bin)
   local api = (entry.server == active_server) and rex or rex.server(entry.server)
 
   if entry.layer_kind == "floating" and entry.layer_id ~= "none" then
-    api.call("session.set_layer_state", {
+    api.session.set_layer_state({
       session_id = entry.session_id,
       layer_id = entry.layer_id,
       state = "normal",
@@ -868,6 +892,7 @@ fi
     focus = true,
     layout = rex.layout.block({
       flavor = "com.superlogical.terminal.shell",
+      label = SELF_BLOCK_LABEL,
       options = {
         shell = "none",
         theme = {
@@ -938,7 +963,7 @@ local function run_switcher(ctx, ui_mode, preview, bounds, bg_color)
   local want_pick = (ui_mode == "pick" or ui_mode == "auto")
   if want_pick then
     local items = build_pick_items(entries)
-    local picked_id, why = rex.ui.pick({
+    local picked_id, why, detail = rex.ui.pick({
       title = "Switch Pane",
       placeholder = "Filter by machine, session, title, path, or app…",
       items = items,
@@ -951,8 +976,17 @@ local function run_switcher(ctx, ui_mode, preview, bounds, bg_color)
       end
       return
     end
-    if why ~= "no_client" then
+    if why == "cancelled" or why == "timeout" then
       return
+    end
+    if why ~= "no_client" and why ~= "unsupported" then
+      rex.log(
+        "warn",
+        "tab_switcher: rex.ui.pick unavailable ("
+          .. tostring(why)
+          .. (detail and (": " .. detail) or "")
+          .. "); falling back to fzf"
+      )
     end
   end
 
@@ -1008,8 +1042,11 @@ function M.setup(opts)
     category = "Workflows",
     keywords = "last previous pane tab session back mru history",
     run = function(ctx)
-      local res = rex.call("focus_history.reverse", {})
-      if res and res.reversed and res.session_id and res.window_id then
+      local res, err = rex.call("focus_history.reverse", {})
+      if not res then
+        error("tab_switcher_last: " .. tostring(err), 0)
+      end
+      if res.reversed and res.session_id and res.window_id then
         if ctx.client_id and ctx.client_id ~= "" then
           rex.client.queue("session.select", {
             session_id = res.session_id,

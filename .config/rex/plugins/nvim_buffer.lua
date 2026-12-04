@@ -65,6 +65,7 @@ rex focus -s "$1" "$2" >/dev/null 2>&1
         focus = true,
         layout = rex.layout.block({
           flavor = "com.superlogical.terminal.shell",
+          label = "nvim-buffer",
           options = {
             shell = "none",
             theme = {
