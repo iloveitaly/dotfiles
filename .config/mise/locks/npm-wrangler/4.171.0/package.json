@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@todoist/cli": "7.9.0"
+    "wrangler": "4.171.0"
   }
 }

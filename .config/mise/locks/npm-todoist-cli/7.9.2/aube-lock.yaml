@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 7.9.0
-        version: 7.9.0(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 7.9.2
+        version: 7.9.2(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -235,8 +235,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@todoist/cli-core@2.0.3':
-    resolution: {integrity: sha512-i8d7c9xurigZ8Zn1jRsuyqSoxhCM5tWG7TJcQR/TM3d4g2ClIECX6EcH7NYDZAKJWg20p9tsreVwJ8qE3p/xhw==}
+  '@todoist/cli-core@2.1.0':
+    resolution: {integrity: sha512-dCOi1JRWcDxbf9oBrM9JJ8s/aLcWnl9c+NYKr+jDrQO83r4oQT96XQsB9D0kP+X/ias80juj7tRnKbJ8tR3cyw==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       commander: '>=14'
@@ -262,8 +262,8 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@7.9.0':
-    resolution: {integrity: sha512-AiudBdLl6jqF0JR9pRG+3xGk4xqZGNr7CQAlAVnGzJFkMNbQZXj2yduiWYWjLDSGqWQQeh1Oo1rOXH6MgajGiA==}
+  '@todoist/cli@7.9.2':
+    resolution: {integrity: sha512-XFGaEYtmo2fLJarLHwKj30+XESJ0V2e0v4nYylnZPG7U7nuTBvxxmo448PCBRct++peXbe1CFx55xvuBGx2cIw==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
@@ -860,8 +860,8 @@ packages:
     resolution: {integrity: sha512-8iAasVS4wUx0gPLjH8Xtz2PeDzTSiy8QiLGu2DT3X5GU+egFEQhpnbtkehbAwjvDcxIERmCYcysiODFmE3Ud0Q==}
     engines: {node: '>=18'}
 
-  undici@7.30.3:
-    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   unicode-emoji-modifier-base@1.0.0:
@@ -1245,7 +1245,7 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@todoist/cli-core@2.0.3(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)':
+  '@todoist/cli-core@2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)':
     dependencies:
       chalk: 6.0.1
       yocto-spinner: 1.2.2
@@ -1258,11 +1258,11 @@ snapshots:
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@7.9.0(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@7.9.2(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.2
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)
-      '@todoist/cli-core': 2.0.3(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)
+      '@todoist/cli-core': 2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)
       '@todoist/sdk': 24.2.1(type-fest@5.10.0)
       chalk: 6.0.1
       commander: 15.1.0
@@ -1284,7 +1284,7 @@ snapshots:
       emoji-regex: 10.6.0
       ts-custom-error: 3.3.1
       type-fest: 5.10.0
-      undici: 7.30.3
+      undici: 7.30.5
       uuid: 11.1.1
       zod: 4.6.6
 
@@ -1860,7 +1860,7 @@ snapshots:
 
   uint8array-extras@1.6.0: {}
 
-  undici@7.30.3: {}
+  undici@7.30.5: {}
 
   unicode-emoji-modifier-base@1.0.0: {}
 
