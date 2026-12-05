@@ -1,5 +1,7 @@
 [tools]
 btop = "latest"
+# Headless per-user clipboard store backing Linux pbcopy/pbpaste shims (static Go binary; works on amd64 + arm64)
+"go:go.senan.xyz/cliphist" = "latest"
 
 [settings]
 # Erlang, Elixir, and Ruby compile from source on Linux and are unneeded outside macOS.

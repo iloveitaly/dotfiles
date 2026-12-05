@@ -1,12 +1,57 @@
 #!/bin/bash
-# macOS pbcopy shim for Linux: emit OSC 52 directly to the controlling terminal
-# (handled natively by Rex, Ghostty, tmux, and SSH terminals).
+# macOS pbcopy shim for Linux:
+# - Stores into per-user cliphist DB (/run/user/$UID/cliphist.db, RAM tmpfs) so all
+#   terminal logins under this user share a daemonless clipboard.
+# - Updates Wayland clipboard (wl-copy) when a local compositor socket is active.
+# - Emits OSC 52 to /dev/tty so Rex, Ghostty, tmux, and SSH terminals also sync to the client.
 set -euo pipefail
 
+export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${PATH}"
+
+cliphist_db() {
+  local uid
+  uid="$(id -u)"
+  if [[ -d "/run/user/${uid}" && -w "/run/user/${uid}" ]]; then
+    printf '%s\n' "/run/user/${uid}/cliphist.db"
+  elif [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
+    printf '%s\n' "${XDG_RUNTIME_DIR}/cliphist.db"
+  else
+    printf '%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/db"
+  fi
+}
+
+detect_wayland() {
+  if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    return 0
+  fi
+  local runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  local sock
+  for sock in "${runtime_dir}"/wayland-[0-9]*; do
+    if [[ -S "$sock" ]]; then
+      export XDG_RUNTIME_DIR="$runtime_dir"
+      export WAYLAND_DISPLAY="${sock##*/}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+cat > "$tmp"
+
+stored=0
+if command -v cliphist >/dev/null; then
+  cliphist -db-path "$(cliphist_db)" store < "$tmp" 2>/dev/null && stored=1 || true
+fi
+
+if detect_wayland && command -v wl-copy >/dev/null; then
+  wl-copy "$@" < "$tmp" >/dev/null 2>&1 && stored=1 || true
+fi
+
 if { exec 3>/dev/tty; } 2>/dev/null; then
-  { printf '\033]52;c;'; base64 | tr -d '\r\n'; printf '\033\\'; } >&3
-elif [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v wl-copy >/dev/null; then
-  exec wl-copy "$@"
-else
-  { printf '\033]52;c;'; base64 | tr -d '\r\n'; printf '\033\\'; }
+  { printf '\033]52;c;'; base64 < "$tmp" | tr -d '\r\n'; printf '\033\\'; } >&3
+  exec 3>&-
+elif (( stored == 0 )); then
+  { printf '\033]52;c;'; base64 < "$tmp" | tr -d '\r\n'; printf '\033\\'; }
 fi

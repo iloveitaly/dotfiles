@@ -1,8 +1,62 @@
 #!/bin/bash
-# macOS pbpaste shim for Linux: prefer Wayland clipboard, fall back to osc paste.
+# macOS pbpaste shim for Linux:
+# - Uses Wayland clipboard (wl-paste) when a local compositor socket is active.
+# - Otherwise reads the latest entry from the per-user cliphist DB (/run/user/$UID/cliphist.db),
+#   avoiding 5s OSC 52 read timeouts in write-only terminals like Rex.
+# - Falls back to `osc paste` only when cliphist is unavailable and not inside Rex.
 set -euo pipefail
 
-if [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v wl-paste >/dev/null; then
-  exec wl-paste --no-newline "$@"
+export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${PATH}"
+
+cliphist_db() {
+  local uid
+  uid="$(id -u)"
+  if [[ -d "/run/user/${uid}" && -w "/run/user/${uid}" ]]; then
+    printf '%s\n' "/run/user/${uid}/cliphist.db"
+  elif [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
+    printf '%s\n' "${XDG_RUNTIME_DIR}/cliphist.db"
+  else
+    printf '%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/db"
+  fi
+}
+
+detect_wayland() {
+  if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    return 0
+  fi
+  local runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  local sock
+  for sock in "${runtime_dir}"/wayland-[0-9]*; do
+    if [[ -S "$sock" ]]; then
+      export XDG_RUNTIME_DIR="$runtime_dir"
+      export WAYLAND_DISPLAY="${sock##*/}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if detect_wayland && command -v wl-paste >/dev/null; then
+  if wl-paste --no-newline "$@" 2>/dev/null; then
+    exit 0
+  fi
 fi
+
+if command -v cliphist >/dev/null; then
+  db_path="$(cliphist_db)"
+  if [[ -s "$db_path" ]]; then
+    id=""
+    IFS=$'\t' read -r id _ < <(cliphist -db-path "$db_path" list 2>/dev/null || true)
+    if [[ -n "$id" ]]; then
+      exec cliphist -db-path "$db_path" decode "$id"
+    fi
+  fi
+  exit 0
+fi
+
+if [[ "${TERM_PROGRAM:-}" == "rex" || -n "${REX_BLOCK:-}" || -n "${REX_SERVER:-}" ]]; then
+  echo "pbpaste: cliphist not installed and Rex does not support OSC 52 reads" >&2
+  exit 1
+fi
+
 exec osc paste "$@"

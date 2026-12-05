@@ -132,7 +132,7 @@ install-pkgs:
 	export PATH="${HOME}/.local/bin:${PATH}"; mise install yazi; mise exec -- ya pkg install --discard 2>/dev/null || mise exec -- ya pkg add yazi-rs/plugins:git 2>/dev/null || true
 	# bc: git-fuzzy layout math (preview %); without it fzf gets "invalid preview window option: %"
 	# bind: dig / host / nslookup (package provides bind-tools / dnsutils)
-	pacman -Qq zsh tmux gnupg entr bc bind mtr tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind mtr tailscale
+	pacman -Qq zsh tmux gnupg entr bc bind mtr cliphist tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind mtr cliphist tailscale
 	systemctl is-enabled --quiet tailscaled.service && systemctl is-active --quiet tailscaled.service || sudo systemctl enable --now tailscaled.service
 	# Tailscale: exit node sysctl forwarding and routing
 	just install-tailscale
