@@ -86,7 +86,7 @@ zinit wait'0b' lucid for \
   hlissner/zsh-autopair \
   OMZ::plugins/safe-paste \
   mafredri/zsh-async \
-  as"program" pick"bin/git-fuzzy" bigH/git-fuzzy \
+  as"program" pick"bin/git-fuzzy" ver"custom" iloveitaly/git-fuzzy \
   iloveitaly/zsh-ai-completions \
   as"null" id-as"local-0b" \
     multisrc"${HOME}/.config/mbianco/zsh_plugins/0b/*.zsh" \
