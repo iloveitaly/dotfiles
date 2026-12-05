@@ -6,7 +6,7 @@ set script-interpreter := ["zsh", "-euBh", "-o", "pipefail"]
 set unstable
 
 upgrade:
-    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp httpie eza telnet speedtest yt-dlp
+    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp httpie eza telnet speedtest yt-dlp vibe-island
     gh extension upgrade --all
 
     mise self-update -y
