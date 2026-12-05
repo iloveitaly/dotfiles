@@ -90,14 +90,9 @@ configure-ssh:
 	if [[ -S ~/.1password/agent.sock ]] && SSH_AUTH_SOCK="$HOME/.1password/agent.sock" ssh-add -L 2>/dev/null | grep -qF 'AAAAC3NzaC1lZDI1NTE5AAAAICwLUUgnt+gbin8Q9k584YSTg1efJc5syi51vOV3o/pA'; then rm -f ~/.ssh/id_ed25519_personal; fi
 	@echo "{{GREEN}}ok{{NORMAL}}  omarchy configure-ssh"
 
-# Advertise as an exit node. Approve in admin: Machines → Edit route settings → Use as exit node.
-# https://tailscale.com/docs/features/exit-nodes/how-to/setup
+# Bring up Tailscale (exit node lives on orangepi, not this host).
 install-tailscale:
-	sudo rsync -a --mkpath {{ root }}/etc/sysctl.d/ /etc/sysctl.d/
-	sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
-	# firewalld: Tailscale needs masquerade or forwarding is dropped (github.com/tailscale/tailscale/issues/3416)
-	if command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then sudo firewall-cmd --permanent --add-masquerade && sudo firewall-cmd --reload; fi
-	sudo tailscale set --advertise-exit-node
+	sudo tailscale set --advertise-exit-node=false
 	sudo tailscale up
 	@echo "{{GREEN}}ok{{NORMAL}}  omarchy install-tailscale"
 
@@ -134,7 +129,7 @@ install-pkgs:
 	# bind: dig / host / nslookup (package provides bind-tools / dnsutils)
 	pacman -Qq zsh tmux gnupg entr bc bind mtr cliphist tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind mtr cliphist tailscale
 	systemctl is-enabled --quiet tailscaled.service && systemctl is-active --quiet tailscaled.service || sudo systemctl enable --now tailscaled.service
-	# Tailscale: exit node sysctl forwarding and routing
+	# Tailscale: bring up client (no exit node on this host)
 	just install-tailscale
 	# Rex Server & CLI (ensures /etc/pacman.d/rex.conf; subsequent upgrades flow through pacman/`just upgrade`)
 	[[ -f /etc/pacman.d/rex.conf ]] && (( $+commands[rex] )) || curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
