@@ -21,6 +21,7 @@ upgrade:
     pnpm update -g --latest -y
     pnpx skills update -g -y
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
+    if command -v amber >/dev/null; then amber self-update && amber install --plain && amber update --plain; fi
 
     # zinit update has job-control/pager quirks in non-interactive subshells
     echo "Please run \`zinit update\` in an interactive shell to update zinit plugins."
@@ -43,6 +44,12 @@ watch:
 
 [macos]
 _sync: sync
+
+[macos]
+install-rex:
+    [[ -d ~/.local/share/rex/amber ]] || curl -fsSL https://raw.githubusercontent.com/rawnly/amber/main/install.sh | sh >/dev/null
+    rex config reload
+    ~/.local/share/rex/amber/bin/amber install --plain
 
 # what quicklook plugins are installed?
 list-quicklook:
@@ -96,8 +103,8 @@ export-orbstack-ca:
 # wipe (mise prune only removes unreferenced versions).
 clean:
     npm cache clean --force
-    # `bun pm cache rm` requires a package.json; wipe the global install cache instead
-    rm -rf "$HOME/.cache/.bun/install" "$HOME/.cache/.bun/bin"
+    # `bun pm cache rm` requires a package.json; wipe the package cache without touching global bins
+    rm -rf "$HOME/.cache/.bun/install/cache"
     # Wipe pnpm dlx revisions (and legacy macOS cache dir) before `pnpm store prune` so unlinked packages are freed
     rm -rf "$HOME/.cache/pnpm/dlx" "$HOME/Library/Caches/pnpm"
     rm -rf "$HOME/Library/Caches/node-gyp" "$HOME/.cache/yarn"

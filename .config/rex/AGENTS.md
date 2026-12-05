@@ -8,7 +8,7 @@ Rex is the Superlogical terminal multiplexer. This directory holds its Lua confi
 - `~/.config/rex` is a **real directory, not a symlink** to `~/dotfiles/.config/rex`. After editing a file in dotfiles, copy it to `~/.config/rex/` (or run `just sync`) before reloading, or Rex keeps running the old version.
 - External plugins are managed by **[Amber](https://github.com/rawnly/amber)** (`~/.local/share/rex/amber`, checkouts in `~/.local/share/rex/plugins/`, lockfile at `~/.config/rex/amber-lock.json`), declared in `init.lua`, and bootstrapped/updated via `just install-rex` and `just upgrade` (macOS; Linux hosts only install the `rex` server):
   - `iloveitaly/rex-extrakto`
-  - `iloveitaly/rex-process-tree` (uses local checkout `~/.config/rex/plugins/rex-process-tree` when `lua/rex-process-tree/init.lua` is present, otherwise managed by Amber)
+  - `iloveitaly/rex-process-tree`
   - `xeind/rex-fingers` (compiled on install/update via `zsh -l -c 'go build -o bin/rex-fingers .'`)
   - `DeepanshuMishraa/leaf` (installs the matching prebuilt `leaf` binary to `~/.local/bin` via `site/public/install.sh`)
 

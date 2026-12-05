@@ -7,15 +7,6 @@ local data_dir = os.getenv("XDG_DATA_HOME") or (home .. "/.local/share")
 local rex_dir = config_dir .. "/rex"
 local plugins_dir = rex_dir .. "/plugins"
 
-local function file_exists(path)
-  local f = io.open(path, "r")
-  if not f then
-    return false
-  end
-  f:close()
-  return true
-end
-
 -- 1. Extend package.path so require() resolves local single-file plugins and modules:
 --    - ~/.config/rex/plugins/<plugin>.lua
 --    - ~/.config/rex/<module>.lua
@@ -62,19 +53,12 @@ rex.set("resume.trust.btop", { command = { "btop" }, detect = true })
 rex.set("resume.trust.lazygit", { command = { "lazygit" }, detect = true })
 
 -- 3. External plugins via Amber (https://github.com/rawnly/amber)
-local amber_lua = data_dir .. "/rex/amber/amber.lua"
-if file_exists(amber_lua) then
-  local amber = dofile(amber_lua)
-  local local_process_tree = plugins_dir .. "/rex-process-tree"
-  local process_tree_spec = { "iloveitaly/rex-process-tree" }
-  if file_exists(local_process_tree .. "/lua/rex-process-tree/init.lua") then
-    process_tree_spec.path = local_process_tree
-  end
-
+local has_amber, amber = pcall(dofile, data_dir .. "/rex/amber/amber.lua")
+if has_amber then
   amber.setup({
     plugins = {
       { "iloveitaly/rex-extrakto" },
-      process_tree_spec,
+      { "iloveitaly/rex-process-tree" },
       {
         "xeind/rex-fingers",
         build = "zsh -l -c 'go build -o bin/rex-fingers .'",
