@@ -12,7 +12,7 @@ uv tool install lineinfile
 
 # all of the cli coding tools
 bun install -g @github/copilot@latest
-bun add -g opencode-ai
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 # macOS: brew install codex (Brewfile); Linux: standalone installer
