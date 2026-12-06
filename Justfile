@@ -6,7 +6,7 @@ set script-interpreter := ["zsh", "-euBh", "-o", "pipefail"]
 set unstable
 
 upgrade:
-    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp httpie eza telnet speedtest yt-dlp vibe-island
+    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp openusage httpie eza telnet speedtest yt-dlp vibe-island
     if brew list --cask activitywatch@experimental >/dev/null 2>&1; then brew upgrade -y --cask activitywatch@experimental; fi
     gh extension upgrade --all
 
@@ -58,8 +58,6 @@ list-quicklook:
 
 [macos]
 install-wifi-auto-toggle:
-    mkdir -p ~/.config/mbianco ~/Library/LaunchAgents
-    cp ./.config/mbianco/wifi-auto-toggle.sh ~/.config/mbianco/wifi-auto-toggle.sh
     cp ./wifi-auto-toggle.plist ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
     rm -f /tmp/wifi-auto-toggle.state
     launchctl bootout gui/$(id -u)/mikebianco.wifi-auto-toggle 2>/dev/null || true
