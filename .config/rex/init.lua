@@ -78,6 +78,13 @@ if has_amber then
         -- Installs the prebuilt leaf binary matching this checkout to ~/.local/bin.
         build = [[LEAF_VERSION=$(awk -F'"' '/^version/ {print $2; exit}' Cargo.toml) sh site/public/install.sh]],
       },
+      {
+        "arrokh/rex-annotation",
+        path = data_dir .. "/rex/plugins/arrokh/rex-annotation",
+        opts = {
+          key = "ctrl+h>r",
+        },
+      },
     },
   })
 end

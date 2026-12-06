@@ -11,6 +11,7 @@ Rex is the Superlogical terminal multiplexer. This directory holds its Lua confi
   - `iloveitaly/rex-process-tree`
   - `xeind/rex-fingers` (compiled on install/update via `zsh -l -c 'go build -o bin/rex-fingers .'`)
   - `DeepanshuMishraa/leaf` (installs the matching prebuilt `leaf` binary to `~/.local/bin` via `site/public/install.sh`)
+  - `arrokh/rex-annotation` (local Amber plugin at `~/.local/share/rex/plugins/arrokh/rex-annotation`, adapted with `lua/rex-annotation/init.lua` and Antigravity `agy` harness support, bound to `ctrl+h>r`)
 
 ## Writing a Plugin
 
