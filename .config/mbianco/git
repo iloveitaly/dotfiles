@@ -11,10 +11,6 @@ function gits() {
   git log --all --pickaxe-regex -S "$search_string" --pretty=format:"%C(yellow)%h%Creset -%C(auto)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset" | fzf --ansi --no-sort --preview="git show --color=always {1}" --preview-window=right:70%:wrap | awk '{print $1}'
 }
 
-function gc() {
-  git commit -v -a -m "$*"
-}
-
 function gd() {
   git difftool $1 -t Kaleidoscope -y
 }
