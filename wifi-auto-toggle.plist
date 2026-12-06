@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>mikebianco.wifi-auto-toggle</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/mike/.config/mbianco/wifi-auto-toggle.sh</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>10</integer>
+    <key>ThrottleInterval</key>
+    <integer>2</integer>
+    <key>WatchPaths</key>
+    <array>
+        <string>/var/run/resolv.conf</string>
+        <string>/Library/Preferences/SystemConfiguration</string>
+    </array>
+    <key>StandardOutPath</key>
+    <string>/var/tmp/wifi_auto_toggle_out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/tmp/wifi_auto_toggle_err.log</string>
+</dict>
+</plist>

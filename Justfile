@@ -7,6 +7,7 @@ set unstable
 
 upgrade:
     brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp httpie eza telnet speedtest yt-dlp vibe-island
+    if brew list --cask activitywatch@experimental >/dev/null 2>&1; then brew upgrade -y --cask activitywatch@experimental; fi
     gh extension upgrade --all
 
     mise self-update -y
@@ -55,12 +56,23 @@ install-rex:
 list-quicklook:
     qlmanage -m plugins
 
+[macos]
+install-wifi-auto-toggle:
+    mkdir -p ~/.config/mbianco ~/Library/LaunchAgents
+    cp ./.config/mbianco/wifi-auto-toggle.sh ~/.config/mbianco/wifi-auto-toggle.sh
+    cp ./wifi-auto-toggle.plist ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
+    rm -f /tmp/wifi-auto-toggle.state
+    launchctl bootout gui/$(id -u)/mikebianco.wifi-auto-toggle 2>/dev/null || true
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
+
 configure-launchagents:
     # tmux first
     # TODO link to blog post
     cp ./tmux.plist ~/Library/LaunchAgents/mikebianco.tmux.plist
     tmux kill-server
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.tmux.plist
+
+    just install-wifi-auto-toggle
 
     sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist
     sudo launchctl bootstrap system /Library/LaunchDaemons/mikebianco.pty.plist
