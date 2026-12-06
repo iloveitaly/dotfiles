@@ -8,5 +8,5 @@
 # macOS client config (OrbStack context, osxkeychain). Linux must not sync it.
 .docker/config.json
 .config/ghostty/
-.config/infat/
+.config/utiluti/
 time-machine-includes.sh

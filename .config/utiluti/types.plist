@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Broad defaults (Cursor) -->
+	<key>public.plain-text</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.text</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.source-code</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.shell-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+
+	<!-- Code & markup (Cursor) -->
+	<key>net.daringfireball.markdown</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.xml</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.xhtml</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.json</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.yaml</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>com.netscape.javascript-source</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.mpeg-2-transport-stream</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>com.microsoft.typescript</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.python-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.ruby-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.php-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.swift-source</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+
+	<!-- Audio (QuickTime Player) -->
+	<key>public.mp3</key>
+	<string>com.apple.QuickTimePlayerX</string>
+
+	<!-- Images (Preview) -->
+	<key>public.heic</key>
+	<string>com.apple.Preview</string>
+
+	<!-- Tabular data (Numbers) -->
+	<key>public.comma-separated-values-text</key>
+	<string>com.apple.Numbers</string>
+	<key>public.tab-separated-values-text</key>
+	<string>com.apple.Numbers</string>
+
+	<!-- Databases (TablePlus / Setapp) -->
+	<key>org.sqlite.sqlite</key>
+	<string>com.tinyapp.TablePlus-setapp</string>
+
+	<!-- Video (Google Chrome) -->
+	<key>org.webmproject.webm</key>
+	<string>com.google.Chrome</string>
+</dict>
+</plist>

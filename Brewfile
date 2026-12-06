@@ -237,7 +237,7 @@ if OS.mac?
     brew "ffmpeg" # mainly for gif generation
     brew "gifsicle"
     brew "mackup"
-    brew "infat"
+    brew "utiluti"
     brew "spoof-mac"
     brew "mas"
     brew "webkit2png"
