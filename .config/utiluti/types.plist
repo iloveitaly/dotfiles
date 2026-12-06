@@ -11,9 +11,15 @@
 	<string>com.todesktop.230313mzl4w4u92</string>
 	<key>public.shell-script</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.zsh-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.bash-script</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
 
-	<!-- Code & markup (Cursor) -->
+	<!-- Code, config & logs (Cursor) -->
 	<key>net.daringfireball.markdown</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.css</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
 	<key>public.xml</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
@@ -22,6 +28,10 @@
 	<key>public.json</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
 	<key>public.yaml</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>com.apple.property-list</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>com.apple.log</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
 	<key>com.netscape.javascript-source</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
@@ -37,9 +47,41 @@
 	<string>com.todesktop.230313mzl4w4u92</string>
 	<key>public.swift-source</key>
 	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.c-source</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.c-header</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.c-plus-plus-source</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.protobuf-source</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>public.ndjson</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>extension:env</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>extension:conf</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>extension:jsonl</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>extension:ex</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
+	<key>extension:exs</key>
+	<string>com.todesktop.230313mzl4w4u92</string>
 
-	<!-- Audio (QuickTime Player) -->
+	<!-- Audio & video (QuickTime Player) -->
 	<key>public.mp3</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>com.microsoft.waveform-audio</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>com.apple.m4a-audio</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>org.xiph.flac</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>public.aac-audio</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>public.aiff-audio</key>
+	<string>com.apple.QuickTimePlayerX</string>
+	<key>com.apple.m4v-video</key>
 	<string>com.apple.QuickTimePlayerX</string>
 
 	<!-- Images (Preview) -->
@@ -54,6 +96,12 @@
 
 	<!-- Databases (TablePlus / Setapp) -->
 	<key>org.sqlite.sqlite</key>
+	<string>com.tinyapp.TablePlus-setapp</string>
+	<key>org.iso.sql</key>
+	<string>com.tinyapp.TablePlus-setapp</string>
+	<key>extension:duckdb</key>
+	<string>com.tinyapp.TablePlus-setapp</string>
+	<key>extension:parquet</key>
 	<string>com.tinyapp.TablePlus-setapp</string>
 
 	<!-- Video (Google Chrome) -->

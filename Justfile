@@ -75,6 +75,12 @@ configure-launchagents:
     sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist
     sudo launchctl bootstrap system /Library/LaunchDaemons/mikebianco.pty.plist
 
+[macos]
+configure-defaults:
+    utiluti manage \
+      --type-file "$HOME/.config/utiluti/types.plist" \
+      --url-file "$HOME/.config/utiluti/urls.plist"
+
 pull-ide-integration:
     cp ~/Library/Application\ Support/Code/User/{settings,keybindings}.json .vscode/
     cp ~/.cursor/{settings.json,keybindings.json} .vscode/

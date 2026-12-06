@@ -21,9 +21,7 @@ sudo -E $(mise which hostile) load "$HOME/.config/distracting_sites.txt"
 # setup default extension handlers
 # User-defined values can be defined here: ~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist
 # remove this file if you run into strange issues.
-utiluti manage \
-  --type-file "$HOME/.config/utiluti/types.plist" \
-  --url-file "$HOME/.config/utiluti/urls.plist"
+just configure-defaults
 
 # http://mikebian.co/advanced-text-editing-using-karabiner-macos-keybindings/
 mkdir -p ~/Library/KeyBindings/
