@@ -167,7 +167,7 @@ if OS.mac?
     cask "chromedriver"
     # you must open up the docker macos app in order to symlink docker cli
     cask "betterdisplay"
-    cask "activitywatch"
+    cask "activitywatch@experimental"
     cask "discord"
     cask "keybase"
     cask "telegram"
@@ -286,7 +286,6 @@ if OS.mac?
         puts "Xcode already installed, skipping"
     end
 
-    mas "AudioWrangler", id: 1565701763
     mas "Streaks", id: 963034692
     mas "EasyRes", id: 688211836
     # TODO kindle
