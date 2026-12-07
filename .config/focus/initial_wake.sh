@@ -17,6 +17,11 @@ source ~/.functions
 # for api keys
 source ~/.extra
 
+# focus-specific secrets (gitignored; e.g. TODOIST_API_KEY for clean-workspace)
+if [[ -f ~/.config/focus/secrets.sh ]]; then
+  source ~/.config/focus/secrets.sh
+fi
+
 source ~/.config/focus/functions.sh
 
 unthrottle-internet

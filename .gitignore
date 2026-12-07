@@ -2,6 +2,7 @@
 /.agents/
 /.claude/skills/
 /.codex/
+/.config/focus/secrets.sh
 /.config/opencode/skills/
 /.cursor/mcp.json
 /.cursor/skills/
