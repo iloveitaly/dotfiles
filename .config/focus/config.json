@@ -116,7 +116,6 @@
       "allow_apps": [
         "Superhuman",
         "Notion Calendar",
-        "Texts",
         "Beeper",
         "Messages",
         "Reader"
@@ -261,7 +260,6 @@
         "Spotify",
         "Podcasts",
         "Readwise",
-        "Texts",
         "Superhuman"
       ]
     }

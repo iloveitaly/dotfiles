@@ -2,10 +2,8 @@
 
 # Manual Configuration Required:
 #
-#   - Alfred Configuration Backup. Sync to cloud storage.
 #   - Google Chrome. Sync to user profile.
-#   - 1Password. Support was never merged, sensitive application to muck with permissions. https://github.com/lra/mackup/pull/1080
-#   - Dash. Save preferences and snippets in-app.
+#   - 1Password
 #   - SSH and GPG
 #   - Enable location services, useful for night shift
 #   - Add '~/Projects' to Spotlight exclusion to avoid matching against node_modules
@@ -19,8 +17,7 @@
 #       * Audio > Mute my mic when joining a meeting
 #       * Show meeting duration
 #       TODO explode out videos from the primary area
-#   - Copy `jack` (texts) and raycast keychain items over to the new machine
-#   - Install texts application
+#   - Copy raycast keychain items over to the new machine
 #   - Enter GPG passphase. This should be prompted automatically when making a commit
 #   - Todoist hotkey.
 #   - ActivityWatch

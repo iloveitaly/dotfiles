@@ -176,7 +176,6 @@ if OS.mac?
     cask "shortcutdetective"
     cask "logitech-options"
     cask "karabiner-elements"
-    cask "insomnia"
     cask "stats"
     cask "tigervnc"
     cask "vnc-viewer"

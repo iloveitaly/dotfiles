@@ -94,6 +94,11 @@ static_exclusions=(
   "$HOME/Library/Application Support/WebCatalog"
   "$HOME/Library/Application Support/Code"
   "$HOME/Library/Application Support/Superhuman"
+  # Raycast clipboard media and bundled Node runtimes/caches (core DBs remain backed up)
+  "$HOME/Library/Application Support/com.raycast.macos/clipboard"
+  "$HOME/Library/Application Support/com.raycast.macos/node"
+  "$HOME/Library/Application Support/com.raycast.macos/NodeJS"
+  "$HOME/.config/raycast/node-compile-cache"
 
   # Siri/suggestion context (system-level, if present)
   /Library/Biome
