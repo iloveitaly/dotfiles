@@ -20,7 +20,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 curl -fsSL https://x.ai/cli/install.sh | bash
 curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash
 curl -fsSL https://dev.meta.ai/install.sh | bash
-curl -fsSL https://opencode.ai/browse/install | bash
+curl -fsSL https://opencode.ai/browse/install | bash -s -- --no-setup
 curl -fsSL https://dl.google.com/workspace-cli/install.sh | bash
 
 pnpm approve-builds -g
@@ -55,13 +55,16 @@ fi
 # we want to be careful about mcps and only globally install (a) what is not included by default and (b) what is geniunely globally useful 
 claude mcp add --transport http grep https://mcp.grep.app
 
-codex mcp add chrome-devtools -- mise x -- chrome-devtools-mcp
 codex mcp add grep --url https://mcp.grep.app
 
-pnpx ~/Projects/javascript/mcp-add --name chrome-mcp --command "mise x -- chrome-devtools-mcp" --type stdio --scope global --clients antigravity
 pnpx ~/Projects/javascript/mcp-add --name grep --url https://mcp.grep.app --type http --scope global --clients antigravity
 
 # cursor-agent has it's own browser
 
 mcp-add --name grep --type http --url https://mcp.grep.app --scope global --clients opencode,codex,claude,cursor
+
+# OpenCode Browse MCP across all detected agents — uses `browse install` instead of `mcp-add`
+# because it handles OpenCode v2's `mcp.servers` schema, Grok, and browse's own state/registry setup.
+browse_bin="$(command -v browse || echo "${XDG_BIN_HOME:-$HOME/.local/bin}/browse")"
+[[ -x "$browse_bin" ]] && "$browse_bin" install -y --no-open --no-wait --no-modify-path
 
