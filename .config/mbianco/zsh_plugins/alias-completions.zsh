@@ -13,5 +13,6 @@ if (( $+commands[rg] )); then
 fi
 
 if (( $+commands[dokku] )); then
-  zicompdef dk=dokku
+  autoload -Uz _dokku
+  zicompdef _dokku dokku dk
 fi
