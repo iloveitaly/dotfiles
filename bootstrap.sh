@@ -28,6 +28,7 @@ mkdir -p ~/Library/KeyBindings/
 cp ./DefaultKeyBinding.dict ~/Library/KeyBindings/
 
 just configure-launchagents
+just install-rex
 
 # some tools can setup bashrc and other files that we don't want
 # for instance, homebrew will setup a bashrc file. In order to provide a completely clean bash environment, we remove it.
