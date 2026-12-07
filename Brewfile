@@ -130,10 +130,8 @@ if OS.mac?
     cask "dropbox"
     cask "1password"
     cask "google-drive"
-    cask "iterm2"
     cask "slack"
     cask "kap"
-    cask "stay"
     cask "homebrew/cask-versions/kaleidoscope2"
     cask "skype"
     cask "rectangle"
@@ -236,7 +234,6 @@ if OS.mac?
     brew "wp-cli", args: ["ignore-dependencies"]
     brew "ffmpeg" # mainly for gif generation
     brew "gifsicle"
-    brew "mackup"
     brew "utiluti"
     brew "spoof-mac"
     brew "mas"

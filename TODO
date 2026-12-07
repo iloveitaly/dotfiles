@@ -96,7 +96,6 @@
 - [ ] automatic git fixup <https://crates.io/crates/git-absorb>
 - [ ] https://jvns.ca/blog/2022/04/12/a-list-of-new-ish--command-line-tools/?utm_source=hackernewsletter&utm_medium=email&utm_term=fav
 - [ ] https://github.com/Svetlitski/fcp faster cp in rust
-- [ ] stop iterm from changing window title when resizing window, I tried looking through the prefs and there was nothing
 - [ ] fix bun completions https://github.com/oven-sh/bun/issues/1272
 - [ ] git-delta seems way better than diff-so-fancy
   - [ ] rendering issue on zsh https://github.com/dandavison/delta/issues/1492, this is the main blocker
@@ -129,7 +128,6 @@
   - [ ] poetry completions zsh > ~/.asdf/completions/_poetry (I think there's an ASDF issue for this?)
 - [ ] /zsh-fuzzy-search-and-edit strip out line number, output to terminal, and to pbcopy using `tee` trick
 - [ ] fzf file search with spotlight `mdfind 'node' -onlyin $PWD`
-- [ ] add defaults read ~/Library/Preferences/com.apple.symbolichotkeys.plist to mackup
 - [ ] https://xbarapp.com easily customized menu bar items
 - [ ] local dictionary https://github.com/awead/dotfiles/blob/f8e3e86417d0bcdd9a3dc4f16fae7a269f07df8f/scripts/osx.sh#L79-L81
 - [ ] look at `~/Library/Preferences/.GlobalPreferences.plist` this is what the `-g` flag does

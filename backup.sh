@@ -30,8 +30,6 @@
 #      * Safari > preferences > privacy > hide ip address: disable
 #      * Sys Preferences > network > limit ip address tracking: disable
 
-mackup backup
-
 # mysql + postgres should be managed in containers
 
 cp ~/Library/Application\ Support/Code/User/{settings,keybindings}.json .vscode/

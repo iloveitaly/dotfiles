@@ -28,10 +28,6 @@ container system kernel set --recommended
 # shell
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
-# iTerm copy mode conflicted with a previous shortcut that I have seared into my memory
-# however, I can remap this via macos config. TODO would be great to move this over to `osx.sh`
-# https://www.intego.com/mac-security-blog/how-to-make-custom-keyboard-shortcuts-for-any-macos-menu-items-and-to-launch-your-favorite-apps/
-
 # set zsh as default shell
 # https://rick.cogley.info/post/use-homebrew-zsh-instead-of-the-osx-default/
 sudo dscl . -create $HOME UserShell /opt/homebrew/bin/zsh

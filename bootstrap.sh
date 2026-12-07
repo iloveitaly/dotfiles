@@ -44,6 +44,4 @@ if [[ -f ~/.zprofile ]]; then
   fi
 fi
 
-# mackup restore
-
 exec zsh
