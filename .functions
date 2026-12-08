@@ -81,10 +81,19 @@ zsh-trace() {
 # https://apple.stackexchange.com/questions/379657/remove-custom-dns-server-setting-via-command-line
 ###########################
 
+# Network services managed by the DNS helper functions (renamed in System Settings -> Network)
+_DNS_NETWORK_SERVICES=(
+  "Wi-Fi"
+  "CalDigitEthernet"
+  "ExternalUSBEthernet"
+)
+
 # get dns servers for active network devices
 
 get-dns-servers() {
-  for service in "Wi-Fi" "Ethernet"; do
+  local service dns_servers service_ip iface nameservers
+
+  for service in "${_DNS_NETWORK_SERVICES[@]}"; do
     echo "$service:"
     dns_servers=$(networksetup -getdnsservers "$service" 2>&1)
     if [[ "$dns_servers" == *"There aren't any DNS Servers set on"* ]]; then
@@ -143,19 +152,22 @@ set-dns-servers() {
   # sudo networksetup -setdnsservers "Wi-Fi" 100.84.131.117 192.168.7.32 9.9.9.9 100.84.131.117
   # sudo networksetup -setdnsservers "Ethernet" 100.84.131.117 192.168.7.32 9.9.9.9 100.84.131.117
 
-  sudo networksetup -setdnsservers "Wi-Fi" $PIHOLE_TAILSCALE_IP $PIHOLE_LOCAL_IP
-  sudo networksetup -setdnsservers "Ethernet" $PIHOLE_TAILSCALE_IP $PIHOLE_LOCAL_IP
-
-  sudo networksetup -setsearchdomains "Wi-Fi" $TAILSCALE_SEARCH_DOMAIN
-  sudo networksetup -setsearchdomains "Ethernet" $TAILSCALE_SEARCH_DOMAIN
+  local service
+  for service in "${_DNS_NETWORK_SERVICES[@]}"; do
+    sudo networksetup -setdnsservers "$service" $PIHOLE_TAILSCALE_IP $PIHOLE_LOCAL_IP
+    sudo networksetup -setsearchdomains "$service" $TAILSCALE_SEARCH_DOMAIN
+  done
 
   flush-system-dns
 }
 
 set-public-dns-servers() {
+  local service
+
   # quad9 and cloudflare
-  sudo networksetup -setdnsservers "Wi-Fi" 9.9.9.9 1.0.0.1
-  sudo networksetup -setdnsservers "Ethernet" 9.9.9.9 1.0.0.1
+  for service in "${_DNS_NETWORK_SERVICES[@]}"; do
+    sudo networksetup -setdnsservers "$service" 9.9.9.9 1.0.0.1
+  done
 }
 
 # `dig` does not represent an actual macos core DNS query! This includes mdns.
@@ -170,11 +182,11 @@ macos-dns-query-live() {
 
 # when you are traveling overloading the DHCP DNS servers will cause you issues
 clear-dns-servers() {
-  sudo networksetup -setdnsservers "Wi-Fi" empty
-  sudo networksetup -setdnsservers "Ethernet" empty
-
-  sudo networksetup -setsearchdomains "Wi-Fi" empty
-  sudo networksetup -setsearchdomains "Ethernet" empty
+  local service
+  for service in "${_DNS_NETWORK_SERVICES[@]}"; do
+    sudo networksetup -setdnsservers "$service" empty
+    sudo networksetup -setsearchdomains "$service" empty
+  done
 
   flush-system-dns
 }
