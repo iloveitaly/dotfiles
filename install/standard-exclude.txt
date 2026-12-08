@@ -34,3 +34,4 @@ wifi-auto-toggle.plist
 /.agents
 /.codex
 /opencode.json
+/lefthook.yml

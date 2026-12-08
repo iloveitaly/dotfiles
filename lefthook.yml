@@ -1,0 +1,16 @@
+# https://lefthook.dev/configuration/
+# Full list of hooks: https://git-scm.com/docs/githooks
+
+# debug hooks with:
+# LEFTHOOK_VERBOSE=1 lefthook run pre-push --force
+
+output:
+  - failure
+
+pre-push:
+  commands:
+    gitleaks:
+      run: gitleaks git --no-banner --redact=20 --log-opts="HEAD --branches --not --remotes"
+      env:
+        # Global git config sets custom format.pretty / diff.external which breaks gitleaks git-log parsing
+        GIT_CONFIG_GLOBAL: /dev/null
