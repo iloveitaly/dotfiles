@@ -186,5 +186,11 @@ zinit wait'10' lucid for \
   [[ -s "$cache_file" ]] && source "$cache_file"
 }
 
+# OSC 133 (semantic prompts for Rex cmd+up/cmd+down) + OSC 7 (cwd).
+# Loaded synchronously so the first prompt is marked; Ghostty-only features stay
+# off unless $GHOSTTY_SHELL_FEATURES is set, and Ghostty won't double-load it.
+zinit lucid for \
+  'https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/shell-integration/zsh/ghostty-integration'
+
 # zoxide needs to override this zinit alias
 unalias zi
