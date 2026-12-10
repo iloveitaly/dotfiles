@@ -3,7 +3,7 @@
 # - Stores into per-user cliphist DB (/run/user/$UID/cliphist.db, RAM tmpfs) so all
 #   terminal logins under this user share a daemonless clipboard.
 # - Updates Wayland clipboard (wl-copy) when a local compositor socket is active.
-# - Emits OSC 52 to /dev/tty so Rex, Ghostty, tmux, and SSH terminals also sync to the client.
+# - Emits OSC 52 to /dev/tty so Rex, Ghostty, and SSH terminals also sync to the client.
 set -euo pipefail
 
 export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${PATH}"

@@ -260,7 +260,7 @@
       "VSCODE_AGENT": "1",
     },
   },
-  // don't use tmux for tasks and add a custom ENV to simplify the stuff loaded into the terminal
+  // add a custom ENV to simplify the stuff loaded into the terminal for tasks
   "terminal.integrated.automationProfile.osx": {
     "path": "zsh",
     "args": [],
@@ -269,13 +269,8 @@
       "VSCODE_TASK_RUNNING": "1",
     },
   },
-  // when dev creates a new terminal, use tmux, not plain zsh!
-  "terminal.integrated.defaultProfile.osx": "tmux",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.profiles.osx": {
-    "tmux": {
-      "path": "/Users/mike/.config/mbianco/tmux-shell.sh",
-      "icon": "terminal-tmux",
-    },
     // for testing what environment is leaking out into your terminal, this should be plain!
     "plain bash": {
       "path": "bash",

@@ -4,8 +4,6 @@ zinit-update() {
   zinit delete --clean
   zinit update --all --parallel
   zinit cclear
-
-  echo "Remember to update tmux plugins: prefix+U, enter"
 }
 
 # output all zsh options with pretty colors
@@ -235,7 +233,7 @@ start_network_proxy() {
   disable_proxy
 }
 
-# useful for cleaning up text from tmux
+# useful for cleaning up text copied from the terminal
 # trims whitespace and removes quotes (single and double) if they are trailing + leading
 trim-and-unquote() {
   sed -E 's/^[ \t]+//;s/[ \t]+$//;s/^['\''"](.*)['\''"]$/\1/'
@@ -501,24 +499,6 @@ macos-list-schemes() {
   else
     print "\n=== User plist not found ==="
   fi
-}
-
-# trace lineage to the tmux server process
-tmuxtrace() {
-  local server_pid=$(tmux display-message -p '#{pid}' 2>/dev/null)
-  if [[ -z "$server_pid" ]]; then
-    echo "No tmux server found."
-    return 1
-  fi
-  local pids=()
-  local curr=$server_pid
-  while [[ $curr -gt 0 ]]; do
-    pids+=($curr)
-    curr=$(ps -o ppid= -p $curr | awk '{print $1}')
-  done
-  local pid_list=$(echo ${(j:,:)pids})
-  echo "TMUX SERVER LINEAGE (Parents Only):"
-  ps -p "$pid_list" -o pid,ppid,user,command
 }
 
 # tweet without going to X

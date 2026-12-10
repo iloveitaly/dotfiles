@@ -14,7 +14,7 @@ sync:
 	just --justfile {{ root }}/../Justfile --working-directory ~ sync-docker-config
 	# Omarchy host overlay (anchor / so hypr/scripts still syncs)
 	rsync -a --exclude '/Justfile' --exclude '/AGENTS.md' --exclude '/README.md' --exclude '/scripts/' --exclude '/etc/' {{ root }}/ ~/
-	# macOS clipboard shims (relay OSC 52 over SSH/tmux via osc, same as linux-devbox / server.sh)
+	# macOS clipboard shims (relay OSC 52 over SSH/Rex via osc, same as linux-devbox / server.sh)
 	install -Dm 0755 {{ root }}/../install/linux/bin/pbcopy ~/.local/bin/pbcopy
 	install -Dm 0755 {{ root }}/../install/linux/bin/pbpaste ~/.local/bin/pbpaste
 	chmod 600 ~/.ssh/authorized_keys 2>/dev/null || true
@@ -36,9 +36,6 @@ sync:
 	update-desktop-database ~/.local/share/applications 2>/dev/null || true
 	# Shared .config/nvim omits theme.lua (host symlink). Prefer Omarchy 4 state path, else 3.x.
 	theme_neovim="$HOME/.local/state/omarchy/current/theme/neovim.lua"; [[ -e $theme_neovim ]] || theme_neovim="$HOME/.config/omarchy/current/theme/neovim.lua"; mkdir -p ~/.config/nvim/lua/plugins; [[ -e $theme_neovim ]] && ln -snf "$theme_neovim" ~/.config/nvim/lua/plugins/theme.lua
-	# Omarchy XDG conf overrides ~/.tmux.conf and breaks TPM plugin path/discovery
-	rm -f ~/.config/tmux/tmux.conf
-	[[ -d ~/.tmux/plugins/tpm ]] || git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 	# One entry point; order of overlays lives in dotfiles.conf
 	grep -qF 'source = ~/.config/hypr/dotfiles.conf' ~/.config/hypr/hyprland.conf || printf '\nsource = ~/.config/hypr/dotfiles.conf\n' >> ~/.config/hypr/hyprland.conf
 	# keyd reload is IPC (keyd group); no root needed
@@ -127,7 +124,7 @@ install-pkgs:
 	export PATH="${HOME}/.local/bin:${PATH}"; mise install yazi; mise exec -- ya pkg install --discard 2>/dev/null || mise exec -- ya pkg add yazi-rs/plugins:git 2>/dev/null || true
 	# bc: git-fuzzy layout math (preview %); without it fzf gets "invalid preview window option: %"
 	# bind: dig / host / nslookup (package provides bind-tools / dnsutils)
-	pacman -Qq zsh tmux gnupg entr bc bind mtr cliphist tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh tmux gnupg entr bc bind mtr cliphist tailscale
+	pacman -Qq zsh gnupg entr bc bind mtr cliphist tailscale >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm zsh gnupg entr bc bind mtr cliphist tailscale
 	systemctl is-enabled --quiet tailscaled.service && systemctl is-active --quiet tailscaled.service || sudo systemctl enable --now tailscaled.service
 	# Tailscale: bring up client (no exit node on this host)
 	just install-tailscale

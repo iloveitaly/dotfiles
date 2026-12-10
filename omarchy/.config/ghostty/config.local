@@ -1,5 +1,4 @@
 # Omarchy / Arch — Linux overrides for shared ghostty config (config-file = ?config.local)
-command = /usr/bin/tmux
 
 # Coding agents ring BEL for "done" / "needs input". Default `attention` asks the
 # compositor to activate the window; with Omarchy's focus_on_activate that steals

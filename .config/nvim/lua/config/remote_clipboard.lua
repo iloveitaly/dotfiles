@@ -1,12 +1,10 @@
 -- Clipboard for sessions whose yanks may need to reach another machine:
--- every copy is emitted as OSC 52 (inside tmux this becomes a tmux buffer,
--- rebroadcast to every attached client, local or SSH). Paste prefers the
--- local Wayland clipboard when one is available, so content copied in other
--- apps remains pasteable; without a display, paste uses OSC 52 inside tmux
--- (which answers from its paste buffer) and falls back to the per-user
--- cliphist DB (shared with Linux pbcopy/pbpaste) or Neovim's cached yank
--- in write-only OSC 52 sessions like Rex or plain SSH (where OSC 52 read
--- queries time out for 10s; paste from the client via bracketed paste).
+-- every copy is emitted as OSC 52. Paste prefers the local Wayland clipboard
+-- when one is available, so content copied in other apps remains pasteable;
+-- without a display, paste falls back to the per-user cliphist DB (shared with
+-- Linux pbcopy/pbpaste) or Neovim's cached yank in write-only OSC 52 sessions
+-- like Rex or plain SSH (where OSC 52 read queries time out for 10s; paste
+-- from the client via bracketed paste).
 local M = {}
 
 local function proc_lines(pid, file)
@@ -44,12 +42,11 @@ local function ancestor_process_named(name)
 end
 
 function M.setup()
-  local in_tmux = vim.env.TMUX ~= nil
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CONNECTION ~= nil
   local in_herdr = vim.env.HERDR_PANE_ID ~= nil or ancestor_process_named("herdr")
   local in_rex = vim.env.TERM_PROGRAM == "rex" or vim.env.REX_BLOCK ~= nil or vim.env.REX_SERVER ~= nil
 
-  if not (in_tmux or in_ssh or in_herdr or in_rex) then
+  if not (in_ssh or in_herdr or in_rex) then
     return
   end
 
@@ -121,10 +118,6 @@ function M.setup()
         local lines = vim.fn.systemlist(cmd, "", 1)
         return vim.v.shell_error == 0 and lines or {}
       end
-    end
-
-    if in_tmux then
-      return osc52.paste(register)
     end
 
     -- Rex (and many SSH terminals) handle OSC 52 writes but don't answer OSC 52

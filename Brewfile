@@ -72,11 +72,6 @@ brew "docker-completion" if OS.linux?
 brew "shellcheck" # for vscode bash ide
 brew "iotop"
 brew "eget" # get binaries right from github releases
-
-# == tmux related tools
-brew "tmux"
-brew "reattach-to-user-namespace" if OS.mac?
-brew "urlview"
 brew "terminal-notifier" if OS.mac? # for `zsh-notify`
 
 # == Experimental (don't install on server)

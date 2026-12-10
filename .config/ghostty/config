@@ -6,7 +6,6 @@ theme = Builtin Solarized Dark
 theme = Atom One Dark
 theme = Snazzy
 
-command = /opt/homebrew/bin/tmux
 # font-family = "Menlo"
 # font-size = 13
 macos-titlebar-style = transparent

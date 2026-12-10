@@ -6,7 +6,7 @@ set script-interpreter := ["zsh", "-euBh", "-o", "pipefail"]
 set unstable
 
 upgrade:
-    brew upgrade -y awscli git zsh gmailctl dolt fx tmux imcp openusage httpie eza telnet speedtest yt-dlp vibe-island
+    brew upgrade -y awscli git zsh gmailctl dolt fx imcp openusage httpie eza telnet speedtest yt-dlp vibe-island
     if brew list --cask activitywatch@experimental >/dev/null 2>&1; then brew upgrade -y --cask activitywatch@experimental; fi
     gh extension upgrade --all
 
@@ -64,12 +64,6 @@ install-wifi-auto-toggle:
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
 
 configure-launchagents:
-    # tmux first
-    # TODO link to blog post
-    cp ./tmux.plist ~/Library/LaunchAgents/mikebianco.tmux.plist
-    tmux kill-server
-    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.tmux.plist
-
     just install-wifi-auto-toggle
 
     sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist

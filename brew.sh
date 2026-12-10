@@ -25,9 +25,6 @@ brew cleanup
 brew services start container
 container system kernel set --recommended
 
-# shell
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-
 # set zsh as default shell
 # https://rick.cogley.info/post/use-homebrew-zsh-instead-of-the-osx-default/
 sudo dscl . -create $HOME UserShell /opt/homebrew/bin/zsh

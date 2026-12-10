@@ -37,7 +37,7 @@ cd "${HOME}" || exit 1
 
 sudo dnf install -y \
   zsh ca-certificates git util-linux-user gcc gcc-c++ make \
-  tree htop sqlite jq git-lfs nmap cronie tmux bubblewrap \
+  tree htop sqlite jq git-lfs nmap cronie bubblewrap \
   clang libicu
 
 # build headers: mise installs precompiled python by default, but these are

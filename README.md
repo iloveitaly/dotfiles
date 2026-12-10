@@ -3,7 +3,7 @@
 ## What's special here?
 
 * zsh with turbo zinit
-* [Advanced tmux configuration](https://mikebian.co/tag/tmux/)
+* Custom [Rex](https://www.superlogical.com/rex) terminal multiplexer plugins & bindings
 * Lots of tidbits for typescript, elixir, and python development
 * Mise for managing all language versions
 * Lots of interesting git shortcuts + tips

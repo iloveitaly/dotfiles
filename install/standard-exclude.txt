@@ -25,7 +25,6 @@ metadata.json
 /.claude
 AGENTS.md
 pty.plist
-tmux.plist
 wifi-auto-toggle.plist
 /.cursor
 /.gemini

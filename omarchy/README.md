@@ -54,14 +54,13 @@ omarchy/
 ├── .linux                           # → ~/.linux (zsh: EDITOR=nvim, open shim; not .extra)
 ├── .config/keyd/app.conf            # → ~/.config/keyd/app.conf
 ├── .config/chrome-flags.conf        # → ~/.config/chrome-flags.conf (Wayland; profile via launcher)
-├── .config/ghostty/config.local     # → ~/.config/ghostty/config.local (tmux path, etc.)
+├── .config/ghostty/config.local     # → ~/.config/ghostty/config.local (Linux/Omarchy overrides)
 ├── .local/bin/chrome-personal       # Chrome Personal; one browser window per workspace
 ├── .local/bin/launch-or-focus-workspace  # focus matching class on active WS, else launch
 ├── .local/bin/superhuman-personal   # Superhuman → Profile 1 (workspace-scoped)
 ├── .local/bin/superhuman-work       # Superhuman → Default (workspace-scoped)
 ├── .local/share/applications/
 │   └── google-chrome.desktop        # overrides stock so omarchy-launch-browser uses chrome-personal
-├── .tmux.conf.local                 # → ~/.tmux.conf.local (zsh + PATH; overrides Homebrew)
 └── .config/hypr/                    # → ~/.config/hypr/ (sourced from hyprland.conf)
     ├── bindings-hyper.conf
     ├── bindings-1password.conf
@@ -84,9 +83,7 @@ Neovim is **not** under `omarchy/`. The shared LazyVim tree lives at **`.config/
 
 `lua/plugins/theme.lua` is a host-only symlink to the active Omarchy theme’s `neovim.lua`. It is omitted from the repo; `just sync` here recreates it. Prefer not running `omarchy-nvim-refresh` after adopting this tree — that reseeds from the package and drops custom plugins until the next dotfiles sync.
 
-Shared Ghostty config (`.config/ghostty/config`) ends with `config-file = ?config.local` so this host can override macOS defaults (e.g. `command = /usr/bin/tmux` instead of Homebrew).
-
-Shared `.tmux.conf` pins `default-shell` and `PATH` to Homebrew; it ends with `source-file -q ~/.tmux.conf.local`. Omarchy’s `.tmux.conf.local` sets `default-shell` to `/usr/bin/zsh` and a Linux `PATH` (no Homebrew).
+Shared Ghostty config (`.config/ghostty/config`) ends with `config-file = ?config.local` so this host can override macOS defaults (bell behavior, Super keybindings, etc.).
 
 ### Cursor keyring (Hyprland)
 
