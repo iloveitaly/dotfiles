@@ -1,9 +1,9 @@
 # MCP & local AI agent config (e.g. superlogical MCP, synced skill links)
 /.agents/
-/.claude/skills/
+/.claude/
 /.codex/
 /.config/focus/secrets.sh
-/.config/opencode/skills/
+/.config/opencode/
 /.cursor/mcp.json
 /.cursor/skills/
 /.gemini/
