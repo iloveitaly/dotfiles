@@ -44,6 +44,8 @@ sync:
 	if (( $+commands[hyprctl] )); then if [[ -z ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then hypr_dirs=( "${XDG_RUNTIME_DIR:-/run/user/$UID}"/hypr/*(N) ); (( ${#hypr_dirs} > 0 )) && export HYPRLAND_INSTANCE_SIGNATURE="${hypr_dirs[-1]:t}"; fi; if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then hyprctl reload >/dev/null 2>&1 || true; else echo "hyprctl: skipped (no active Hyprland session)"; fi; fi
 	# keyd-application-mapper only starts via Hyprland exec-once; re-ensure after sync
 	bash {{ root }}/scripts/ensure-keyd-application-mapper.sh
+	# Enable user timer for clean opted-in git repo auto-updates
+	systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now git-auto-update.timer 2>/dev/null || true
 	# Arch git overrides after rsync (gpg.ssh.program=ssh-keygen + signingkey live in .config/git/auth-linux)
 	git config --global --replace-all gpg.format ssh
 	git config --global --unset-all gpg.program 2>/dev/null || true
@@ -71,6 +73,7 @@ configure:
 	# operator: control tailscaled without sudo (updates managed via pacman)
 	sudo tailscale set --operator="$USER"
 	just configure-ssh
+	systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now git-auto-update.timer 2>/dev/null || true
 	@echo "{{GREEN}}ok{{NORMAL}}  omarchy configure"
 
 # Enable sshd on Tailscale IPs only + UFW on tailscale0; drop file private key once 1Password is offering it.

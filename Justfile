@@ -63,8 +63,36 @@ install-wifi-auto-toggle:
     launchctl bootout gui/$(id -u)/mikebianco.wifi-auto-toggle 2>/dev/null || true
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
 
+[macos]
+install-git-auto-update:
+    mkdir -p ~/.config/mbianco ~/Library/LaunchAgents
+    install -m 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
+    sed "s|/Users/mike|$HOME|g" ./git-auto-update.plist > ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
+    launchctl bootout gui/$(id -u)/mikebianco.git-auto-update 2>/dev/null || true
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
+
+[macos]
+uninstall-git-auto-update:
+    launchctl bootout gui/$(id -u)/mikebianco.git-auto-update 2>/dev/null || true
+    rm -f ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
+
+[linux]
+install-git-auto-update:
+    install -Dm 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
+    install -Dm 0644 ./omarchy/.config/systemd/user/git-auto-update.service ~/.config/systemd/user/git-auto-update.service
+    install -Dm 0644 ./omarchy/.config/systemd/user/git-auto-update.timer ~/.config/systemd/user/git-auto-update.timer
+    systemctl --user daemon-reload
+    systemctl --user enable --now git-auto-update.timer
+
+[linux]
+uninstall-git-auto-update:
+    systemctl --user disable --now git-auto-update.timer 2>/dev/null || true
+    rm -f ~/.config/systemd/user/git-auto-update.service ~/.config/systemd/user/git-auto-update.timer
+    systemctl --user daemon-reload
+
 configure-launchagents:
     just install-wifi-auto-toggle
+    just install-git-auto-update
 
     sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist
     sudo launchctl bootstrap system /Library/LaunchDaemons/mikebianco.pty.plist
