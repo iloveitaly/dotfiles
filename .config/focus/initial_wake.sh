@@ -1,15 +1,106 @@
 #!/usr/bin/env zsh
 
-# test with `sudo env -i .config/focus/initial_wake.sh`
+# Works in all 3 runtimes:
+#   1. Root LaunchDaemon (hyper-focus): Phase 1 as root -> drop into mike's GUI session for Phase 2
+#   2. Direct `sudo`:                   Phase 1 as root -> drop to mike for Phase 2
+#   3. Non-root (`./initial_wake.sh`):  escalates once via `sudo` (if interactive/cached) or skips Phase 1, then Phase 2 as mike
+#
+# Test full flow: sudo env -i ~/.config/focus/initial_wake.sh
+# Test user half: ~/.config/focus/initial_wake.sh --user-phase
 
 # assume the script is executed without common environment variables
 # additionally, since it's not executed in login mode, ~/.zshrc is not loaded
 export USER=mike
 export HOME=/Users/$USER
-# Prevent root-owned __pycache__ dirs inside ~/.local/share/uv/tools when invoked as root by hyper-focus
-export PYTHONDONTWRITEBYTECODE=1
 # add `mise` bin to path
 export PATH="$HOME/.local/bin:/sbin:/usr/sbin:/opt/homebrew/bin:$PATH"
+
+target_uid=$(id -u "$USER")
+user_phase_only=0
+[[ "${1:-}" == "--user-phase" ]] && user_phase_only=1
+
+run_as_user() {
+  if [[ $(id -u) -ne 0 ]]; then
+    "$@"
+  elif launchctl print "gui/$target_uid" &>/dev/null; then
+    launchctl asuser "$target_uid" sudo -u "$USER" "$@"
+  else
+    sudo -u "$USER" "$@"
+  fi
+}
+
+wait_for_network() {
+  # do we have internet access?
+  if ! ping -c 1 google.com &>/dev/null; then
+    echo "No internet access, waiting for 2 minutes"
+    sleep 120
+  fi
+  # if we don't have internet after this, some of the operations will fail, which is completely fine
+}
+
+# ==============================================================================
+# Phase 1: Root-only operations (pfctl, dnctl, networksetup, coreaudiod)
+# ==============================================================================
+if (( ! user_phase_only )); then
+  if [[ $(id -u) -ne 0 ]]; then
+    if sudo -n true 2>/dev/null || [[ -t 0 ]]; then
+      # Escalate once upfront so Sunday's `sleep 500` doesn't outlive sudo's 5m cache
+      exec sudo "${0:A}"
+    else
+      echo "Not root and no interactive sudo; skipping root-only firewall/DNS/audio steps"
+      wait_for_network
+    fi
+  else
+    source ~/.functions
+    source ~/.config/focus/functions.sh
+
+    unthrottle-internet
+    # in case you overrode them for some testing
+    clear-dns-servers
+
+    wait_for_network
+
+    if [[ $(date +%u) -eq 7 ]]; then
+      # TODO maybe turn on DND too? via raycast status?
+
+      # wait for 5 minutes to download some stuff, give the user time to clean up, etc
+      run_as_user osascript -e 'display notification "Sunday Cleanup! 30m Until Shutdown" with title "Focus"'
+
+      # the most we can wait is 10m
+      # https://github.com/iloveitaly/hyper-focus/blob/0d23d022a3bd2fe914c38ff859275d845dd71d52/Sources/hyper-focus/taskrunner.swift#L13
+      sleep 500
+
+      # TODO we can use the DND raycast script here
+      # can we cause pause arq as well?
+
+      echo "Now, throttle the internet, since it's sunday"
+      throttle-internet
+    fi
+
+    # Reset CoreAudio daemon (runs as _coreaudiod, requires root) so accumulated client listeners clear cleanly.
+    killall coreaudiod || true
+  fi
+fi
+
+# ==============================================================================
+# Privilege-drop barrier: Phase 2 is guaranteed to NEVER run as root
+# ==============================================================================
+if [[ $(id -u) -eq 0 ]]; then
+  if launchctl print "gui/$target_uid" &>/dev/null; then
+    exec launchctl asuser "$target_uid" sudo -u "$USER" "${0:A}" --user-phase
+  else
+    exec sudo -u "$USER" "${0:A}" --user-phase
+  fi
+fi
+
+# ==============================================================================
+# Phase 2: User-space work (always runs as mike, inside gui/$target_uid if active)
+# ==============================================================================
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
+fi
+
+source ~/.exports
 
 # for macos-logout, and other functions
 source ~/.functions
@@ -22,40 +113,12 @@ if [[ -f ~/.config/focus/secrets.sh ]]; then
   source ~/.config/focus/secrets.sh
 fi
 
-source ~/.config/focus/functions.sh
-
-unthrottle-internet
-
-# do we have internet access?
-if ! ping -c 1 google.com &>/dev/null; then
-  echo "No internet access, waiting for 1 minute"
-  sleep 120
-fi
-
-# if we don't have internet after this, some of the operations will will fail, which is completely fine
-
 work_apps=()
 
 # close work related apps on sunday
-if [ $(date +%u) -eq 7 ]; then
-  # TODO maybe turn on DND too? via raycast status?
-
-  # wait for 5 minutes to download some stuff, give the user time to clean up, etc
-  osascript -e 'display notification "Sunday Cleanup! 30m Until Shutdown" with title "Focus"'
-
-  # the most we can wait is 10m
-  # https://github.com/iloveitaly/hyper-focus/blob/0d23d022a3bd2fe914c38ff859275d845dd71d52/Sources/hyper-focus/taskrunner.swift#L13
-  sleep 500
-
-  # TODO we can use the DND raycast script here
-
+if [[ $(date +%u) -eq 7 ]]; then
   echo "It's sunday, closing additional apps..."
   work_apps=(TablePlus "Visual Studio Code" Zui)
-
-  # can we cause pause arq as well?
-
-  echo "Now, throttle the internet, since it's sunday"
-  throttle-internet
 fi
 
 apps=(
@@ -122,13 +185,7 @@ for app in $apps; do
   quit_app $app
 done
 
-# Reset audio/video daemons after quitting apps (and before reopening Superwhisper/menu-bar apps)
-# so accumulated CoreAudio client listeners and background camera preview sessions clear cleanly.
-if (( EUID == 0 )); then
-  killall coreaudiod || true
-else
-  sudo -n killall coreaudiod || true
-fi
+# Reset background camera preview daemon after quitting apps (and before reopening menu-bar apps).
 killall avconferenced || true
 
 # it seems to get junked up after a while and slow down
@@ -154,6 +211,3 @@ clean-workspace
 echo "Cleaning cache..."
 # Cap the runtime so a large cache cannot stall wake; --force avoids waiting on any unrelated uv process.
 timeout 60s uv cache clean --force || echo "uv cache clean skipped"
-
-# in case you overrode them for some testing
-clear-dns-servers
