@@ -543,6 +543,84 @@ buffer-tweet() {
   rm -f "$tmp"
 }
 
+# inspect the environment variables of a running process by name or PID (macOS)
+# Usage: inspect-environment <process-name-or-pid> [regex-filter]
+inspect-environment() {
+  local query="$1"
+  local filter="$2"
+
+  if [[ -z "$query" ]]; then
+    echo "Usage: inspect-environment <process-name-or-pid> [filter]" >&2
+    return 1
+  fi
+
+  local pid=""
+  local -a matches=()
+
+  if [[ "$query" == <-> ]]; then
+    pid="$query"
+  else
+    # 1. Exact process name match
+    matches=(${(f)"$(pgrep -x "$query" 2>/dev/null)"})
+    # 2. Case-insensitive exact process name match
+    if (( ${#matches[@]} == 0 )); then
+      matches=(${(f)"$(pgrep -ix "$query" 2>/dev/null)"})
+    fi
+    # 3. Case-insensitive full command match, preferring main .app binaries
+    if (( ${#matches[@]} == 0 )); then
+      local -a raw_matches=(${(f)"$(pgrep -if "$query" 2>/dev/null)"})
+      local -a app_matches=()
+      local -a other_matches=()
+      local p cmd
+      for p in "${raw_matches[@]}"; do
+        [[ "$p" == "$$" ]] && continue
+        cmd=$(ps -o command= -p "$p" 2>/dev/null)
+        [[ -z "$cmd" ]] && continue
+        if [[ "$cmd" == *".app/Contents/MacOS/"* && "$cmd" != *"Helper"* ]]; then
+          app_matches+=("$p")
+        else
+          other_matches+=("$p")
+        fi
+      done
+      matches=("${app_matches[@]}" "${other_matches[@]}")
+    fi
+
+    if (( ${#matches[@]} == 0 )); then
+      echo "No running process matched '$query'." >&2
+      return 1
+    fi
+
+    pid="${matches[1]}"
+  fi
+
+  local cmdline
+  cmdline=$(ps -o command= -p "$pid" 2>/dev/null)
+  if [[ -z "$cmdline" ]]; then
+    echo "Process $pid not found." >&2
+    return 1
+  fi
+
+  if (( ${#matches[@]} > 1 )); then
+    echo "# PID $pid (+$(( ${#matches[@]} - 1 )) other matches): $cmdline" >&2
+  else
+    echo "# PID $pid: $cmdline" >&2
+  fi
+
+  local raw_env
+  raw_env=$(ps eww -o command= -p "$pid" 2>/dev/null)
+  local env_part="${raw_env#"$cmdline"}"
+  env_part="${env_part# }"
+
+  local output
+  output=$(printf '%s' "$env_part" | perl -0777 -pe 's/ (?=[A-Za-z_][A-Za-z0-9_]*=)/\n/g' | LC_ALL=C sort)
+
+  if [[ -n "$filter" ]]; then
+    printf '%s\n' "$output" | grep -iE -- "$filter"
+  else
+    printf '%s\n' "$output"
+  fi
+}
+
 source ~/.node-functions
 source "${HOME}/.config/mbianco/python"
 source "${HOME}/.config/mbianco/git"
