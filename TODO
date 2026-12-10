@@ -48,6 +48,18 @@
 - [ ] https://www.commands.dev warp commands directory
 - [ ] https://github.com/github/gh-copilot/issues/32
 
+## Rex
+
+- [ ] Copy mode: programmatic `clear_selection` / explicit `on`/`off` on `pane.copy_mode.select` (blocks clean `copy/enter` full-line copy port from `.tmux.conf`)
+  - [ ] https://discord.com/channels/1546797889009881158/1572970978693353614
+  - [ ] https://discord.com/channels/1546797889009881158/1572500836314124429
+- [ ] Copy mode: expose active selection text & copy-mode state to Lua (would let `copy_mode.lua` drop the `NSPasteboard` post-processing workaround)
+  - [ ] https://discord.com/channels/1546797889009881158/1578498125478367443
+  - [ ] https://discord.com/channels/1546797889009881158/1575194127883313334
+- [ ] Native regex search in Rex Find bar (`cmd+f`) or copy-mode search (`/`, `?`)
+- [ ] `com.superlogical.terminal.clear` preserving multi-line prompts (Starship)
+  - [ ] https://discord.com/channels/1546797889009881158/1569329890506051606
+
 ## Git, Diff & Code Review
 
 - [ ] git-delta seems way better than diff-so-fancy

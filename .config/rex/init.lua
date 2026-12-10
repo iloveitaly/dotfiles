@@ -106,7 +106,10 @@ local function use_plugin(name, opts)
   return plugin
 end
 
--- 5. Auto-load all local .lua plugins found in ~/.config/rex/plugins/
+-- 5. Keybindings
+rex.bind("ctrl+alt+l", "com.superlogical.terminal.clear")
+
+-- 6. Auto-load all local .lua plugins found in ~/.config/rex/plugins/
 local function load_all_plugins()
   local r, exec_err = rex.exec({ "/bin/ls", "-1", plugins_dir })
   if not r or not r.ok or not r.stdout then
