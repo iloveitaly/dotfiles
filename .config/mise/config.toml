@@ -38,7 +38,8 @@ ripgrep = "latest"
 bat = "latest"
 zoxide = "latest"
 starship = "latest"
-watchexec = "latest"
+# v2.9.0 was published without release assets: https://github.com/watchexec/watchexec/issues/1209
+watchexec = "2.8.0"
 tealdeer = "latest"
 
 # git & github

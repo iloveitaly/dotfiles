@@ -11,8 +11,7 @@ upgrade:
     gh extension upgrade --all
 
     mise self-update -y
-    mise upgrade -y
-    mise prune -y
+    mise upgrade -y --no-global
 
     if command -v uv >/dev/null; then uv tool upgrade --all; fi
     if command -v gcloud >/dev/null; then gcloud components update --quiet; fi
@@ -28,6 +27,8 @@ upgrade:
     echo "Please run \`zinit update\` in an interactive shell to update zinit plugins."
 
     just sync
+    mise prune -y
+    git add -A -- .config/mise/mise.lock .config/mise/locks .config/nvim/lazy-lock.json
 
 # linux installs have a custom sync command that is run
 [macos]
