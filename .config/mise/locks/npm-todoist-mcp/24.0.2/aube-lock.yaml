@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/mcp':
-        specifier: 21.0.2
-        version: 21.0.2(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.4.0))(@modelcontextprotocol/server@2.4.0)(type-fest@5.10.0)
+        specifier: 24.0.2
+        version: 24.0.2(@modelcontextprotocol/client@2.5.0)(@modelcontextprotocol/core@2.5.0)(@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.5.0))(@modelcontextprotocol/server@2.5.0)(type-fest@5.10.0)
 
 packages:
 
@@ -23,12 +23,12 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@modelcontextprotocol/client@2.4.0':
-    resolution: {integrity: sha512-LgrD2OphHuG12vfKFKz6SOnq7bKHQmhGJIAYdD+MZBn2npHEyry6uD8zvktodtl5CQM85MO0anUyD9JwmUmxww==}
+  '@modelcontextprotocol/client@2.5.0':
+    resolution: {integrity: sha512-timRBD/kfCcYsLoo8IVonaNJmMx5HHBe74gpdCqShZwykkW9XyhUXbvO6M6Fq1KYrs3bOnJ8VKw36hji8lSscQ==}
     engines: {node: '>=20'}
 
-  '@modelcontextprotocol/core@2.4.0':
-    resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
+  '@modelcontextprotocol/core@2.5.0':
+    resolution: {integrity: sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A==}
     engines: {node: '>=20'}
 
   '@modelcontextprotocol/ext-apps@2.0.4':
@@ -55,30 +55,34 @@ packages:
     peerDependencies:
       '@modelcontextprotocol/server': ^2.4.0
 
-  '@modelcontextprotocol/server@2.4.0':
-    resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
+  '@modelcontextprotocol/server@2.5.0':
+    resolution: {integrity: sha512-+dFfxiExDbgLF9rvHgEHbgXUwtl2aGjHNcnPZpnlakm8CSqGj6a47tOJhHAvyk2dwiwZurvtszEtmfrfn3iI5g==}
     engines: {node: '>=20'}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@todoist/mcp-core@2.0.0':
-    resolution: {integrity: sha512-9wfEwZOcl0jmzViw9KVhZY4fCbvUKpp6i5E/q/OL0v1TE9gjpzCJVKYRBvNlcF8Hb7lVGXNwT1m/SxdQTk96pw==}
+  '@todoist/mcp-core@2.0.1':
+    resolution: {integrity: sha512-pwq75vN1u3VN0WwhTtHFRj6dokrCmTExAIcPcBGnymPoJ6O6wBjqcoL562qF+uRL7SfP0Wcz+l6ZnIE1qv1z+A==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       '@modelcontextprotocol/server': ^2.2.0
       zod: ^4.3.0
 
-  '@todoist/mcp@21.0.2':
-    resolution: {integrity: sha512-CCouxa8HZb3XRMv0xchrjVlxo+9ggCDq4Nzxmj52Hl6nqvnY1NflHjZ+Z5ptHw9t50ozhSkdFRdtQNX+Tu828w==}
+  '@todoist/mcp@24.0.2':
+    resolution: {integrity: sha512-PLF71ZdUnDeEoumVJQYf5yO7lPfAL/s9vbsaBh1hhpyfzMVvoraRdYuRV0odfxCMvxHgSfFibo1jXP0sTCKIBg==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
     peerDependencies:
       '@modelcontextprotocol/node': ^2.1.0
       '@modelcontextprotocol/server': ^2.4.0
 
-  '@todoist/sdk@24.2.1':
-    resolution: {integrity: sha512-Uxs4pRI1S9Vd4QzshW8gQIvxziK3AZxJKPWDN1l2sd+5rBKKTzkdoZGOOWtIwS20A51dozyJ0lISgJHa51HKiA==}
+  '@todoist/sdk@24.3.0':
+    resolution: {integrity: sha512-2ATZFxEig2WlkR1KiliLYkS1jMPfDlsEvW92OBkV8A6xzmgxY4c8WTKsVQYHz6YjuFqEp5ZuQUJuZYgduhB+GA==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       type-fest: ^4.12.0 || ^5.5.0
@@ -237,8 +241,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+  hono@4.13.24:
+    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
   http-errors@2.0.1:
@@ -262,8 +266,8 @@ packages:
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
 
-  jose@6.2.19:
-    resolution: {integrity: sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q==}
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -322,8 +326,8 @@ packages:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
 
-  qs@6.17.1:
-    resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
+  qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
 
   range-parser@1.3.0:
@@ -400,8 +404,8 @@ packages:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
 
-  undici@7.30.3:
-    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   unpipe@1.0.0:
@@ -434,58 +438,62 @@ snapshots:
 
   '@doist/sdk-kmp@0.6.0': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@4.13.24)':
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.24
 
-  '@modelcontextprotocol/client@2.4.0':
+  '@modelcontextprotocol/client@2.5.0':
     dependencies:
-      '@modelcontextprotocol/core': 2.4.0
+      '@modelcontextprotocol/core': 2.5.0
+      '@opentelemetry/api': 1.9.1
       cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
-      jose: 6.2.19
+      jose: 6.3.1
       pkce-challenge: 5.0.2
       zod: 4.6.7
 
-  '@modelcontextprotocol/core@2.4.0':
+  '@modelcontextprotocol/core@2.5.0':
     dependencies:
       zod: 4.6.7
 
-  '@modelcontextprotocol/ext-apps@2.0.4(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)':
+  '@modelcontextprotocol/ext-apps@2.0.4(@modelcontextprotocol/client@2.5.0)(@modelcontextprotocol/core@2.5.0)(@modelcontextprotocol/server@2.5.0)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/client': 2.4.0
-      '@modelcontextprotocol/core': 2.4.0
+      '@modelcontextprotocol/client': 2.5.0
+      '@modelcontextprotocol/core': 2.5.0
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      '@modelcontextprotocol/server': 2.4.0
+      '@modelcontextprotocol/server': 2.5.0
 
-  '@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.4.0)':
+  '@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.5.0)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.23)
-      '@modelcontextprotocol/server': 2.4.0
-      hono: 4.13.23
+      '@hono/node-server': 2.1.11(hono@4.13.24)
+      '@modelcontextprotocol/server': 2.5.0
+      hono: 4.13.24
 
-  '@modelcontextprotocol/server@2.4.0':
+  '@modelcontextprotocol/server@2.5.0':
     dependencies:
-      '@modelcontextprotocol/core': 2.4.0
+      '@modelcontextprotocol/core': 2.5.0
+      '@opentelemetry/api': 1.9.1
       zod: 4.6.7
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@todoist/mcp-core@2.0.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)':
+  '@todoist/mcp-core@2.0.1(@modelcontextprotocol/server@2.5.0)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/server': 2.4.0
+      '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
 
-  '@todoist/mcp@21.0.2(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.4.0))(@modelcontextprotocol/server@2.4.0)(type-fest@5.10.0)':
+  '@todoist/mcp@24.0.2(@modelcontextprotocol/client@2.5.0)(@modelcontextprotocol/core@2.5.0)(@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.5.0))(@modelcontextprotocol/server@2.5.0)(type-fest@5.10.0)':
     dependencies:
-      '@modelcontextprotocol/ext-apps': 2.0.4(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
-      '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.4.0)
-      '@modelcontextprotocol/server': 2.4.0
-      '@todoist/mcp-core': 2.0.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
-      '@todoist/sdk': 24.2.1(type-fest@5.10.0)
+      '@modelcontextprotocol/ext-apps': 2.0.4(@modelcontextprotocol/client@2.5.0)(@modelcontextprotocol/core@2.5.0)(@modelcontextprotocol/server@2.5.0)(zod@4.6.7)
+      '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.5.0)
+      '@modelcontextprotocol/server': 2.5.0
+      '@todoist/mcp-core': 2.0.1(@modelcontextprotocol/server@2.5.0)(zod@4.6.7)
+      '@todoist/sdk': 24.3.0(type-fest@5.10.0)
       date-fns: 4.4.0
       dompurify: 3.5.0
       dotenv: 17.4.2
@@ -500,14 +508,14 @@ snapshots:
       - supports-color
       - type-fest
 
-  '@todoist/sdk@24.2.1(type-fest@5.10.0)':
+  '@todoist/sdk@24.3.0(type-fest@5.10.0)':
     dependencies:
       '@doist/sdk-kmp': 0.6.0
       camelcase: 6.3.0
       emoji-regex: 10.6.0
       ts-custom-error: 3.3.1
       type-fest: 5.10.0
-      undici: 7.30.3
+      undici: 7.30.5
       uuid: 11.1.1
       zod: 4.6.6
 
@@ -527,7 +535,7 @@ snapshots:
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       on-finished: 2.4.2
-      qs: 6.17.1
+      qs: 6.17.2
       raw-body: 3.0.2
       type-is: 2.1.0
     transitivePeerDependencies:
@@ -627,7 +635,7 @@ snapshots:
       once: 1.4.0
       parseurl: 1.3.3
       proxy-addr: 2.0.8
-      qs: 6.17.1
+      qs: 6.17.2
       range-parser: 1.3.0
       router: 2.3.0
       send: 1.2.1
@@ -683,7 +691,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.23: {}
+  hono@4.13.24: {}
 
   http-errors@2.0.1:
     dependencies:
@@ -705,7 +713,7 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  jose@6.2.19: {}
+  jose@6.3.1: {}
 
   math-intrinsics@1.1.0: {}
 
@@ -748,7 +756,7 @@ snapshots:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
 
-  qs@6.17.1:
+  qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
@@ -853,7 +861,7 @@ snapshots:
       media-typer: 1.1.1
       mime-types: 3.0.2
 
-  undici@7.30.3: {}
+  undici@7.30.5: {}
 
   unpipe@1.0.0: {}
 

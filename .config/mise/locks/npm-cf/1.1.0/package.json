@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@bufferapp/cli": "2.6.1"
+    "cf": "1.1.0"
   }
 }

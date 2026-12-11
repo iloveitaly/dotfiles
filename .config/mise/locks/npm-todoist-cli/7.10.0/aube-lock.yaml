@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 7.9.2
-        version: 7.9.2(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 7.10.0
+        version: 7.10.0(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -262,13 +262,13 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@7.9.2':
-    resolution: {integrity: sha512-XFGaEYtmo2fLJarLHwKj30+XESJ0V2e0v4nYylnZPG7U7nuTBvxxmo448PCBRct++peXbe1CFx55xvuBGx2cIw==}
+  '@todoist/cli@7.10.0':
+    resolution: {integrity: sha512-co6MzvKiEjN4pImju49m8S+AeaWjDQPyJK7yXu3ygyomoHTr2dEWFFKn8VwwuqHW6xZrG+uqNciTbWouqXZrtQ==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
-  '@todoist/sdk@24.2.1':
-    resolution: {integrity: sha512-Uxs4pRI1S9Vd4QzshW8gQIvxziK3AZxJKPWDN1l2sd+5rBKKTzkdoZGOOWtIwS20A51dozyJ0lISgJHa51HKiA==}
+  '@todoist/sdk@24.3.0':
+    resolution: {integrity: sha512-2ATZFxEig2WlkR1KiliLYkS1jMPfDlsEvW92OBkV8A6xzmgxY4c8WTKsVQYHz6YjuFqEp5ZuQUJuZYgduhB+GA==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       type-fest: ^4.12.0 || ^5.5.0
@@ -599,8 +599,8 @@ packages:
     resolution: {integrity: sha512-cUDuyNl4CyI3atFoDtxKL+zDsJAnLo/+1ETfJd8UvFVYRAltCbcPPa1UVEuS//N/85ZoGZFfqWyeRqyjXR37Wg==}
     hasBin: true
 
-  marked@18.3.0:
-    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
+  marked@18.4.0:
+    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -1245,29 +1245,29 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@todoist/cli-core@2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)':
+  '@todoist/cli-core@2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.4.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)':
     dependencies:
       chalk: 6.0.1
       yocto-spinner: 1.2.2
     optionalDependencies:
       '@napi-rs/keyring': 2.1.2
       commander: 15.1.0
-      marked: 18.3.0
+      marked: 18.4.0
       marked-terminal-renderer: 2.2.0(supports-color@10.2.2)
       oauth4webapi: 3.8.9
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@7.9.2(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@7.10.0(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.2
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)
-      '@todoist/cli-core': 2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.3.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)
-      '@todoist/sdk': 24.2.1(type-fest@5.10.0)
+      '@todoist/cli-core': 2.1.0(commander@15.1.0)(marked-terminal-renderer@2.2.0(supports-color@10.2.2))(marked@18.4.0)(oauth4webapi@3.8.9)(open@11.0.4)(zod@4.6.7)
+      '@todoist/sdk': 24.3.0(type-fest@5.10.0)
       chalk: 6.0.1
       commander: 15.1.0
       date-fns: 4.4.0
-      marked: 18.3.0
+      marked: 18.4.0
       marked-terminal-renderer: 2.2.0(supports-color@10.2.2)
       oauth4webapi: 3.8.9
       open: 11.0.4
@@ -1277,7 +1277,7 @@ snapshots:
       - type-fest
       - vitest
 
-  '@todoist/sdk@24.2.1(type-fest@5.10.0)':
+  '@todoist/sdk@24.3.0(type-fest@5.10.0)':
     dependencies:
       '@doist/sdk-kmp': 0.6.0
       camelcase: 6.3.0
@@ -1629,7 +1629,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  marked@18.3.0: {}
+  marked@18.4.0: {}
 
   merge-stream@2.0.0: {}
 
