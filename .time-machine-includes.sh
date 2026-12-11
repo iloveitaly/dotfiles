@@ -87,8 +87,6 @@ static_exclusions=(
   "$HOME/Library/Caches/CocoaPods"
   # Xcode DerivedData, simulators, device support
   "$HOME/Library/Developer"
-  # pnpm content-addressable store
-  "$HOME/Library/pnpm"
   # Shared Application Support cache bucket
   "$HOME/Library/Application Support/Caches"
   # Apple Container (containers CLI / VM images and runtime data)

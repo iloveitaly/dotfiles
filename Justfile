@@ -40,6 +40,10 @@ sync:
     cp .config/git/config ~/.gitconfig
     lineinfile add --bof "[include] path = ./.config/git/auth-macos" ~/.gitconfig
 
+    # Share ~/.config/pnpm with non-XDG macOS processes (GUI apps, MCP servers, launchd)
+    # Note: pnpm mutates ~/.config/pnpm/config.yaml on `pnpm approve-builds -g`; sync overwrites it.
+    [[ -L ~/Library/Preferences/pnpm ]] || { rm -rf ~/Library/Preferences/pnpm && ln -s ~/.config/pnpm ~/Library/Preferences/pnpm; }
+
 [macos]
 watch:
     watchexec -- just sync

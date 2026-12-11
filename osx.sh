@@ -716,15 +716,9 @@ defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool t
 # Spotlight                                                                   #
 ###############################################################################
 
-# TODO still untested
-# https://mattprice.me/2020/programmatically-modify-spotlight-ignore/
-# https://apple.stackexchange.com/questions/87090/how-to-programatically-add-folder-to-spotlight-do-not-index
-
-sudo /usr/libexec/PlistBuddy -c "Add :Exclusions: string ~/Projects" \
-    /System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
-
-sudo launchctl stop com.apple.metadata.mds
-sudo launchctl start com.apple.metadata.mds
+# Spotlight exclusions are managed by ~/.spotlight-excludes.sh (requires Full Disk Access
+# for the terminal app to edit /System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist).
+# Run manually after granting Full Disk Access: ~/.spotlight-excludes.sh --dry-run && ~/.spotlight-excludes.sh
 
 ###############################################################################
 # Login Items                                                                 #

@@ -9,3 +9,5 @@
 .config/ghostty/
 .config/utiluti/
 time-machine-includes.sh
+.time-machine-includes.sh
+.spotlight-excludes.sh

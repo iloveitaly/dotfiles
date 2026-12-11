@@ -1,0 +1,28 @@
+# Global pnpm configuration (v12+).
+#
+# Caveat: pnpm writes back to ~/.config/pnpm/config.yaml when approving global
+# builds (`pnpm approve-builds -g`, `globalPackagesConfig`). Running `just sync`
+# will overwrite any unmerged local changes in ~/.config/pnpm/config.yaml unless
+# copied back into this file first.
+#
+# On macOS, Justfile `sync` symlinks ~/Library/Preferences/pnpm -> ~/.config/pnpm
+# so GUI apps, MCP servers, and non-zsh subprocesses (where XDG_CONFIG_HOME and
+# PNPM_HOME are unset) read this same config instead of falling back to
+# ~/Library/pnpm and ~/Library/Caches/pnpm.
+storeDir: ~/.pnpm/store
+cacheDir: ~/.cache/pnpm
+stateDir: ~/.local/state/pnpm
+
+globalPackagesConfig:
+  allowBuilds:
+    '@github/keytar': true
+    '@todoist/cli': true
+    bun: false
+    node-pty: true
+  permissions:
+    esbuild:
+      build: false
+    mcp-add:
+      skills: false
+    workerd:
+      build: false
