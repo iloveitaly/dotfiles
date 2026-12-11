@@ -1,0 +1,7 @@
+[Unit]
+Description=Auto-update clean opted-in Git repositories
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env zsh %h/.config/mbianco/git-auto-update.zsh run

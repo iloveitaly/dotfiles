@@ -234,6 +234,51 @@ update_repo() {
   }
 }
 
+check_repo_readiness() {
+  local repo="$1"
+  local git_prefix="git"
+  local pwd_repo
+  pwd_repo=$(resolve_repo "$PWD" 2>/dev/null || true)
+  [[ "$pwd_repo" == "$repo" ]] || git_prefix="git -C ${(q)repo}"
+
+  local remotes
+  remotes=$(git -C "$repo" remote 2>/dev/null || true)
+  if [[ -z "$remotes" ]]; then
+    print -u2 -- "Warning: no Git remote configured; auto-update will fail to fetch until a remote is added."
+    return 0
+  fi
+
+  local branch
+  if ! branch=$(git -C "$repo" symbolic-ref --quiet --short HEAD 2>/dev/null); then
+    print -u2 -- "Warning: HEAD is detached; auto-update will only fetch until you check out a branch with an upstream."
+    return 0
+  fi
+
+  if ! git -C "$repo" rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+    print -u2 -- "Warning: branch '$branch' has no upstream tracking branch; auto-update will only fetch and will not fast-forward or rebase it."
+    if git -C "$repo" show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+      print -u2 -- "  Fix with: $git_prefix branch -u origin/$branch"
+    else
+      local origin_head
+      if origin_head=$(git -C "$repo" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null); then
+        print -u2 -- "  Fix with: $git_prefix push -u origin $branch  (or: $git_prefix branch -u $origin_head)"
+      else
+        print -u2 -- "  Fix with: $git_prefix branch -u <remote>/<branch>"
+      fi
+    fi
+  fi
+
+  if [[ "$OSTYPE" == darwin* ]]; then
+    if ! launchctl print "gui/$(id -u)/mikebianco.git-auto-update" >/dev/null 2>&1; then
+      print -u2 -- "Warning: launchd timer is not loaded; run 'just install-git-auto-update' in your dotfiles."
+    fi
+  elif (( $+commands[systemctl] )); then
+    if ! systemctl --user is-active --quiet git-auto-update.timer 2>/dev/null; then
+      print -u2 -- "Warning: systemd timer is not active; run 'just install-git-auto-update' in your dotfiles."
+    fi
+  fi
+}
+
 cmd_enable() {
   local repo
   repo=$(resolve_repo "${1:-$PWD}") || {
@@ -250,6 +295,7 @@ cmd_enable() {
   fi
 
   print -r -- "Enabled git auto-update for $repo"
+  check_repo_readiness "$repo"
 }
 
 cmd_disable() {

@@ -15,6 +15,10 @@ function gd() {
   git difftool $1 -t Kaleidoscope -y
 }
 
+git-auto-update() {
+  "$HOME/.config/mbianco/git-auto-update.zsh" "$@"
+}
+
 # reset the local copy to the upstream latest (helpful when upstream has been rebased on master or something like that)
 git-upstream-reset() {
   if ! git rev-parse --is-inside-work-tree &>/dev/null; then

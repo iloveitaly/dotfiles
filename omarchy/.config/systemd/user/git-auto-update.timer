@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically auto-update clean opted-in Git repositories
+
+[Timer]
+OnBootSec=2m
+OnUnitActiveSec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
