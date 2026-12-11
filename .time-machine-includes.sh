@@ -46,6 +46,7 @@ static_exclusions=(
   "$HOME/.codex"
   "$HOME/.gemini"
   "$HOME/.grok"
+  "$HOME/.opencode"
   "$HOME/.dropbox"
   # OrbStack NFS mount: tmutil rejects it (EINVAL). Real data is under
   # .orbstack + Group Containers (globbed below).
@@ -60,6 +61,9 @@ static_exclusions=(
   "$HOME/.local/share/zinit"
   # Cursor agent runtime + bundled node_modules
   "$HOME/.local/share/cursor-agent"
+  "$HOME/.local/share/claude"
+  "$HOME/.local/share/opencode"
+  "$HOME/.local/share/rex"
   "$HOME/.Trash"
   "$HOME/.npm"
   "$HOME/.pnpm"
@@ -83,13 +87,20 @@ static_exclusions=(
   "$HOME/Library/Caches/CocoaPods"
   # Xcode DerivedData, simulators, device support
   "$HOME/Library/Developer"
+  # pnpm content-addressable store
+  "$HOME/Library/pnpm"
   # Shared Application Support cache bucket
   "$HOME/Library/Application Support/Caches"
   # Apple Container (containers CLI / VM images and runtime data)
   "$HOME/Library/Application Support/com.apple.container"
   "$HOME/Library/Application Support/superwhisper"
+  "$HOME/Library/Application Support/MacWhisper"
   "$HOME/Library/Application Support/Claude"
+  "$HOME/Library/Application Support/Codex"
   "$HOME/Library/Application Support/Cursor"
+  "$HOME/Library/Application Support/Antigravity"
+  "$HOME/Library/Application Support/rex"
+  "$HOME/Library/Application Support/com.superlogical.rex"
   "$HOME/Library/Application Support/Dash"
   "$HOME/Library/Application Support/WebCatalog"
   "$HOME/Library/Application Support/Code"
