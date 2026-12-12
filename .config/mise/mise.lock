@@ -1274,74 +1274,74 @@ checksum = "sha256:1e01afa1a85cb6da45faa6625cd218dd6de1e2a34509e52e536c431eef144
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-windows-x86_64-bundled-python.zip"
 
 [[tools.gh]]
-version = "2.106.1"
+version = "2.107.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
 [tools.gh."platforms.linux-arm64"]
-checksum = "sha256:b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690890"
+checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-arm64-musl"]
-checksum = "sha256:b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690890"
+checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-baseline"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:629e8b6ea3d0e915091e65ef6477515c839885eba7c188383dc8773702c746d1"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690947"
+checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64"]
-checksum = "sha256:58e9120d5a62718d5e9f467478e58177fe27a5764c421181742bcd10d961a5ba"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690939"
+checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64-baseline"]
-checksum = "sha256:58e9120d5a62718d5e9f467478e58177fe27a5764c421181742bcd10d961a5ba"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690939"
+checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64"]
-checksum = "sha256:13a7ffb0aee8d0a172a6749916dd6d7b6b5013d4c3b08ef0533c6be769f61425"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
+checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64-baseline"]
-checksum = "sha256:13a7ffb0aee8d0a172a6749916dd6d7b6b5013d4c3b08ef0533c6be769f61425"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
+checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
 provenance = "github-attestations"
 
 [[tools."github:agavra/tuicr"]]
@@ -2072,74 +2072,74 @@ url = "https://github.com/nnnkkk7/lazyactions/releases/download/v0.0.13/lazyacti
 url_api = "https://api.github.com/repos/nnnkkk7/lazyactions/releases/assets/374567697"
 
 [[tools."github:railwayapp/cli"]]
-version = "5.80.2"
+version = "5.80.3"
 backend = "github:railwayapp/cli"
 specifiers = ["latest"]
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64"]
-checksum = "sha256:e95eca8f8b488c449e305a999667430bc78b8951c4c8b8417870eaedddfae36b"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860211099"
+checksum = "sha256:9c27d5c0bf08983f4196eaa40497b1adef92669427aca0767d441643f85ff1f1"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862482488"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:e95eca8f8b488c449e305a999667430bc78b8951c4c8b8417870eaedddfae36b"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860211099"
+checksum = "sha256:9c27d5c0bf08983f4196eaa40497b1adef92669427aca0767d441643f85ff1f1"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862482488"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64"]
-checksum = "sha256:0b5380d2dc49a35b9e0d4c73b943ca29bc5bb24fe3bece2f6d33d04a21d8a13d"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860211098"
+checksum = "sha256:98a948c77e6bbec3361b713aff9183b17d38ad339b4421ef924096b226970dbc"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862475374"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:0b5380d2dc49a35b9e0d4c73b943ca29bc5bb24fe3bece2f6d33d04a21d8a13d"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860211098"
+checksum = "sha256:98a948c77e6bbec3361b713aff9183b17d38ad339b4421ef924096b226970dbc"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862475374"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl"]
-checksum = "sha256:ec4c0518f5f23ec5155eb221ba6d0b240d1b72d6a67380902c52f8c9aa65b3c7"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860207977"
+checksum = "sha256:754d2f15697e5bac7fe88169e73659961c303d073f1101d7efaf09c42c17bb36"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862479008"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:ec4c0518f5f23ec5155eb221ba6d0b240d1b72d6a67380902c52f8c9aa65b3c7"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860207977"
+checksum = "sha256:754d2f15697e5bac7fe88169e73659961c303d073f1101d7efaf09c42c17bb36"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862479008"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-arm64"]
-checksum = "sha256:5d11b55acd6fa2df0496f913df14b15680f494e76857e7b23f0a4abab78de2cc"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860224679"
+checksum = "sha256:c2b399e7a73b4ad5c309fac547dbf18e64500831d5a48cd6d5e819e78e9498ee"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862502131"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64"]
-checksum = "sha256:6e554b36c3ec4a6be7c541e995814281ccdb5e82327f7952c80ab7f7d6fda385"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860222911"
+checksum = "sha256:6256aa7043c425117dc068a6ab3eb3eb5d89b8b9eebbfc8500800684a3877027"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862499413"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:6e554b36c3ec4a6be7c541e995814281ccdb5e82327f7952c80ab7f7d6fda385"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860222911"
+checksum = "sha256:6256aa7043c425117dc068a6ab3eb3eb5d89b8b9eebbfc8500800684a3877027"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862499413"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64"]
-checksum = "sha256:54b410bed47e0b7b8faa5899fa5c625664242d2c8e785a62d44bd9a3f1204e5b"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860225443"
+checksum = "sha256:accc7e3b9500ad9b63deb4a7964d2b32c3946ba604e021bb0398a939c7e62da1"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862495290"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:be5008c5077be8cf9ae0ebcabb13037693a283b4a22c6056bef33f5142fe901f"
-url = "https://github.com/railwayapp/cli/releases/download/v5.80.2/railway-v5.80.2-x86_64-pc-windows-gnu.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/860218142"
+checksum = "sha256:ece0de349a0b80c9ddd6e68d9de4717b7d38d453ea007329d80db18498dc792e"
+url = "https://github.com/railwayapp/cli/releases/download/v5.80.3/railway-v5.80.3-x86_64-pc-windows-gnu.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/862488485"
 provenance = "github-attestations"
 
 [[tools."github:railwayapp/railpack"]]
@@ -2986,8 +2986,8 @@ backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/mcp"]]
-version = "24.0.2"
-aube = { path = "locks/npm-todoist-mcp/24.0.2", digest = "sha256:0197fa6b2186e038824d5e8f9b24639a46481a7f1f062b4355b078749aa0e5e3" }
+version = "24.2.1"
+aube = { path = "locks/npm-todoist-mcp/24.2.1", digest = "sha256:8545c53c432ac0132e107e92021ee6ef9ef99588d5bad6e48755a6c1018a4a57" }
 backend = "npm:@todoist/mcp"
 specifiers = ["latest"]
 
@@ -3010,8 +3010,8 @@ backend = "npm:hostile"
 specifiers = ["latest"]
 
 [[tools."npm:wrangler"]]
-version = "4.173.0"
-aube = { path = "locks/npm-wrangler/4.173.0", digest = "sha256:74acc8219835f01085a19ff3bab2c70702dd4702ffeb6040f673dbb6bc8df75e" }
+version = "4.173.1"
+aube = { path = "locks/npm-wrangler/4.173.1", digest = "sha256:96e81b50a82a235d45f7e18d12c2c57d8f4041951b15cfbf445e13d3b795055e" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
