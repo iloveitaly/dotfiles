@@ -4,6 +4,7 @@ install/
 omarchy/
 osx.sh
 Justfile
+*.just
 Brewfile
 Brewfile.lock.json
 brew.sh
@@ -16,7 +17,6 @@ DefaultKeyBinding.dict
 aw-categories.json
 README.md
 .mypy_cache
-time-machine-includes.sh
 .DS_Store
 .github
 metadata.json

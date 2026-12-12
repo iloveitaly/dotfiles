@@ -713,14 +713,6 @@ defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
 defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool true
 
 ###############################################################################
-# Spotlight                                                                   #
-###############################################################################
-
-# Spotlight exclusions are managed by ~/.spotlight-excludes.sh (requires Full Disk Access
-# for the terminal app to edit /System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist).
-# Run manually after granting Full Disk Access: ~/.spotlight-excludes.sh --dry-run && ~/.spotlight-excludes.sh
-
-###############################################################################
 # Login Items                                                                 #
 ###############################################################################
 

@@ -5,6 +5,8 @@ set script-interpreter := ["zsh", "-euBh", "-o", "pipefail"]
 
 set unstable
 
+import 'macos.just'
+
 upgrade:
     brew upgrade -y awscli git zsh gmailctl dolt fx imcp openusage httpie eza telnet speedtest yt-dlp vibe-island
     if brew list --cask activitywatch@experimental >/dev/null 2>&1; then brew upgrade -y --cask activitywatch@experimental; fi
@@ -52,23 +54,6 @@ watch:
 _sync: sync
 
 [macos]
-install-rex:
-    [[ -d ~/.local/share/rex/amber ]] || curl -fsSL https://raw.githubusercontent.com/rawnly/amber/main/install.sh | sh >/dev/null
-    rex config reload
-    ~/.local/share/rex/amber/bin/amber install --plain
-
-# what quicklook plugins are installed?
-list-quicklook:
-    qlmanage -m plugins
-
-[macos]
-install-wifi-auto-toggle:
-    cp ./wifi-auto-toggle.plist ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
-    rm -f /tmp/wifi-auto-toggle.state
-    launchctl bootout gui/$(id -u)/mikebianco.wifi-auto-toggle 2>/dev/null || true
-    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.wifi-auto-toggle.plist
-
-[macos]
 install-git-auto-update:
     mkdir -p ~/.config/mbianco ~/Library/LaunchAgents
     install -m 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
@@ -94,52 +79,6 @@ uninstall-git-auto-update:
     systemctl --user disable --now git-auto-update.timer 2>/dev/null || true
     rm -f ~/.config/systemd/user/git-auto-update.service ~/.config/systemd/user/git-auto-update.timer
     systemctl --user daemon-reload
-
-configure-launchagents:
-    just install-wifi-auto-toggle
-    just install-git-auto-update
-
-    sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist
-    sudo launchctl bootstrap system /Library/LaunchDaemons/mikebianco.pty.plist
-
-[macos]
-configure-defaults:
-    utiluti manage \
-      --type-file "$HOME/.config/utiluti/types.plist" \
-      --url-file "$HOME/.config/utiluti/urls.plist"
-
-pull-ide-integration:
-    cp ~/Library/Application\ Support/Code/User/{settings,keybindings}.json .vscode/
-    cp ~/.cursor/{settings.json,keybindings.json} .vscode/
-
-# Export OrbStack Development Root CA so Python requests (and other tools)
-# can verify *.orb.local HTTPS certificates.
-#
-# Why this is needed:
-# - OrbStack only installs its root CA into the macOS user keychain.
-# - Python's requests + certifi does not read the system/user keychain.
-# - Without this, you get SSL certificate verification errors on *.orb.local.
-#
-# REQUESTS_CA_BUNDLE *replaces* certifi's defaults rather than adding to
-# them, so pointing it at just the OrbStack cert would break every other
-# HTTPS call. We export the OrbStack root and concatenate it with
-# certifi's bundle to produce a single merged PEM.
-#
-# Re-run after upgrading certifi or if OrbStack rotates its root.
-#
-# Then in your shell rc or direnv:
-#   export REQUESTS_CA_BUNDLE="$HOME/.orbstack/certs/bundle.pem"
-#   export SSL_CERT_FILE="$HOME/.orbstack/certs/bundle.pem"
-#
-# https://github.com/orbstack/orbstack/issues/1159
-
-export-orbstack-ca:
-    mkdir -p ~/.orbstack/certs
-    security find-certificate -a -c "OrbStack Development Root CA" -p > ~/.orbstack/certs/ca.pem.tmp
-    test -s ~/.orbstack/certs/ca.pem.tmp
-    mv ~/.orbstack/certs/ca.pem.tmp ~/.orbstack/certs/ca.pem
-    cat "$(python -m certifi)" ~/.orbstack/certs/ca.pem > ~/.orbstack/certs/bundle.pem.tmp
-    mv ~/.orbstack/certs/bundle.pem.tmp ~/.orbstack/certs/bundle.pem
 
 # Drop package-manager / toolchain caches and project build junk older than 30d.
 # Safe regenerable state only — not Docker (see clean-docker) and not full mise installs
