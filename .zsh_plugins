@@ -163,27 +163,12 @@ zinit wait'10' lucid for \
     zdharma-continuum/null
 
 # Prompt : https://github.com/starship/starship (installed via mise)
-# Cache `starship init zsh` keyed on both resolved binary path (handles mise
-# version switches / tarball mtimes) and binary mtime (handles in-place updates).
+# Rewrite Starship's resolved versioned path back to mise's `latest` symlink so
+# already-open shells survive `mise upgrade` / `mise prune`.
 () {
-  local starship_bin="${commands[starship]:-${XDG_DATA_HOME:-$HOME/.local/share}/mise/installs/starship/global/starship}"
-  [[ -x "$starship_bin" ]] || starship_bin="${XDG_DATA_HOME:-$HOME/.local/share}/mise/installs/starship/latest/starship"
-  [[ -x "$starship_bin" ]] || return 0
-
-  local real_bin="${starship_bin:A}"
-  local cache_file="${XDG_CACHE_HOME:-$HOME/.cache}/starship-init.zsh"
-  local header=""
-  [[ -r "$cache_file" ]] && IFS= read -r header < "$cache_file"
-
-  if [[ "$header" != "# $real_bin" || "$real_bin" -nt "$cache_file" ]]; then
-    mkdir -p "${cache_file:h}"
-    {
-      print -r -- "# $real_bin"
-      "$real_bin" init zsh --print-full-init
-    } >| "$cache_file" || command rm -f "$cache_file"
-  fi
-
-  [[ -s "$cache_file" ]] && source "$cache_file"
+  local bin="$XDG_DATA_HOME/mise/installs/starship/latest/starship"
+  local init="$("$bin" init zsh --print-full-init)"
+  eval "${init//"${bin:A}"/$bin}"
 }
 
 # OSC 133 (semantic prompts for Rex cmd+up/cmd+down) + OSC 7 (cwd).
