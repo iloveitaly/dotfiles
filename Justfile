@@ -128,42 +128,27 @@ clean-docker:
     docker system prune --volumes
     docker builder prune
 
-# Configure Docker defaults: compact `docker ps` everywhere; cap daemon json-file logs.
-# Daemon file: OrbStack ~/.orbstack/config/docker.json on macOS, /etc/docker/daemon.json on Linux.
-# containerd-snapshotter is the Docker 29+ default on fresh installs, so we don't set it.
+# Configure Linux Docker daemon defaults (preserves host keys like Omarchy's dns/bip).
+[linux]
 [script]
 set-docker-config:
-    mkdir -p "$HOME/.docker"
-    [[ -f "$HOME/.docker/config.json" ]] || echo '{}' > "$HOME/.docker/config.json"
-    yq -i -o json '.psFormat = "table {{ "{{" }}.ID}}\t{{ "{{" }}.Image}}\t{{ "{{" }}.Names}}"' "$HOME/.docker/config.json"
-
-    daemon_patch='
-    		.log-driver = "json-file" |
-    		.log-opts.max-size = "10m" |
-    		.log-opts.max-file = "3"
-    '
-
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-    		daemon_json="$HOME/.orbstack/config/docker.json"
-    		mkdir -p "${daemon_json:h}"
-    		[[ -f "$daemon_json" ]] || echo '{}' > "$daemon_json"
-    		yq -i -o json "$daemon_patch" "$daemon_json"
-    else
-    		# pipe via user yq so sudo secure_path doesn't drop mise binaries
-    		daemon_json="/etc/docker/daemon.json"
-    		sudo mkdir -p "${daemon_json:h}"
-    		{ sudo cat "$daemon_json" 2>/dev/null || echo '{}'; } | yq -o json "$daemon_patch" | sudo tee "$daemon_json" >/dev/null
+    cfg="/etc/docker/daemon.json"
+    sudo mkdir -p "${cfg:h}"
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    { sudo cat "$cfg" 2>/dev/null || echo '{}'; } | jq '. * {
+      "live-restore": true,
+      "log-driver": "json-file",
+      "log-opts": { "max-size": "10m", "max-file": "3" },
+      "builder": { "gc": { "enabled": true, "defaultKeepStorage": "20GB" } },
+      "default-address-pools": [{ "base": "172.28.0.0/14", "size": 24 }]
+    }' > "$tmp"
+    if command -v dockerd >/dev/null; then
+        dockerd --validate --config-file "$tmp"
     fi
-
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-    		for host in ${DOCKER_HOSTS:-}; do
-    				docker context create "$host" --docker "host=ssh://$host@$host.lan" 2>/dev/null || true
-    		done
-    		if command -v orb >/dev/null; then
-    				orb restart docker
-    		fi
-    elif command -v systemctl >/dev/null && systemctl is-active --quiet docker; then
-    		sudo systemctl reload docker 2>/dev/null || sudo systemctl restart docker 2>/dev/null || true
+    sudo install -m 0644 "$tmp" "$cfg"
+    if command -v systemctl >/dev/null && systemctl is-active --quiet docker; then
+        sudo systemctl restart docker
     fi
 
 

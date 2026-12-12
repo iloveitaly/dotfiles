@@ -79,6 +79,47 @@ export-orbstack-ca:
     cat "$(python -m certifi)" ~/.orbstack/certs/ca.pem > ~/.orbstack/certs/bundle.pem.tmp
     mv ~/.orbstack/certs/bundle.pem.tmp ~/.orbstack/certs/bundle.pem
 
+# Configure macOS Docker/OrbStack defaults, LAN/bridge isolation, and remote contexts
+[macos]
+[group('macos')]
+[script]
+set-docker-config:
+    cfg="$HOME/.orbstack/config/docker.json"
+    mkdir -p "${cfg:h}"
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    { cat "$cfg" 2>/dev/null || echo '{}'; } | jq 'del(.["max-concurrent-uploads"]) | . * {
+      "containerd-snapshotter": true,
+      "max-concurrent-downloads": 8,
+      "log-driver": "json-file",
+      "log-opts": { "max-size": "10m", "max-file": "3" },
+      "builder": { "gc": { "enabled": true, "defaultKeepStorage": "20GB" } },
+      "default-address-pools": [{ "base": "172.28.0.0/14", "size": 24 }]
+    }' > "$tmp"
+    mv "$tmp" "$cfg"
+
+    # Stop Apple's container runtime so it doesn't run alongside OrbStack.
+    if command -v container >/dev/null; then
+        container system stop 2>/dev/null || true
+    fi
+
+    if command -v orb >/dev/null; then
+        # Keep container and Linux VM ports bound to loopback instead of LAN interfaces.
+        orb config set docker.expose_ports_to_lan false
+        orb config set machines.expose_ports_to_lan false
+        # Disable bridge100+/vmenet* virtual NICs (reduces Tailscale advertised endpoints; use localhost:<port> instead of *.orb.local).
+        orb config set network_bridge false
+        # Run x86_64 binaries/containers on Apple Silicon via Rosetta.
+        orb config set rosetta true
+        # Exclude OrbStack VM/container data from Time Machine backups.
+        orb config set data_allow_backup false
+        orb stop && orb start
+    fi
+
+    for host in ${=DOCKER_HOSTS:-}; do
+        docker context create "$host" --docker "host=ssh://$host@$host.lan" 2>/dev/null || true
+    done
+
 # Exclude noisy AI-tool, IDE, and code folders from macOS Spotlight
 [macos]
 [group('macos')]

@@ -6,12 +6,10 @@ root := justfile_directory()
 sync:
 	# Shared dotfiles tree
 	rsync -a --exclude-from={{ root }}/../install/standard-exclude.txt --exclude='.config/git/config' {{ root }}/../ ~/
+	rsync -a --delete --exclude='_*' {{ root }}/../.config/mbianco/zsh_plugins/ ~/.config/mbianco/zsh_plugins/
 	# install hub config to ~/.gitconfig, then inject Linux auth include
 	cp {{ root }}/../.config/git/config ~/.gitconfig
 	export PATH="${HOME}/.local/bin:${PATH}"; (( $+commands[lineinfile] )) || { { (( $+commands[uv] )) && uv tool install lineinfile || mise -C ~ exec -- uv tool install lineinfile; } && rehash; }; lineinfile add --bof "[include] path = ./.config/git/auth-linux" ~/.gitconfig
-	# Merge Docker client defaults (.config/docker/defaults.json) into ~/.docker/config.json
-	# without clobbering runtime auths/contexts (Docker has no config.d or env var for psFormat).
-	just --justfile {{ root }}/../Justfile --working-directory ~ sync-docker-config
 	# Omarchy host overlay (anchor / so hypr/scripts still syncs)
 	rsync -a --exclude '/Justfile' --exclude '/AGENTS.md' --exclude '/README.md' --exclude '/scripts/' --exclude '/etc/' {{ root }}/ ~/
 	# macOS clipboard shims (relay OSC 52 over SSH/Rex via osc, same as linux-devbox / server.sh)
