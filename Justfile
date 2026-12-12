@@ -8,7 +8,7 @@ set unstable
 import 'macos.just'
 
 upgrade:
-    brew upgrade -y awscli git zsh gmailctl dolt fx imcp openusage httpie eza telnet speedtest yt-dlp vibe-island
+    brew upgrade -y awscli git zsh gmailctl dolt fx imcp openusage httpie eza telnet speedtest yt-dlp vibe-island anomalyco/tap/spaceman
     if brew list --cask activitywatch@experimental >/dev/null 2>&1; then brew upgrade -y --cask activitywatch@experimental; fi
     gh extension upgrade --all
 

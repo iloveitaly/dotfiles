@@ -180,6 +180,7 @@ if OS.mac?
     cask "angristan/tap/macthrottle"
     cask "openusage"
     cask "vibe-island"
+    cask "anomalyco/tap/spaceman"
 
     # == Experimental
     cask "tip"
