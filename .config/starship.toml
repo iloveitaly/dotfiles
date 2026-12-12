@@ -22,6 +22,16 @@ $character"""
 [directory]
 style = "blue"
 
+[[directory.substitutions]]
+from = "(^~?/)?Projects/worktrees(/|$)"
+to = "wt$2"
+regex = true
+
+[[directory.substitutions]]
+from = "([^/]{24})[^/]+"
+to = "$1…"
+regex = true
+
 [character]
 success_symbol = "[❯](purple)"
 error_symbol = "[❯](red)"
@@ -35,10 +45,17 @@ style = "bright-black"
 ignore_bare_repo = true
 
 [git_status]
-format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
+format = "[[($conflicted)](red)[($index_added$index_modified$index_deleted$index_typechanged$renamed)](green)[(*$worktree_modified$worktree_deleted$worktree_typechanged$untracked)](218) ($ahead_behind$stashed )]($style)"
 style = "cyan"
 stashed = "≡"
 ignore_submodules = true
+index_added = "+"
+index_modified = "~"
+index_deleted = "-"
+index_typechanged = "t"
+worktree_modified = "!"
+worktree_deleted = "✘"
+worktree_typechanged = "t"
 
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
