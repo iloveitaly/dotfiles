@@ -30,6 +30,8 @@ To run everything else (brew install, keybindings, zsh setup, etc):
 ./bootstrap.sh
 ```
 
+Run `./agents.sh` separately to install and configure AI agents, skills, and MCP servers. The macOS bootstrap also runs it through `brew.sh`.
+
 ### Omarchy
 
 On [Omarchy](https://omarchy.org/), from `omarchy/`:
@@ -67,7 +69,7 @@ Create `~/.gitconfig-local`:
   user = your-github-username
 ```
 
-On a Mac the shared file is the rest of the setup. `gpg.ssh.program` is 1Password's `op-ssh-sign`, `user.signingkey` is the 1Password SSH public key, `credential.helper` is Git Credential Manager, and `core.editor` is `micro`.
+On a Mac the shared file is the rest of the setup. `gpg.ssh.program` is 1Password's `op-ssh-sign`, `user.signingkey` is the 1Password SSH public key, `credential.helper` is Git Credential Manager, and `core.editor` is `nvim`.
 
 On Linux, add this to the same file. On Omarchy, interactive SSH still uses the 1Password agent. Git then uses the on-disk personal key. The private key has to be at `~/.ssh/id_ed25519_personal`.
 
@@ -85,8 +87,6 @@ On Linux, add this to the same file. On Omarchy, interactive SSH still uses the 
 [user]
   signingkey = ~/.ssh/id_ed25519_personal.pub
 ```
-
-Headless installs (`install/linux-devbox.sh`, `install/server.sh`, `install/amazon-linux-devbox.sh`) turn commit signing off and set `credential.helper` to `store`.
 
 ## Clone Interesting Dotfiles Locally
 
