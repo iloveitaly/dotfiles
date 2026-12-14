@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 7.10.0
-        version: 7.10.0(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 7.10.1
+        version: 7.10.1(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -262,8 +262,8 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@7.10.0':
-    resolution: {integrity: sha512-co6MzvKiEjN4pImju49m8S+AeaWjDQPyJK7yXu3ygyomoHTr2dEWFFKn8VwwuqHW6xZrG+uqNciTbWouqXZrtQ==}
+  '@todoist/cli@7.10.1':
+    resolution: {integrity: sha512-tYmyH+6onksMz6Ll/7cESMi3kA7VzAPUxtJ/+moLHibXhcqyakIPiPTqsDVvMQ5/qgPmNSoYAIK8dYpUceihdw==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
@@ -794,8 +794,8 @@ packages:
     resolution: {integrity: sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA==}
     engines: {node: '>=6'}
 
-  strtok3@10.8.0:
-    resolution: {integrity: sha512-e6bW3fD6V01DPmcbLfNtn0cjsiHvTKS/hivgbzqYMfHb/nLes4QQ0H5QBxlkPQayF4xv08AvlSgptGwN86Eemw==}
+  strtok3@10.9.0:
+    resolution: {integrity: sha512-zj46JvEMz1lvN5R2YMPYTNg9nJLoJ47W/v6D22kv3Uvp8J54jWdU9oo8r18Dwy1C8FyFM99/PXX1HLs89HHGdw==}
     engines: {node: '>=18'}
 
   supports-color@10.2.2:
@@ -1258,7 +1258,7 @@ snapshots:
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@7.10.0(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@7.10.1(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.2
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)
@@ -1475,7 +1475,7 @@ snapshots:
   file-type@21.3.4(supports-color@10.2.2):
     dependencies:
       '@tokenizer/inflate': 0.4.1(supports-color@10.2.2)
-      strtok3: 10.8.0
+      strtok3: 10.9.0
       token-types: 6.2.0
       uint8array-extras: 1.6.0
     transitivePeerDependencies:
@@ -1793,7 +1793,7 @@ snapshots:
 
   strip-final-newline@2.0.0: {}
 
-  strtok3@10.8.0:
+  strtok3@10.9.0:
     dependencies:
       '@tokenizer/token': 0.3.0
 

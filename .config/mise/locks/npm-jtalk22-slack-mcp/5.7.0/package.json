@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@jtalk22/slack-mcp": "5.5.0"
+    "@jtalk22/slack-mcp": "5.7.0"
   }
 }
