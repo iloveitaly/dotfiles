@@ -6,7 +6,7 @@ export USER=mike
 # add `mise` bin to path
 export PATH="$HOME/.local/bin:/sbin:/usr/sbin:/opt/homebrew/bin:$PATH"
 
-eval "$(~/.local/bin/mise activate zsh)"
+eval "$(~/.local/bin/mise activate zsh --shims)"
 
 # block all distracting websites as defined by our configuration
 hostile load ~/.config/distracting_sites.txt
