@@ -247,10 +247,18 @@ local function get_block_metadata(api, session_id, block)
   local status = ""
   local ports = ""
 
-  local pwd_res = api.block.call(TERMINAL_CREATOR, "pwd", {
-    session_id = session_id,
-    block_id = block.block_id,
-  })
+  local blk = api.block(block.block_id, TERMINAL_CREATOR)
+  if not blk then
+    return {
+      title = nil,
+      pwd = nil,
+      app = nil,
+      status = "",
+      ports = "",
+    }
+  end
+
+  local pwd_res = blk:pwd({})
   if pwd_res and type(pwd_res.pwd) == "string" and pwd_res.pwd ~= "" then
     local stripped = decode_file_uri(pwd_res.pwd)
     if stripped ~= "" then
@@ -258,10 +266,7 @@ local function get_block_metadata(api, session_id, block)
     end
   end
 
-  local proc_res = api.block.call(TERMINAL_CREATOR, "process", {
-    session_id = session_id,
-    block_id = block.block_id,
-  })
+  local proc_res = blk:process({})
   if proc_res then
     block_home = proc_res.home
 
@@ -293,26 +298,17 @@ local function get_block_metadata(api, session_id, block)
     end
   end
 
-  local title_res = api.block.call(TERMINAL_CREATOR, "title", {
-    session_id = session_id,
-    block_id = block.block_id,
-  })
+  local title_res = blk:title({})
   if title_res and type(title_res.title) == "string" and title_res.title ~= "" then
     term_title = sanitize_field(title_res.title, nil)
   end
 
-  local status_res = api.block.call(TERMINAL_CREATOR, "program_status", {
-    session_id = session_id,
-    block_id = block.block_id,
-  })
+  local status_res = blk:program_status({})
   if status_res and status_res.records then
     status = pick_program_status(status_res.records)
   end
 
-  local ports_res = api.block.call(TERMINAL_CREATOR, "ports", {
-    session_id = session_id,
-    block_id = block.block_id,
-  })
+  local ports_res = blk:ports({})
   if ports_res and ports_res.ports then
     ports = format_ports(ports_res.ports)
   end
@@ -880,10 +876,6 @@ if [[ -n "$selection" ]]; then
       read -k 1 -s
     fi
   fi
-else
-  if [[ -n "$orig_bid" ]]; then
-    rex focus ${orig_sid:+-s "$orig_sid"} "$orig_bid" >/dev/null 2>&1
-  fi
 fi
 ]=]
 
@@ -1042,31 +1034,22 @@ function M.setup(opts)
     category = "Workflows",
     keywords = "last previous pane tab session back mru history",
     run = function(ctx)
-      local res, err = rex.call("focus_history.reverse", {})
-      if not res then
-        error("tab_switcher_last: " .. tostring(err), 0)
+      if ctx.client_id and ctx.client_id ~= "" then
+        rex.client.queue("client.navigate.back")
+        return
       end
-      if res.reversed and res.session_id and res.window_id then
-        if ctx.client_id and ctx.client_id ~= "" then
-          rex.client.queue("session.select", {
-            session_id = res.session_id,
-            window_id = res.window_id,
-          })
-        else
-          local cid = resolve_target_client_id(rex, ctx.client_id)
-          if cid ~= "" then
-            rex.call("client.perform", {
-              client_id = cid,
-              action = "session.select",
-              args = {
-                session_id = res.session_id,
-                window_id = res.window_id,
-              },
-            })
-          end
+      local cid = resolve_target_client_id(rex, ctx.client_id)
+      if cid ~= "" then
+        local res, err = rex.client.perform({
+          client_id = cid,
+          action = "client.navigate.back",
+        })
+        if not res then
+          error("tab_switcher_last: " .. tostring(err), 0)
         end
+        return res
       end
-      return res
+      error("tab_switcher_last: no connected client found", 0)
     end,
   })
 

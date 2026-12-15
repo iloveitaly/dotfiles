@@ -54,7 +54,6 @@ tmp=$(mktemp -t rex-buffer.XXXXXX) || exit 1
 trap 'rm -f "$tmp"' EXIT INT TERM
 rex capture -s "$1" -b "$2" --trim %s > "$tmp" || exit 1
 nvim -n -i NONE %s "$tmp"
-rex focus -s "$1" "$2" >/dev/null 2>&1
 ]=],
         unwrap_flag,
         table.concat(nvim_c_args, " ")

@@ -13,88 +13,47 @@
 
 local M = {}
 
-local GET_CHANGE_COUNT_PY = [[
-import ctypes
-objc = ctypes.cdll.LoadLibrary("/usr/lib/libobjc.A.dylib")
-ctypes.cdll.LoadLibrary("/System/Library/Frameworks/AppKit.framework/AppKit")
-objc.objc_getClass.restype = ctypes.c_void_p
-objc.sel_registerName.restype = ctypes.c_void_p
-objc.objc_msgSend.restype = ctypes.c_void_p
-objc.objc_msgSend.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-pb = objc.objc_msgSend(objc.objc_getClass(b"NSPasteboard"), objc.sel_registerName(b"generalPasteboard"))
-objc.objc_msgSend.restype = ctypes.c_long
-print(objc.objc_msgSend(pb, objc.sel_registerName(b"changeCount")))
-]]
+local UTF8_ENV = { LC_CTYPE = "UTF-8" }
 
-local POSTPROCESS_CLIPBOARD_PY = [[
-import ctypes
-import os
-import subprocess
-import sys
-import time
-
-mode = sys.argv[1]
-before_cc = int(sys.argv[2])
-
-objc = ctypes.cdll.LoadLibrary("/usr/lib/libobjc.A.dylib")
-ctypes.cdll.LoadLibrary("/System/Library/Frameworks/AppKit.framework/AppKit")
-objc.objc_getClass.restype = ctypes.c_void_p
-objc.sel_registerName.restype = ctypes.c_void_p
-objc.objc_msgSend.restype = ctypes.c_void_p
-objc.objc_msgSend.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-pb = objc.objc_msgSend(objc.objc_getClass(b"NSPasteboard"), objc.sel_registerName(b"generalPasteboard"))
-sel_cc = objc.sel_registerName(b"changeCount")
-objc.objc_msgSend.restype = ctypes.c_long
-
-deadline = time.monotonic() + 1.5
-changed = False
-while time.monotonic() < deadline:
-    if objc.objc_msgSend(pb, sel_cc) != before_cc:
-        changed = True
-        break
-    time.sleep(0.01)
-
-if not changed:
-    sys.exit(0)
-
-env = dict(os.environ, LC_CTYPE="UTF-8")
-raw = subprocess.check_output(["/usr/bin/pbpaste"], env=env).decode("utf-8", errors="surrogateescape")
-
-if mode == "strip_nl":
-    transformed = raw.replace("\r", "").replace("\n", "")
-elif mode == "trim_eol":
-    transformed = raw.replace("\r", "").replace("\n", "").strip()
-elif mode == "trim_word":
-    transformed = raw.strip()
-else:
-    sys.exit(0)
-
-if transformed != raw:
-    subprocess.run(
-        ["/usr/bin/pbcopy"],
-        input=transformed.encode("utf-8", errors="surrogateescape"),
-        env=env,
-        check=True,
-    )
-]]
-
-local function read_clipboard_change_count()
-  local r = rex.exec({ "/usr/bin/python3", "-c", GET_CHANGE_COUNT_PY }, { timeout = 2 })
-  if r and r.ok and type(r.stdout) == "string" then
-    return r.stdout:match("^%s*(%d+)%s*$")
+local function perform_client_action(action, args)
+  local req = { action = action }
+  if args ~= nil then
+    req.args = args
   end
-  return nil
+  local res, err = rex.client.perform(req)
+  if res == nil then
+    error("copy_mode: " .. action .. " failed: " .. tostring(err), 0)
+  end
 end
 
-local function schedule_clipboard_postprocess(mode)
-  local before_cc = read_clipboard_change_count()
-  if not before_cc then
+local function transform_clipboard(mode)
+  local read_res, read_err = rex.exec({ "/usr/bin/pbpaste" }, { env = UTF8_ENV, timeout = 2 })
+  if not read_res or not read_res.ok or type(read_res.stdout) ~= "string" then
+    error("copy_mode: pbpaste failed: " .. tostring(read_err or (read_res and read_res.stderr) or "no result"), 0)
+  end
+
+  local raw = read_res.stdout
+  local transformed
+  if mode == "strip_nl" then
+    transformed = raw:gsub("[\r\n]+", "")
+  elseif mode == "trim_eol" then
+    transformed = raw:gsub("[\r\n]+", ""):match("^%s*(.-)%s*$")
+  elseif mode == "trim_word" then
+    transformed = raw:match("^%s*(.-)%s*$")
+  else
     return
   end
-  rex.exec.start(
-    { "/usr/bin/python3", "-c", POSTPROCESS_CLIPBOARD_PY, mode, before_cc },
-    { detach = true, stdout = false, stderr = false }
-  )
+
+  if transformed ~= raw then
+    local write_res, write_err = rex.exec({ "/usr/bin/pbcopy" }, {
+      env = UTF8_ENV,
+      stdin = transformed,
+      timeout = 2,
+    })
+    if not write_res or not write_res.ok then
+      error("copy_mode: pbcopy failed: " .. tostring(write_err or (write_res and write_res.stderr) or "no result"), 0)
+    end
+  end
 end
 
 function M.setup(opts)
@@ -124,8 +83,8 @@ function M.setup(opts)
     category = "Selection",
     keywords = "copy mode eol line end trim newline clipboard",
     run = function()
-      schedule_clipboard_postprocess("strip_nl")
-      rex.client.queue("pane.copy_mode.copy_to_line_end")
+      perform_client_action("pane.copy_mode.copy_to_line_end")
+      transform_clipboard("strip_nl")
     end,
   })
   rex.bind("copy/t", "copy_mode_copy_eol")
@@ -138,8 +97,8 @@ function M.setup(opts)
     category = "Selection",
     keywords = "copy mode eol line end trim whitespace clipboard",
     run = function()
-      schedule_clipboard_postprocess("trim_eol")
-      rex.client.queue("pane.copy_mode.copy_to_line_end")
+      perform_client_action("pane.copy_mode.copy_to_line_end")
+      transform_clipboard("trim_eol")
     end,
   })
   rex.bind("copy/shift+t", "copy_mode_copy_eol_trim")
@@ -152,10 +111,10 @@ function M.setup(opts)
     category = "Selection",
     keywords = "copy mode word yank trim whitespace clipboard",
     run = function()
-      schedule_clipboard_postprocess("trim_word")
-      rex.client.queue("pane.copy_mode.select", { mode = "char" })
-      rex.client.queue("pane.copy_mode.move", { to = "word_end" })
-      rex.client.queue("pane.copy_mode.yank")
+      perform_client_action("pane.copy_mode.select", { mode = "char" })
+      perform_client_action("pane.copy_mode.move", { to = "word_end" })
+      perform_client_action("pane.copy_mode.yank")
+      transform_clipboard("trim_word")
     end,
   })
   rex.bind("copy/ctrl+w", "copy_mode_copy_word")

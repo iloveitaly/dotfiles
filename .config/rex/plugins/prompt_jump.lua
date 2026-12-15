@@ -53,6 +53,7 @@ rex_block = sys.argv[4]
 prompt_hint = sys.argv[5]
 screen_hint = sys.argv[6]
 rev_index = int(sys.argv[7])
+json_mode = len(sys.argv) > 8 and sys.argv[8] == "--json"
 
 data_home = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
 integ_dir = os.path.join(data_home, "rex", "plugins", "arrokh", "rex-annotation", "integrations")
@@ -281,29 +282,14 @@ try:
     if not markdown:
         sys.stderr.write("selected turn was empty\n")
         sys.exit(5)
-    sys.stdout.write(markdown)
+    if json_mode:
+        sys.stdout.write("__REX_MD_START__" + json.dumps({"markdown": markdown}) + "__REX_MD_END__\n")
+    else:
+        sys.stdout.write(markdown)
 except Exception as exc:
     sys.stderr.write(str(exc) + "\n")
     sys.exit(1)
 ]===]
-
-local function join_strings(items, sep)
-  local n = #items
-  if n <= 500 then
-    return table.concat(items, sep)
-  end
-  -- Bounded chunking avoids gopher-lua registry stack overflow on large tables.
-  local chunks = {}
-  for s = 1, n, 500 do
-    local e = math.min(s + 499, n)
-    local chunk = {}
-    for j = s, e do
-      chunk[#chunk + 1] = items[j]
-    end
-    chunks[#chunks + 1] = table.concat(chunk, sep)
-  end
-  return join_strings(chunks, sep)
-end
 
 local function show_toast(title, msg)
   local safe_msg = msg:gsub("\\", "\\\\"):gsub('"', '\\"')
@@ -392,11 +378,15 @@ local function match_proc_entry(entry)
   return nil
 end
 
-local function detect_harness_and_pid(session_id, block_id)
-  local proc = rex.block.call(TERMINAL, "process", {
-    session_id = session_id,
-    block_id = block_id,
-  })
+local function get_block(block_id)
+  if block_id then
+    return rex.block(block_id, TERMINAL)
+  end
+  return rex.block()
+end
+
+local function detect_harness_and_pid(blk)
+  local proc = blk:process({})
   if type(proc) ~= "table" then return "shell", nil end
 
   local found = match_proc_entry(proc.foreground)
@@ -419,42 +409,38 @@ local function detect_harness_and_pid(session_id, block_id)
   return "shell", proc.foreground and proc.foreground.pid or nil
 end
 
-local function detect_harness(session_id, block_id)
-  local kind = detect_harness_and_pid(session_id, block_id)
+local function detect_harness(blk)
+  local kind = detect_harness_and_pid(blk)
   return kind
 end
 
-local function get_terminal_screen(session_id, block_id)
-  local modes = rex.block.call(TERMINAL, "modes", {
-    session_id = session_id,
-    block_id = block_id,
-  })
+local function get_terminal_screen(blk)
+  local modes = blk:modes({})
   if modes and modes.screen == "alternate" then
     return "alternate"
   end
   return "primary"
 end
 
-local function get_terminal_size(session_id, block_id)
-  local sz, err = rex.block.call(TERMINAL, "size", {
-    session_id = session_id,
-    block_id = block_id,
-  })
+local function get_terminal_size(blk)
+  local sz, err = blk:size({})
   if not sz or not sz.rows then
     error(err or "prompt_jump: failed to read terminal size", 0)
   end
   return sz.rows, sz.columns or 80
 end
 
-local function read_terminal_lines(session_id, block_id, unwrap)
-  local res, err = rex.block.call(TERMINAL, "format", {
-    session_id = session_id,
-    block_id = block_id,
+local function read_terminal_lines(blk, unwrap, area)
+  local fmt_args = {
     format = "text",
     trim = true,
     unwrap = unwrap == true,
     max_bytes = MAX_FORMAT_BYTES,
-  })
+  }
+  if area ~= nil then
+    fmt_args.area = area
+  end
+  local res, err = blk:format(fmt_args)
   if not res or not res.content then
     error(err or "prompt_jump: failed to read terminal content", 0)
   end
@@ -468,9 +454,7 @@ local function read_terminal_lines(session_id, block_id, unwrap)
     local chunks = { content }
     local offset = #content
     while true do
-      local part, berr = rex.block.call(TERMINAL, "blob_read", {
-        session_id = session_id,
-        block_id = block_id,
+      local part, berr = blk:blob_read({
         id = res.id,
         offset = offset,
         max_bytes = MAX_FORMAT_BYTES,
@@ -486,7 +470,7 @@ local function read_terminal_lines(session_id, block_id, unwrap)
         break
       end
     end
-    content = join_strings(chunks, "")
+    content = table.concat(chunks)
   end
 
   local lines = {}
@@ -498,8 +482,8 @@ end
 
 -- Read the wrapped terminal buffer (unwrap = false) so line numbers match
 -- physical terminal rows 1:1.
-local function read_wrapped_lines(session_id, block_id)
-  return read_terminal_lines(session_id, block_id, false)
+local function read_wrapped_lines(blk, area)
+  return read_terminal_lines(blk, false, area)
 end
 
 -- Helper: true when `line` consists exclusively of at least `min_chars` box-drawing `─`.
@@ -687,9 +671,10 @@ local function extract_alt_screen_hint(lines)
   return ""
 end
 
-local function extract_markdown_from_transcript(kind, pid, session_id, block_id, prompt_hint, screen_hint, rev_index)
+local function extract_markdown_from_transcript(kind, pid, session_id, block_id, prompt_hint, screen_hint, rev_index, server)
   if not pid then return nil, "no foreground PID" end
-  local r, err = rex.exec({
+  local is_remote = type(server) == "string" and server ~= ""
+  local argv = {
     "python3", "-c", EXTRACT_MARKDOWN_PY,
     kind,
     tostring(pid),
@@ -698,7 +683,27 @@ local function extract_markdown_from_transcript(kind, pid, session_id, block_id,
     prompt_hint or "",
     screen_hint or "",
     tostring(rev_index or -1),
-  }, { timeout = 5 })
+  }
+
+  if is_remote then
+    argv[#argv + 1] = "--json"
+    local r, err = rex.exec.session(argv, { block = block_id, timeout = 10 })
+    if err or not r or not r.ok or type(r.output) ~= "string" then
+      return nil, tostring(err or (r and r.output) or "remote transcript lookup failed")
+    end
+    local raw_json = r.output:match("__REX_MD_START__(.-)__REX_MD_END__")
+    if not raw_json then
+      return nil, "remote transcript output missing JSON envelope"
+    end
+    -- Strip any terminal soft-wrap line breaks; JSON encodes real newlines as \n.
+    local ok, decoded = pcall(rex.json.decode, (raw_json:gsub("[\r\n]+", "")))
+    if not ok or type(decoded) ~= "table" or type(decoded.markdown) ~= "string" or decoded.markdown == "" then
+      return nil, "remote transcript JSON decode failed"
+    end
+    return decoded.markdown, nil
+  end
+
+  local r, err = rex.exec(argv, { timeout = 5 })
   if err or not r or not r.ok or not r.stdout or r.stdout == "" then
     return nil, tostring(err or (r and r.stderr) or "transcript lookup failed")
   end
@@ -731,7 +736,7 @@ local function extract_harness_terminal_fallback(kind, lines, idx)
     out[#out + 1] = lines[i]
   end
   if #out == 0 then return nil end
-  return join_strings(out, "\n")
+  return table.concat(out, "\n")
 end
 
 -- Extract a shell command + its output from unwrapped terminal lines for the
@@ -774,7 +779,7 @@ local function extract_shell_prompt_and_output(lines, target_idx, total_wrapped_
   for i = entry.prompt_row + 1, end_row do
     out[#out + 1] = lines[i]
   end
-  return join_strings(out, "\n"), entry.cmd
+  return table.concat(out, "\n"), entry.cmd
 end
 
 function M.setup(opts)
@@ -803,8 +808,9 @@ function M.setup(opts)
 
       local reset = (args.reset ~= false)
       local enter_mode = (args.enter_mode == true)
-      local screen = get_terminal_screen(ctx.session_id, ctx.block_id)
-      local kind = detect_harness(ctx.session_id, ctx.block_id)
+      local blk = rex.block()
+      local screen = get_terminal_screen(blk)
+      local kind = detect_harness(blk)
 
       -- Alternate-screen TUIs (such as Codex's default fullscreen mode) own
       -- their own scroll buffer, so send PageUp directly to the program.
@@ -853,8 +859,8 @@ function M.setup(opts)
       end
 
       -- Fresh scan on initial `ctrl+h>b` (or if state was missing/stale).
-      local rows = get_terminal_size(ctx.session_id, ctx.block_id)
-      local lines = read_wrapped_lines(ctx.session_id, ctx.block_id)
+      local rows = get_terminal_size(blk)
+      local lines = read_wrapped_lines(blk)
       local total_lines = #lines
       local bottom_top = math.max(1, total_lines - rows + 1)
 
@@ -951,7 +957,7 @@ function M.setup(opts)
         error("prompt_jump: no active pane", 0)
       end
 
-      local screen = get_terminal_screen(ctx.session_id, ctx.block_id)
+      local screen = get_terminal_screen(rex.block())
       if screen == "alternate" then
         rex.client.queue("pane.send_key", { key = "pagedown" })
         return
@@ -998,15 +1004,17 @@ function M.setup(opts)
         error("prompt_jump: no active pane", 0)
       end
 
-      local screen = get_terminal_screen(ctx.session_id, ctx.block_id)
-      local kind, pid = detect_harness_and_pid(ctx.session_id, ctx.block_id)
+      local blk = rex.block()
+      local screen = get_terminal_screen(blk)
+      local kind, pid = detect_harness_and_pid(blk)
       local st = get_pane_state(ctx)
       if st and st.block_id ~= ctx.block_id then
         st = nil
       end
 
       if kind == "agy" or kind == "codex" or kind == "claude" then
-        local wrapped = read_wrapped_lines(ctx.session_id, ctx.block_id)
+        local active_area = (screen == "alternate") and { from = { tag = "active", x = 0, y = 0 } } or nil
+        local wrapped = read_wrapped_lines(blk, active_area)
         local prompt_hint = ""
         local screen_hint = ""
         local rev_index = -1
@@ -1034,15 +1042,10 @@ function M.setup(opts)
           end
         end
 
-        local markdown = nil
-        -- Native transcript files live on the session host; only read locally
-        -- when the pane is on the local server (ctx.server is unset).
-        if not ctx.server or ctx.server == "" then
-          markdown = extract_markdown_from_transcript(
-            kind, pid, ctx.session_id, ctx.block_id,
-            prompt_hint, screen_hint, rev_index
-          )
-        end
+        local markdown = extract_markdown_from_transcript(
+          kind, pid, ctx.session_id, ctx.block_id,
+          prompt_hint, screen_hint, rev_index, ctx.server
+        )
 
         if markdown and markdown ~= "" then
           copy_to_clipboard(markdown)
@@ -1052,7 +1055,7 @@ function M.setup(opts)
         end
 
         -- Fallback to unwrapped terminal text if transcript lookup was unavailable.
-        local unwrapped = read_terminal_lines(ctx.session_id, ctx.block_id, true)
+        local unwrapped = read_terminal_lines(blk, true, active_area)
         local fallback = extract_harness_terminal_fallback(kind, unwrapped, focused_idx)
         if not fallback or fallback == "" then
           error("prompt_jump: could not extract " .. kind .. " turn", 0)
@@ -1064,7 +1067,7 @@ function M.setup(opts)
       end
 
       -- Shell pane: copy the focused prompt/command and its output from unwrapped lines.
-      local unwrapped = read_terminal_lines(ctx.session_id, ctx.block_id, true)
+      local unwrapped = read_terminal_lines(blk, true)
       local target_idx = (st and type(st.index) == "number") and st.index or nil
       local total_targets = (st and type(st.targets) == "table") and #st.targets or nil
       local text, cmd = extract_shell_prompt_and_output(unwrapped, target_idx, total_targets)
@@ -1087,7 +1090,7 @@ function M.setup(opts)
     keywords = "scroll bottom live exit prompt jump",
     run = function(ctx)
       if ctx.block_id then
-        local screen = get_terminal_screen(ctx.session_id, ctx.block_id)
+        local screen = get_terminal_screen(rex.block())
         if screen == "primary" then
           rex.client.queue("client.scroll.bottom")
         end
@@ -1110,11 +1113,11 @@ function M.setup(opts)
 end
 
 -- Exposed for testing/debugging via `rex do`.
-M._detect_harness = detect_harness
-M._detect_harness_and_pid = detect_harness_and_pid
+M._detect_harness = function(_sid, bid) return detect_harness(get_block(bid)) end
+M._detect_harness_and_pid = function(_sid, bid) return detect_harness_and_pid(get_block(bid)) end
 M._find_targets = find_targets
-M._read_wrapped_lines = read_wrapped_lines
-M._read_terminal_lines = read_terminal_lines
+M._read_wrapped_lines = function(_sid, bid, area) return read_wrapped_lines(get_block(bid), area) end
+M._read_terminal_lines = function(_sid, bid, unwrap, area) return read_terminal_lines(get_block(bid), unwrap, area) end
 M._extract_harness_prompt_hint = extract_harness_prompt_hint
 M._extract_markdown_from_transcript = extract_markdown_from_transcript
 M._extract_shell_prompt_and_output = extract_shell_prompt_and_output

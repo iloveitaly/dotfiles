@@ -34,43 +34,15 @@ end
 local MAX_FORMAT_BYTES = 983040
 local MAX_TOTAL_BYTES = 8 * 1024 * 1024
 
-local function join_strings(items, sep)
-  local n = #items
-  if n <= 500 then
-    return table.concat(items, sep)
-  end
-  -- gopher-lua's table.concat pushes every element onto the registry stack and overflows
-  -- around ~16k-20k items, so join in bounded chunks.
-  local chunks = {}
-  for s = 1, n, 500 do
-    local e = math.min(s + 499, n)
-    local chunk = {}
-    for j = s, e do
-      chunk[#chunk + 1] = items[j]
-    end
-    chunks[#chunks + 1] = table.concat(chunk, sep)
-  end
-  return join_strings(chunks, sep)
-end
-
-local function join_lines(lines)
-  return join_strings(lines, "\n")
-end
-
-local function ensure_primary_screen(session_id, block_id)
-  local modes_res = rex.block.call("com.superlogical.terminal", "modes", {
-    session_id = session_id,
-    block_id = block_id,
-  })
+local function ensure_primary_screen(blk)
+  local modes_res = blk:modes({})
   if modes_res and modes_res.screen == "alternate" then
     error("Cannot copy last command while in a full-screen program (alternate screen)", 0)
   end
 end
 
-local function read_terminal_content(session_id, block_id)
-  local res, err = rex.block.call("com.superlogical.terminal", "format", {
-    session_id = session_id,
-    block_id = block_id,
+local function read_terminal_content(blk)
+  local res, err = blk:format({
     format = "text",
     trim = true,
     unwrap = true,
@@ -89,9 +61,7 @@ local function read_terminal_content(session_id, block_id)
   local chunks = trimmed_head and {} or { res.content }
 
   while true do
-    local part, berr = rex.block.call("com.superlogical.terminal", "blob_read", {
-      session_id = session_id,
-      block_id = block_id,
+    local part, berr = blk:blob_read({
       id = res.id,
       offset = offset,
       max_bytes = MAX_FORMAT_BYTES,
@@ -108,7 +78,7 @@ local function read_terminal_content(session_id, block_id)
     end
   end
 
-  local text = join_strings(chunks, "")
+  local text = table.concat(chunks)
   if trimmed_head then
     text = text:gsub("^[^\n]*\n", "")
   end
@@ -152,7 +122,7 @@ local function get_last_cmd_and_output(content)
     result_lines[#result_lines + 1] = lines[i]
   end
 
-  return join_lines(result_lines), cmd_text, #result_lines
+  return table.concat(result_lines, "\n"), cmd_text, #result_lines
 end
 
 function M.setup(opts)
@@ -167,8 +137,9 @@ function M.setup(opts)
     keywords = "copy last command output scrollback clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
-      ensure_primary_screen(ctx.session_id, ctx.block_id)
-      local content = read_terminal_content(ctx.session_id, ctx.block_id)
+      local blk = rex.block()
+      ensure_primary_screen(blk)
+      local content = read_terminal_content(blk)
 
       local text_to_copy, cmd_name, line_count = get_last_cmd_and_output(content)
       local r, exec_err = rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = text_to_copy })

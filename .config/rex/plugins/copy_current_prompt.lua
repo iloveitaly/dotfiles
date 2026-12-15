@@ -3,13 +3,15 @@
 --
 -- Approach:
 -- Rex does not currently expose native semantic prompt/input zones (OSC 133) or
--- in-progress input line APIs to Lua. We first check `modes` to skip alternate-screen
--- full-screen TUIs, then read the unwrapped terminal tail via `format` (`unwrap = true`,
--- `max_bytes`, and `blob_read` so large scrollbacks >960 KiB do not fail with
--- `too_large`), find the newest prompt line (detecting Starship '❯' / '❮' prompt
--- symbols with optional module prefixes such as mise/direnv and trailing NBSP \194\160
--- or whitespace), extract the in-progress command line, and include any continuation
--- lines (multi-line commands, zsh PS2 / Starship '∙').
+-- in-progress input line APIs to Lua. We check `modes` to skip alternate-screen
+-- full-screen TUIs, read the live screen first via `format` with
+-- `area = { from = { tag = "active", x = 0, y = 0 } }` (falling back to the
+-- unwrapped scrollback tail via `max_bytes` + `blob_read` only if a multiline
+-- prompt started above the live viewport), find the newest prompt line
+-- (detecting Starship '❯' / '❮' prompt symbols with optional module prefixes
+-- such as mise/direnv and trailing NBSP \194\160 or whitespace), extract the
+-- in-progress command line, and include any continuation lines (multi-line
+-- commands, zsh PS2 / Starship '∙').
 --
 -- Limitation:
 -- In plain text capture (format = "text"), zsh-autosuggestions (grey ghost text) appear
@@ -52,7 +54,7 @@ local function clean_continuation_line(line)
   return (line:gsub("%s+$", ""))
 end
 
-local function get_current_prompt(content)
+local function find_current_prompt(content)
   local lines = {}
   for line in (content .. "\n"):gmatch("(.-)\r?\n") do
     lines[#lines + 1] = line
@@ -71,7 +73,7 @@ local function get_current_prompt(content)
   end
 
   if not prompt_idx then
-    error("No shell prompt found in this pane", 0)
+    return nil, "no_prompt"
   end
 
   local cmd_parts = { prompt_text }
@@ -90,10 +92,10 @@ local function get_current_prompt(content)
   full_cmd = full_cmd:gsub("%s+$", "")
 
   if full_cmd == "" then
-    error("Prompt line is empty", 0)
+    return nil, "empty"
   end
 
-  return full_cmd
+  return full_cmd, nil
 end
 
 local function show_toast(title, msg)
@@ -108,20 +110,32 @@ end
 local MAX_FORMAT_BYTES = 983040
 local PROMPT_TAIL_BYTES = 262144
 
-local function ensure_primary_screen(session_id, block_id)
-  local modes_res = rex.block.call("com.superlogical.terminal", "modes", {
-    session_id = session_id,
-    block_id = block_id,
-  })
+local function ensure_primary_screen(blk)
+  local modes_res = blk:modes({})
   if modes_res and modes_res.screen == "alternate" then
     error("Cannot copy prompt while in a full-screen program (alternate screen)", 0)
   end
 end
 
-local function read_terminal_tail(session_id, block_id)
-  local res, err = rex.block.call("com.superlogical.terminal", "format", {
-    session_id = session_id,
-    block_id = block_id,
+local function read_active_screen(blk)
+  local res, err = blk:format({
+    format = "text",
+    trim = true,
+    unwrap = true,
+    area = { from = { tag = "active", x = 0, y = 0 } },
+    max_bytes = MAX_FORMAT_BYTES,
+  })
+  if not res or not res.content then
+    error(err or "Failed to read terminal screen", 0)
+  end
+  if not res.id then
+    return res.content
+  end
+  return nil
+end
+
+local function read_terminal_tail(blk)
+  local res, err = blk:format({
     format = "text",
     trim = true,
     unwrap = true,
@@ -140,9 +154,7 @@ local function read_terminal_tail(session_id, block_id)
   local chunks = {}
 
   while true do
-    local part, berr = rex.block.call("com.superlogical.terminal", "blob_read", {
-      session_id = session_id,
-      block_id = block_id,
+    local part, berr = blk:blob_read({
       id = res.id,
       offset = offset,
       max_bytes = MAX_FORMAT_BYTES,
@@ -179,10 +191,30 @@ function M.setup(opts)
     keywords = "copy current prompt command input line clipboard",
     run = function(ctx)
       if not ctx.block_id then error("No active pane found", 0) end
-      ensure_primary_screen(ctx.session_id, ctx.block_id)
-      local content = read_terminal_tail(ctx.session_id, ctx.block_id)
+      local blk = rex.block()
+      ensure_primary_screen(blk)
 
-      local text_to_copy = get_current_prompt(content)
+      -- Fast path: read only the live screen; fall back to scrollback tail only
+      -- if a multiline prompt started above the live viewport.
+      local active_content = read_active_screen(blk)
+      local text_to_copy, err_kind
+      if active_content then
+        text_to_copy, err_kind = find_current_prompt(active_content)
+      else
+        err_kind = "no_prompt"
+      end
+
+      if err_kind == "no_prompt" then
+        local tail_content = read_terminal_tail(blk)
+        text_to_copy, err_kind = find_current_prompt(tail_content)
+      end
+
+      if err_kind == "no_prompt" then
+        error("No shell prompt found in this pane", 0)
+      elseif err_kind == "empty" or not text_to_copy then
+        error("Prompt line is empty", 0)
+      end
+
       local r, exec_err = rex.exec({ "pbcopy" }, { env = { LC_CTYPE = "UTF-8" }, stdin = text_to_copy })
       if exec_err or not r or not r.ok then
         error("pbcopy failed: " .. tostring(exec_err or (r and r.stderr) or "no result"), 0)

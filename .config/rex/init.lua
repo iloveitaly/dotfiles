@@ -18,37 +18,7 @@ package.path = table.concat({
   package.path,
 }, ";")
 
--- 2. Program Resume rules
-rex.set("resume.trust.agy", {
-  command = { "agy", { "--resume", "--conversation", "-r" }, rex.match.uuid },
-  flags = {
-    ["--dangerously-skip-permissions"] = "keep",
-    ["--sandbox"] = "keep",
-    ["--remote-agent"] = "keep",
-    ["--remote-control"] = "keep",
-    ["--mode"] = { "keep", values = 1 },
-    ["--model"] = { "keep", values = 1 },
-    ["--effort"] = { "keep", values = 1 },
-    ["--agent"] = { "keep", values = 1 },
-    ["--project"] = { "keep", values = 1 },
-    ["--add-dir"] = { "keep", values = 1 },
-    ["--continue"] = "drop",
-    ["-c"] = "drop",
-    ["--prompt-interactive"] = { "drop", values = 1 },
-    ["-i"] = { "drop", values = 1 },
-  },
-  except = {
-    "acp", "agent", "agents", "changelog", "conversations", "help",
-    "install", "mcp", "mic-serve", "models", "plugin", "plugins",
-    "remote-control", "update",
-  },
-  detect = true,
-})
-rex.set("resume.trust.agy_continue", {
-  command = { "agy" },
-  run = { "agy", "--continue" },
-  detect = true,
-})
+-- 2. Program Resume rules (Antigravity `agy` rule is registered by `rex-antigravity-resume`)
 rex.set("resume.trust.btop", { command = { "btop" }, detect = true })
 rex.set("resume.trust.lazygit", { command = { "lazygit" }, detect = true })
 
@@ -59,6 +29,10 @@ if has_amber then
     plugins = {
       { "iloveitaly/rex-extrakto" },
       { "iloveitaly/rex-process-tree" },
+      {
+        "iloveitaly/rex-antigravity-resume",
+        path = data_dir .. "/rex/plugins/iloveitaly/rex-antigravity-resume",
+      },
       {
         "xeind/rex-fingers",
         build = "zsh -l -c 'go build -o bin/rex-fingers .'",
@@ -83,6 +57,7 @@ if has_amber then
         path = data_dir .. "/rex/plugins/arrokh/rex-annotation",
         opts = {
           key = "ctrl+h>r",
+          bookmarks_key = false,
         },
       },
     },
@@ -108,6 +83,7 @@ end
 
 -- 5. Keybindings
 rex.bind("ctrl+alt+l", "com.superlogical.terminal.clear")
+rex.bind("ctrl+h>shift+/", "client.key_hints.show")
 
 -- 6. Auto-load all local .lua plugins found in ~/.config/rex/plugins/
 local function load_all_plugins()
