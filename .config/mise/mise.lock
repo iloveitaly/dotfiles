@@ -767,74 +767,74 @@ url = "https://github.com/wagoodman/dive/releases/download/v0.13.1/dive_0.13.1_w
 url_api = "https://api.github.com/repos/wagoodman/dive/releases/assets/241842460"
 
 [[tools.dua]]
-version = "3.1.1"
+version = "3.2.0"
 backend = "aqua:Byron/dua-cli"
 specifiers = ["latest"]
 
 [tools.dua."platforms.linux-arm64"]
-checksum = "sha256:61347bfec3aa6a5d38c71da239321ebb9510dc8473f586c362f72c0ff8faeacb"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833599750"
+checksum = "sha256:ccbfca9a77b35193a4bbcec2c3dfc372aec4435c207b044a2061d4e5675fa42c"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875221662"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-arm64-musl"]
-checksum = "sha256:61347bfec3aa6a5d38c71da239321ebb9510dc8473f586c362f72c0ff8faeacb"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833599750"
+checksum = "sha256:ccbfca9a77b35193a4bbcec2c3dfc372aec4435c207b044a2061d4e5675fa42c"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875221662"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-x64"]
-checksum = "sha256:4f2e1dcc0ab536e9fdc84d586e275095f9496cbe878ad351e5d206aef873c75f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833597545"
+checksum = "sha256:063fc6dc41db74008445b79e4fe907afb6cbd93c2e00d5df987c8ae03d621398"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875215893"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-x64-baseline"]
-checksum = "sha256:4f2e1dcc0ab536e9fdc84d586e275095f9496cbe878ad351e5d206aef873c75f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833597545"
+checksum = "sha256:063fc6dc41db74008445b79e4fe907afb6cbd93c2e00d5df987c8ae03d621398"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875215893"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-x64-musl"]
-checksum = "sha256:4f2e1dcc0ab536e9fdc84d586e275095f9496cbe878ad351e5d206aef873c75f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833597545"
+checksum = "sha256:063fc6dc41db74008445b79e4fe907afb6cbd93c2e00d5df987c8ae03d621398"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875215893"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:4f2e1dcc0ab536e9fdc84d586e275095f9496cbe878ad351e5d206aef873c75f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833597545"
+checksum = "sha256:063fc6dc41db74008445b79e4fe907afb6cbd93c2e00d5df987c8ae03d621398"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875215893"
 provenance = "github-attestations"
 
 [tools.dua."platforms.macos-arm64"]
-checksum = "sha256:d83e3ee1182cad50629368b58adc0e6486b1609f0f20c0087d3013cb2b3393c9"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833605124"
+checksum = "sha256:a3ec2effc788733bb97c544f64278089bc6fc7ae29d025f9b6f93bf6967539f1"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875220699"
 provenance = "github-attestations"
 
 [tools.dua."platforms.macos-x64"]
-checksum = "sha256:85f68eab6b6d9bdae605f453b7be1fefb9707fd3a8bfc186d07a30466f1d297f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833622215"
+checksum = "sha256:e8b5aaa08d4984eb19ac63ee4258389f2d6d00f4e32bb43751ffa48a9779a710"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875237894"
 provenance = "github-attestations"
 
 [tools.dua."platforms.macos-x64-baseline"]
-checksum = "sha256:85f68eab6b6d9bdae605f453b7be1fefb9707fd3a8bfc186d07a30466f1d297f"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833622215"
+checksum = "sha256:e8b5aaa08d4984eb19ac63ee4258389f2d6d00f4e32bb43751ffa48a9779a710"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875237894"
 provenance = "github-attestations"
 
 [tools.dua."platforms.windows-x64"]
-checksum = "sha256:0ba10db7bbac50b010d1d11970fe70ef0e8efc27b4dbd46d9b630177bf6375b2"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833603934"
+checksum = "sha256:08db5438aafa1fff8cf73eaf67cfb89ce4a164d3b7d0e8357dccd57489bf65db"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875224508"
 provenance = "github-attestations"
 
 [tools.dua."platforms.windows-x64-baseline"]
-checksum = "sha256:0ba10db7bbac50b010d1d11970fe70ef0e8efc27b4dbd46d9b630177bf6375b2"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/833603934"
+checksum = "sha256:08db5438aafa1fff8cf73eaf67cfb89ce4a164d3b7d0e8357dccd57489bf65db"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/875224508"
 provenance = "github-attestations"
 
 [[tools.duf]]
@@ -1887,7 +1887,7 @@ url_api = "https://api.github.com/repos/moncho/dry/releases/assets/384107325"
 provenance = "github-attestations"
 
 [[tools."github:mrjackwills/oxker"]]
-version = "0.13.4"
+version = "0.14.0"
 backend = "github:mrjackwills/oxker"
 specifiers = ["latest"]
 unsupported_platforms = [
@@ -1896,49 +1896,57 @@ unsupported_platforms = [
 ]
 
 [tools."github:mrjackwills/oxker"."platforms.linux-arm64"]
-checksum = "sha256:850bd6c772df85abb67ab08c2add1e46f663268b8788a4a7184d2ed28fce083b"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422554"
+checksum = "sha256:6b2b8cff887a91d7c0d35f650a3e426c1456dad5027bf5166c37dc00c1371768"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055749"
 
 [tools."github:mrjackwills/oxker"."platforms.linux-arm64-musl"]
-checksum = "sha256:850bd6c772df85abb67ab08c2add1e46f663268b8788a4a7184d2ed28fce083b"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422554"
+checksum = "sha256:6b2b8cff887a91d7c0d35f650a3e426c1456dad5027bf5166c37dc00c1371768"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055749"
 
 [tools."github:mrjackwills/oxker"."platforms.linux-x64"]
-checksum = "sha256:e077cbf2e978a7a6c9802d453491944ba3635482097e2549e58c7e81df389643"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422539"
+checksum = "sha256:9537d9e0a77ac341308cc1400fbac6455fd2f76ec78f58f85d171241a72ba395"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055649"
 
 [tools."github:mrjackwills/oxker"."platforms.linux-x64-baseline"]
-checksum = "sha256:e077cbf2e978a7a6c9802d453491944ba3635482097e2549e58c7e81df389643"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422539"
+checksum = "sha256:9537d9e0a77ac341308cc1400fbac6455fd2f76ec78f58f85d171241a72ba395"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055649"
 
 [tools."github:mrjackwills/oxker"."platforms.linux-x64-musl"]
-checksum = "sha256:e077cbf2e978a7a6c9802d453491944ba3635482097e2549e58c7e81df389643"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422539"
+checksum = "sha256:9537d9e0a77ac341308cc1400fbac6455fd2f76ec78f58f85d171241a72ba395"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055649"
 
 [tools."github:mrjackwills/oxker"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:e077cbf2e978a7a6c9802d453491944ba3635482097e2549e58c7e81df389643"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422539"
+checksum = "sha256:9537d9e0a77ac341308cc1400fbac6455fd2f76ec78f58f85d171241a72ba395"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055649"
 
 [tools."github:mrjackwills/oxker"."platforms.macos-arm64"]
-checksum = "sha256:cc36d209a2130d24c9f1ac9760505448068dc06e39e4a808d88147a09b7f3a05"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_apple_darwin_aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422567"
+checksum = "sha256:1e73897e93d36e0ba6c27f21b479ea369eb95a1e084627013ba0106e2554b3a4"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_apple_darwin_aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055787"
 
 [tools."github:mrjackwills/oxker"."platforms.windows-x64"]
-checksum = "sha256:5818cd8b3cb32c14f96c70122a0d188cf67a2ccc8f501c9be4151b412b8beee3"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_windows_x86_64.zip"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422573"
+checksum = "sha256:8ba6e6bb13800a7628599bd1ba94849ef9015a37f36191f1ccfad04468f49bdf"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_windows_x86_64.zip"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055836"
 
 [tools."github:mrjackwills/oxker"."platforms.windows-x64-baseline"]
-checksum = "sha256:5818cd8b3cb32c14f96c70122a0d188cf67a2ccc8f501c9be4151b412b8beee3"
-url = "https://github.com/mrjackwills/oxker/releases/download/v0.13.4/oxker_windows_x86_64.zip"
-url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/525422573"
+checksum = "sha256:8ba6e6bb13800a7628599bd1ba94849ef9015a37f36191f1ccfad04468f49bdf"
+checksum_source = "mise-versions"
+url = "https://github.com/mrjackwills/oxker/releases/download/v0.14.0/oxker_windows_x86_64.zip"
+url_api = "https://api.github.com/repos/mrjackwills/oxker/releases/assets/875055836"
 
 [[tools."github:nickgerace/gfold"]]
 version = "2026.9.0"
@@ -2968,8 +2976,8 @@ backend = "npm:@askjo/camofox-browser-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@bufferapp/cli"]]
-version = "2.8.0"
-aube = { path = "locks/npm-bufferapp-cli/2.8.0", digest = "sha256:2d24f9d72435a316cd20011c30e704d329714f95cf2ba8c2685c80f034d5dcd5" }
+version = "3.0.0"
+aube = { path = "locks/npm-bufferapp-cli/3.0.0", digest = "sha256:bfef5b463e8ace50cf2e22c8b1f30c1b6fe6e1ae35834b2ed896922e32e8deee" }
 backend = "npm:@bufferapp/cli"
 specifiers = ["latest"]
 

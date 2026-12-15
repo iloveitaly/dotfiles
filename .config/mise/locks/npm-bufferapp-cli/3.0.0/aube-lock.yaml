@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@bufferapp/cli':
-        specifier: 2.8.0
-        version: 2.8.0
+        specifier: 3.0.0
+        version: 3.0.0
 
 packages:
 
-  '@bufferapp/cli@2.8.0':
-    resolution: {integrity: sha512-65JGdyFk1ucvBQeCltNwnBN0nopVCpr+ltva3080ZhdAWYIKGIwKLwpcJWkerYdWKsVX8lIlyuSH4B/oqn0ozw==}
+  '@bufferapp/cli@3.0.0':
+    resolution: {integrity: sha512-T/6bMYhkIQVthJpTAQxSUQBwZFS5QpMQrvymZla1YLW4pglv0flcVwBTmfHhEseEl8p8cAOpi30axjz+9Wngzg==}
     hasBin: true
 
   '@inquirer/ansi@2.1.2':
@@ -192,8 +192,8 @@ packages:
     resolution: {integrity: sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==}
     engines: {node: '>=8'}
 
-  js-base64@3.9.8:
-    resolution: {integrity: sha512-7NWSBPIxE0LY7ShjVwJYA2YnuzNghaxIj6S6hUbbAOqTf89Kp5UoJCVQ+3rKy1Wa+oK76bGtg/d8kgmTlXQtlw==}
+  js-base64@3.9.10:
+    resolution: {integrity: sha512-XDQbwx7/EfGJwLTer+lFIA0OD38pZ/VtRcII4KgeflAP4IwQyB7raVMF6I0f3ai+w28D9do97ggR6ARG0627Mw==}
 
   lodash._baseiteratee@4.7.0:
     resolution: {integrity: sha512-nqB9M+wITz0BX/Q2xg6fQ8mLkyfF7MU7eE+MNBNjTHFKeKaZAPEzEg+E8LWxKWf1DQVflNEn9N49yAuqKh2mWQ==}
@@ -255,7 +255,7 @@ packages:
 
 snapshots:
 
-  '@bufferapp/cli@2.8.0':
+  '@bufferapp/cli@3.0.0':
     dependencies:
       '@inquirer/prompts': 8.5.2
       commander: 9.5.0
@@ -388,7 +388,7 @@ snapshots:
 
   is-stream@2.0.1: {}
 
-  js-base64@3.9.8: {}
+  js-base64@3.9.10: {}
 
   lodash._baseiteratee@4.7.0:
     dependencies:
@@ -441,7 +441,7 @@ snapshots:
       buffer-from: 1.1.2
       combine-errors: 3.0.4
       is-stream: 2.0.1
-      js-base64: 3.9.8
+      js-base64: 3.9.10
       lodash.throttle: 4.1.1
       proper-lockfile: 4.1.2
       url-parse: 1.5.10
