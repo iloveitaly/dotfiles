@@ -1,10 +1,13 @@
-# td (@todoist/cli) has no stdout completion generator (`td completion install`
-# writes a static @pnpm/tabtab wrapper and edits ~/.zshrc).
+# Why this doesn't use the standard `cache_file` generator pattern:
+#   - `td` (@todoist/cli) has no stdout completion generator (`td completion install`
+#     writes a static @pnpm/tabtab shim to ~/.config/tabtab/ and mutates ~/.zshrc).
+#   - Completions are computed dynamically on <Tab> by `td completion-server`, so
+#     there is nothing to cache on disk; we inline @pnpm/tabtab's static zsh shim
+#     directly (0ms startup overhead).
 # Benchmark (on <Tab>): gtime env COMP_CWORD=1 COMP_LINE="td " COMP_POINT=3 SHELL=zsh td completion-server -- td "" > /dev/null
 # 0.27user 0.06system 0:00.26elapsed 128%CPU
 #
-# Define @pnpm/tabtab's `_td_completion` in 0c/ (0ms startup, dynamic on <Tab>)
-# and register explicitly via compdef since the function name differs from `_td`.
+# Lives in 0c/ with explicit `compdef` because the function is `_td_completion` (not `_td`).
 
 if (( $+commands[td] )); then
   _td_completion() {
