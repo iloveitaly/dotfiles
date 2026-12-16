@@ -845,7 +845,7 @@ find-git-repo() {
 
   if [[ -n "$query" ]]; then
     jq --arg q "$query" \
-      'map(select(.name | ascii_downcase | contains($q | ascii_downcase)))' \
+      '($q | ascii_downcase | gsub("_"; "-")) as $nq | map(select((.name | ascii_downcase | gsub("_"; "-")) | contains($nq)))' \
       "$cache_file"
   else
     jq '.' "$cache_file"
