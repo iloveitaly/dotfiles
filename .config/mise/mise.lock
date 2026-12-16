@@ -1155,123 +1155,123 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719974267"
 
 [[tools.fzf]]
-version = "0.75.0"
+version = "0.76.0"
 backend = "aqua:junegunn/fzf"
 specifiers = ["latest"]
 
 [tools.fzf."platforms.linux-arm64"]
-checksum = "sha256:bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59"
+checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590838"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
 
 [tools.fzf."platforms.linux-arm64-musl"]
-checksum = "sha256:bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59"
+checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590838"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
 
 [tools.fzf."platforms.linux-x64"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.linux-x64-baseline"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.linux-x64-musl"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.macos-arm64"]
-checksum = "sha256:1e76698eb481436e42119bea6aa6e2bd9552ff090789d769c286e3c3a4e0ded6"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590797"
+checksum = "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721172"
 
 [tools.fzf."platforms.macos-x64"]
-checksum = "sha256:8fa67fa874468b8e73ecad2df82cc110026f45d10605128aaac6b191262d2844"
+checksum = "sha256:bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590841"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721065"
 
 [tools.fzf."platforms.macos-x64-baseline"]
-checksum = "sha256:8fa67fa874468b8e73ecad2df82cc110026f45d10605128aaac6b191262d2844"
+checksum = "sha256:bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590841"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721065"
 
 [tools.fzf."platforms.windows-x64"]
-checksum = "sha256:e3fb809d48094bea7f9f4df03b2fea33ae6e28a6cd32fdad9970cd79e1103901"
+checksum = "sha256:5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-windows_amd64.zip"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590885"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720970"
 
 [tools.fzf."platforms.windows-x64-baseline"]
-checksum = "sha256:e3fb809d48094bea7f9f4df03b2fea33ae6e28a6cd32fdad9970cd79e1103901"
+checksum = "sha256:5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-windows_amd64.zip"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590885"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720970"
 
 [[tools.gcloud]]
-version = "595.0.0"
+version = "596.0.0"
 backend = "vfox:jdx/vfox-gcloud"
 specifiers = ["latest"]
 
 [tools.gcloud."platforms.linux-arm64"]
-checksum = "sha256:90843bb83ac9ba724ef8543eaff1eec9a7e46fb8aa53a6ad0fe40d14382c09e1"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-arm.tar.gz"
+checksum = "sha256:6273e030a9a6fad59f5fac7dd9e41c2abf69957bbbd23504f64fd5b1fa3c08b1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-arm64-musl"]
-checksum = "sha256:90843bb83ac9ba724ef8543eaff1eec9a7e46fb8aa53a6ad0fe40d14382c09e1"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-arm.tar.gz"
+checksum = "sha256:6273e030a9a6fad59f5fac7dd9e41c2abf69957bbbd23504f64fd5b1fa3c08b1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-baseline"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "sha256:d019e2db5dbfc20aeb2f7f095fb9acfc9e4e770635d353bae38158df49887b48"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-darwin-arm.tar.gz"
+checksum = "sha256:f89cf71c9e5332b08734172128b8d4730aa2d7126b9659f1d54bffe84f16751d"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-darwin-arm.tar.gz"
 
 [tools.gcloud."platforms.macos-x64"]
-checksum = "sha256:3f6a381db1c926ed4faa4be996b58f2711a81eab282f3fdd54ef29c36dd80dfd"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:2837db2e7f2fdb0ed9c39c747f4256a7412c36a1c7116b968afc0ac6fd3c45d7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-x64-baseline"]
-checksum = "sha256:3f6a381db1c926ed4faa4be996b58f2711a81eab282f3fdd54ef29c36dd80dfd"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:2837db2e7f2fdb0ed9c39c747f4256a7412c36a1c7116b968afc0ac6fd3c45d7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.windows-x64"]
-checksum = "sha256:1e01afa1a85cb6da45faa6625cd218dd6de1e2a34509e52e536c431eef144f2f"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-windows-x86_64-bundled-python.zip"
+checksum = "sha256:d3ec9c13944f990fc63069251175f5a431141152255ba3deac224dc1d9019bc7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-windows-x86_64-bundled-python.zip"
 
 [tools.gcloud."platforms.windows-x64-baseline"]
-checksum = "sha256:1e01afa1a85cb6da45faa6625cd218dd6de1e2a34509e52e536c431eef144f2f"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-windows-x86_64-bundled-python.zip"
+checksum = "sha256:d3ec9c13944f990fc63069251175f5a431141152255ba3deac224dc1d9019bc7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-windows-x86_64-bundled-python.zip"
 
 [[tools.gh]]
 version = "2.107.0"
@@ -2080,74 +2080,74 @@ url = "https://github.com/nnnkkk7/lazyactions/releases/download/v0.0.13/lazyacti
 url_api = "https://api.github.com/repos/nnnkkk7/lazyactions/releases/assets/374567697"
 
 [[tools."github:railwayapp/cli"]]
-version = "5.81.1"
+version = "5.88.0"
 backend = "github:railwayapp/cli"
 specifiers = ["latest"]
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64"]
-checksum = "sha256:0843bfbd84114883f3dcc0b137d7c7680f259f18467adf3865f0b7b019fd7705"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868659009"
+checksum = "sha256:ae2d2828ae20bb74083b1294ab315991a58e1a0bd72123d8fabfef0f1e0d169b"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884589980"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:0843bfbd84114883f3dcc0b137d7c7680f259f18467adf3865f0b7b019fd7705"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868659009"
+checksum = "sha256:ae2d2828ae20bb74083b1294ab315991a58e1a0bd72123d8fabfef0f1e0d169b"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884589980"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64"]
-checksum = "sha256:2f880cbbea05a199949ae07381f471f0bfcae5600533a7c56011cf7a6bef6ee0"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868654213"
+checksum = "sha256:7a4949e47d8e4d3d64f2c17e0049e00fe8fd038dfe1b5cc1940a96ae5e6ecad4"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884587338"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:2f880cbbea05a199949ae07381f471f0bfcae5600533a7c56011cf7a6bef6ee0"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868654213"
+checksum = "sha256:7a4949e47d8e4d3d64f2c17e0049e00fe8fd038dfe1b5cc1940a96ae5e6ecad4"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884587338"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl"]
-checksum = "sha256:0112cf0f845829b2dd2ae6d6177f412aefc3b26a83ef5d10ce3952702b944411"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868656039"
+checksum = "sha256:3f163e7874c0b8868b649b610c80c1649611a78b601476ba98a8e81fa27bd39d"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884583994"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0112cf0f845829b2dd2ae6d6177f412aefc3b26a83ef5d10ce3952702b944411"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868656039"
+checksum = "sha256:3f163e7874c0b8868b649b610c80c1649611a78b601476ba98a8e81fa27bd39d"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884583994"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-arm64"]
-checksum = "sha256:07be463dcb94ba3baff9397601f10059a67787327806dea0fa3d5c81b59a7ca4"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868664067"
+checksum = "sha256:3ae09b7782f3234410b4c86f59db061fa673c4111f69a681670dd3944826c56e"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884609123"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64"]
-checksum = "sha256:b1a8f2e7e8598ce0ec2a66f92fd82ea95f8b0774e335dec48db1b6d4fd014a43"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868667806"
+checksum = "sha256:cecf0155e957d3d85a1f2dbae2fb7f96441e8c072eab23a81dbe4cfc6c6ee392"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884606641"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:b1a8f2e7e8598ce0ec2a66f92fd82ea95f8b0774e335dec48db1b6d4fd014a43"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868667806"
+checksum = "sha256:cecf0155e957d3d85a1f2dbae2fb7f96441e8c072eab23a81dbe4cfc6c6ee392"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884606641"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64"]
-checksum = "sha256:964e39c9beef230e45ba874f3ce1e39d6e933bbc19db978979b8e40fb2742036"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868668901"
+checksum = "sha256:12ef39a55967820a180d44050b3f9c493824cc73fc91f4ca19e176ec66b31b36"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884604361"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:af30db6fd361442d355ad7b42fb6635624e0486d791073d7b7ac4404ff91bc69"
-url = "https://github.com/railwayapp/cli/releases/download/v5.81.1/railway-v5.81.1-x86_64-pc-windows-gnu.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/868670224"
+checksum = "sha256:7f690aef01ac30a2134e21fdc5ae812279088a145708b7c3ee079764d9fe62e1"
+url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-pc-windows-gnu.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884595665"
 provenance = "github-attestations"
 
 [[tools."github:railwayapp/railpack"]]
@@ -2536,74 +2536,75 @@ backend = "go:github.com/karol-broda/snitch"
 specifiers = ["latest"]
 
 [[tools.hunk]]
-version = "0.25.0"
+version = "0.26.0"
 backend = "aqua:modem-dev/hunk"
 specifiers = ["latest"]
 
 [tools.hunk."platforms.linux-arm64"]
-checksum = "sha256:12cf4a38ae1df282dee29fffe539134dd6943d667253a11c23b1d9ec249f1d88"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456196"
+checksum = "sha256:6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468647"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-arm64-musl"]
-checksum = "sha256:12cf4a38ae1df282dee29fffe539134dd6943d667253a11c23b1d9ec249f1d88"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456196"
+checksum = "sha256:6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468647"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64"]
-checksum = "sha256:fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456200"
+checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-baseline"]
-checksum = "sha256:fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456200"
+checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-musl"]
-checksum = "sha256:fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456200"
+checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456200"
+checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-arm64"]
-checksum = "sha256:2a577909b478242bc75982be30bc2c5ebf9a0044fc38aad94b111ab7e9a992e0"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456199"
+checksum = "sha256:a54444e4dafadbe63ef2221a4d91acadd9ff9ff67171bec88a6bd2f67b8d5543"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468653"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-x64"]
-checksum = "sha256:d17f9811242e536fcbc3e7180c58f306e27ef43aad40e2e8bc730088b176c960"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456195"
+checksum = "sha256:095b5ff96e81ec20bc3dd8238b4b80e0fb39a4d7ce79c729c4b4cb27dd070ecd"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468660"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-x64-baseline"]
-checksum = "sha256:d17f9811242e536fcbc3e7180c58f306e27ef43aad40e2e8bc730088b176c960"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456195"
+checksum = "sha256:095b5ff96e81ec20bc3dd8238b4b80e0fb39a4d7ce79c729c4b4cb27dd070ecd"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468660"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.windows-x64"]
-checksum = "sha256:d4237d3ac99bb6a5d26866bfe74a390bebd7d4df5b78bc6c9d60e6614ee7cf67"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456253"
+checksum = "sha256:9d44c96f2ef54244606f5e1a1632b7e0606c8fb2373331f27f4bd5a74721a6ff"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468700"
+provenance = "github-attestations"
 
 [tools.hunk."platforms.windows-x64-baseline"]
-checksum = "sha256:d4237d3ac99bb6a5d26866bfe74a390bebd7d4df5b78bc6c9d60e6614ee7cf67"
-checksum_source = "mise-versions"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/736456253"
+checksum = "sha256:9d44c96f2ef54244606f5e1a1632b7e0606c8fb2373331f27f4bd5a74721a6ff"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468700"
+provenance = "github-attestations"
 
 [[tools.jq]]
 version = "1.8.2"
@@ -2988,14 +2989,14 @@ backend = "npm:@jtalk22/slack-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/cli"]]
-version = "7.10.1"
-aube = { path = "locks/npm-todoist-cli/7.10.1", digest = "sha256:887b1989feb8ab8f0fe6f344a5d3938a335699caf884a90c68eacdd2572b5fd8" }
+version = "7.10.2"
+aube = { path = "locks/npm-todoist-cli/7.10.2", digest = "sha256:e279c14c67d8302e18d2a013b084fbb2a9c49b63b682942af915f2e2f5c4304f" }
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/mcp"]]
-version = "24.2.3"
-aube = { path = "locks/npm-todoist-mcp/24.2.3", digest = "sha256:b8b17c64ca6131658c6cc98d684f888258662b11996fb39e2192b8a2a870a47c" }
+version = "24.2.4"
+aube = { path = "locks/npm-todoist-mcp/24.2.4", digest = "sha256:e852203d7b3f8bdd5d3029e9c15a4bca6750427fd99665c218ead4b852d9cc60" }
 backend = "npm:@todoist/mcp"
 specifiers = ["latest"]
 
