@@ -1,12 +1,7 @@
 #!/usr/bin/env zsh
 
-# since this can be run as root, we need to reconfigure some basic environment configuration
-export HOME=/Users/mike
-export USER=mike
-# add `mise` bin to path
-export PATH="$HOME/.local/bin:/sbin:/usr/sbin:/opt/homebrew/bin:$PATH"
-
-eval "$(~/.local/bin/mise activate zsh --shims)"
+source "${0:A:h}/env.sh"
+focus_activate_mise
 
 # block all distracting websites as defined by our configuration
 hostile load ~/.config/distracting_sites.txt

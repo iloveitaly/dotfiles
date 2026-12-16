@@ -5,13 +5,8 @@ if [[ $(id -u) -eq 0 ]]; then
   exec su - mike -c "$0"
 fi
 
-export USER=mike
-export HOME=/Users/$USER
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
-
-if (( $+commands[mise] )); then
-  eval "$(mise activate zsh --shims 2>/dev/null)"
-fi
+source "${0:A:h}/env.sh"
+focus_activate_mise
 
 cd "$HOME" || exit 1
 
