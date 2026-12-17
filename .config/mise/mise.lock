@@ -2080,74 +2080,74 @@ url = "https://github.com/nnnkkk7/lazyactions/releases/download/v0.0.13/lazyacti
 url_api = "https://api.github.com/repos/nnnkkk7/lazyactions/releases/assets/374567697"
 
 [[tools."github:railwayapp/cli"]]
-version = "5.88.0"
+version = "5.89.4"
 backend = "github:railwayapp/cli"
 specifiers = ["latest"]
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64"]
-checksum = "sha256:ae2d2828ae20bb74083b1294ab315991a58e1a0bd72123d8fabfef0f1e0d169b"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884589980"
+checksum = "sha256:85bfb96c3864c18a78569e0162c84466c42a6a43d268b35f4ee10527d01f0699"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888519834"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:ae2d2828ae20bb74083b1294ab315991a58e1a0bd72123d8fabfef0f1e0d169b"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884589980"
+checksum = "sha256:85bfb96c3864c18a78569e0162c84466c42a6a43d268b35f4ee10527d01f0699"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888519834"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64"]
-checksum = "sha256:7a4949e47d8e4d3d64f2c17e0049e00fe8fd038dfe1b5cc1940a96ae5e6ecad4"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884587338"
+checksum = "sha256:5121bf7ddd4ce7aeda866e635c935c769e9a842369775fc90378403adb4b329d"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888520058"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:7a4949e47d8e4d3d64f2c17e0049e00fe8fd038dfe1b5cc1940a96ae5e6ecad4"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884587338"
+checksum = "sha256:5121bf7ddd4ce7aeda866e635c935c769e9a842369775fc90378403adb4b329d"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888520058"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl"]
-checksum = "sha256:3f163e7874c0b8868b649b610c80c1649611a78b601476ba98a8e81fa27bd39d"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884583994"
+checksum = "sha256:2493308fd46e45c7b2d48e8dc9e89355480fe40fea04d5de5c90a34cfa416f5c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888512175"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:3f163e7874c0b8868b649b610c80c1649611a78b601476ba98a8e81fa27bd39d"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884583994"
+checksum = "sha256:2493308fd46e45c7b2d48e8dc9e89355480fe40fea04d5de5c90a34cfa416f5c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888512175"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-arm64"]
-checksum = "sha256:3ae09b7782f3234410b4c86f59db061fa673c4111f69a681670dd3944826c56e"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884609123"
+checksum = "sha256:cd79165aa31c09754f12e91584f765542e9291d1e3b97b3b082140d492ab6d52"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888505942"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64"]
-checksum = "sha256:cecf0155e957d3d85a1f2dbae2fb7f96441e8c072eab23a81dbe4cfc6c6ee392"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884606641"
+checksum = "sha256:0fbaf9572813a2c796f96df610d296828263b1d03a6c385da378748368f12f8c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888537185"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:cecf0155e957d3d85a1f2dbae2fb7f96441e8c072eab23a81dbe4cfc6c6ee392"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884606641"
+checksum = "sha256:0fbaf9572813a2c796f96df610d296828263b1d03a6c385da378748368f12f8c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888537185"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64"]
-checksum = "sha256:12ef39a55967820a180d44050b3f9c493824cc73fc91f4ca19e176ec66b31b36"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884604361"
+checksum = "sha256:ed7734a21d3518c5c5d823a53daad789df9cf04001bb7c4ff172969336d361ba"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888519179"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:7f690aef01ac30a2134e21fdc5ae812279088a145708b7c3ee079764d9fe62e1"
-url = "https://github.com/railwayapp/cli/releases/download/v5.88.0/railway-v5.88.0-x86_64-pc-windows-gnu.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/884595665"
+checksum = "sha256:be68ee082891578ab0e567e244a9fbdf032a5299379cf4162e0893da05542582"
+url = "https://github.com/railwayapp/cli/releases/download/v5.89.4/railway-v5.89.4-x86_64-pc-windows-gnu.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/888527424"
 provenance = "github-attestations"
 
 [[tools."github:railwayapp/railpack"]]
@@ -2989,8 +2989,8 @@ backend = "npm:@jtalk22/slack-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/cli"]]
-version = "7.10.2"
-aube = { path = "locks/npm-todoist-cli/7.10.2", digest = "sha256:e279c14c67d8302e18d2a013b084fbb2a9c49b63b682942af915f2e2f5c4304f" }
+version = "7.10.3"
+aube = { path = "locks/npm-todoist-cli/7.10.3", digest = "sha256:4f71dbd7f5b537b0709e58f935a89766c4f5bbeb80409b244cb9383b1d0b2a8d" }
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
@@ -3019,8 +3019,8 @@ backend = "npm:hostile"
 specifiers = ["latest"]
 
 [[tools."npm:wrangler"]]
-version = "4.173.1"
-aube = { path = "locks/npm-wrangler/4.173.1", digest = "sha256:96e81b50a82a235d45f7e18d12c2c57d8f4041951b15cfbf445e13d3b795055e" }
+version = "4.174.0"
+aube = { path = "locks/npm-wrangler/4.174.0", digest = "sha256:21cb9d48353df4b2305dad6cc80b241337cf1340e704ed0bbe70cb3dc521d1ed" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
@@ -3716,74 +3716,74 @@ signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-c
 repository_ids = { repository = "677629099" }
 
 [[tools.uv]]
-version = "0.13.15"
+version = "0.13.16"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:9c7ffc5ef480251577f6388ef1c09b5d717a61df5b23bdbd03ebf63ee9102767"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648134"
+checksum = "sha256:749fd234af76f25cbcce0d2d2e9be86e3c0d66fbfe41d8154f29f29b9face1fe"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527496"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
-checksum = "sha256:eab6756903bfbaf27015064efa62cf673666824af90cae099f5ba309005fd133"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648154"
+checksum = "sha256:c77507dc9736990c165d85d770dd71429145adbca18e26e08a0576d095521511"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527511"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:26978cb79bfc8ce241cbe9d991003bd83a261c4e585d54c8a02901ee4783f806"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527844"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-baseline"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:26978cb79bfc8ce241cbe9d991003bd83a261c4e585d54c8a02901ee4783f806"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527844"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527889"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527889"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648064"
+checksum = "sha256:6705a3fdf9d789910aeb02bcd0b5aa865c62e7a524c5ef997599f263d98ec94c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527435"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:e76e05d64074f93886ea529d35cbadea6e416761c901912ccf2e921529b51ef2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527807"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64-baseline"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:e76e05d64074f93886ea529d35cbadea6e416761c901912ccf2e921529b51ef2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527807"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:340717c4fb84fe07e4ffe8fa44c2108626992f7a0c8607dfe780ff7cb915c351"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527828"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64-baseline"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:340717c4fb84fe07e4ffe8fa44c2108626992f7a0c8607dfe780ff7cb915c351"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527828"
 provenance = "github-attestations"
 
 [[tools.watchexec]]

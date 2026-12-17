@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 7.10.2
-        version: 7.10.2(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 7.10.3
+        version: 7.10.3(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -262,8 +262,8 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@7.10.2':
-    resolution: {integrity: sha512-KjetCn12L3IVGpepwygwlx3OoZ+Z/oTNJzTmjQbYgVdyjyc5TzFAtJxjPu+NAK99VUA18uEzSjQBvUzNV3STVw==}
+  '@todoist/cli@7.10.3':
+    resolution: {integrity: sha512-5YAhalDRGio5ll17St7kF6chp84RS3HOW9MueBb/sPvT/NJG2/1OwvQUxzi5rcBmzJvZE0zIUPxW8UsBzVgwLQ==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
@@ -743,8 +743,8 @@ packages:
     resolution: {integrity: sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q==}
     engines: {node: '>=18'}
 
-  sax@1.6.1:
-    resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
+  sax@1.6.2:
+    resolution: {integrity: sha512-LsruXmwJLcJOFrllGfJTKFz77aqsretbvwhNhEW3Pk9t4M5WNiwT8wdxoHBnupsMVIw8LSGd/ZoXsWHo12YTew==}
     engines: {node: '>=11.0.0'}
 
   shebang-command@2.0.0:
@@ -1262,7 +1262,7 @@ snapshots:
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@7.10.2(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@7.10.3(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.2
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)
@@ -1750,7 +1750,7 @@ snapshots:
 
   run-applescript@7.1.0: {}
 
-  sax@1.6.1: {}
+  sax@1.6.2: {}
 
   shebang-command@2.0.0:
     dependencies:
@@ -1913,7 +1913,7 @@ snapshots:
 
   xml2js@0.5.0:
     dependencies:
-      sax: 1.6.1
+      sax: 1.6.2
       xmlbuilder: 11.0.1
 
   xmlbuilder@11.0.1: {}
