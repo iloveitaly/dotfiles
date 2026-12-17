@@ -40,10 +40,9 @@ sudo pmset -a standbydelay 86400
 # Disable the sound effects on boot
 sudo nvram SystemAudioVolume=" "
 
-# faster dialogs
-# this is done twice, and it's not a mistake! Seems to be required.
-defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
-defaults write com.apple.universalaccess reduceMotion -bool true
+# Keep Reduce Motion off — enabling it triggers `prefers-reduced-motion: reduce` in browsers and disables web animations.
+defaults write com.apple.Accessibility ReduceMotionEnabled -bool false
+defaults write com.apple.universalaccess reduceMotion -bool false
 
 # Disable transparency in the menu bar and elsewhere on Yosemite
 defaults write com.apple.universalaccess reduceTransparency -bool true
@@ -134,7 +133,7 @@ defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
 # Set Help Viewer windows to non-floating mode
 defaults write com.apple.helpviewer DevMode -bool true
 
-# Use 10.8-style multiple display support
+# Disable "Displays have separate Spaces" (single menu bar across displays; requires logout/login)
 defaults write com.apple.spaces spans-displays -bool true
 
 # Fix for the ancient UTF-8 bug in QuickLook (http://mths.be/bbo)
@@ -442,11 +441,12 @@ find "${HOME}/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -dele
 # Add a spacer to the right side of the Dock (where the Trash is)
 #defaults write com.apple.dock persistent-others -array-add '{tile-data={}; tile-type="spacer-tile";}'
 
-# Disable keyboard shortcuts for Mission Control
-# TODO need to disable mission control shortcuts
-/usr/libexec/PlistBuddy -c "Set :AppleSymbolicHotKeys:79:enabled NO" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set :AppleSymbolicHotKeys:80:enabled NO" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set :AppleSymbolicHotKeys:81:enabled NO" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+# Disable Space-switching keyboard shortcuts:
+# 79/80 = Move left a space, 81/82 = Move right a space, 118-127 = Switch to Desktop 1-10
+for hotkey_id in 79 80 81 82 118 119 120 121 122 123 124 125 126 127; do
+	defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "${hotkey_id}" '<dict><key>enabled</key><false/></dict>'
+done
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 # Hot corners
 # Top left screen corner → Mission Control
@@ -691,6 +691,9 @@ defaults write com.apple.messageshelper.MessageController SOInputLineSettings -d
 
 # Disable smart quotes as it’s annoying for messages that contain code
 defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "automaticQuoteSubstitutionEnabled" -bool false
+
+# Auto-delete Messages/Mail verification codes after AutoFill (Settings > General > AutoFill & Passwords > Delete After Use)
+defaults write com.apple.onetimepasscodes DeleteVerificationCodes -bool true
 
 ###############################################################################
 # Google Chrome & Google Chrome Canary                                        #
