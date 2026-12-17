@@ -32,6 +32,7 @@ qdns = "latest" # q is a modern dns tool
 gcloud = "latest"
 opentofu = "latest"
 "pypi:aiautocommit" = "latest"
+"pypi:google-colab-cli" = "latest"
 
 # navigation, search & shell productivity
 ripgrep = "latest"

@@ -3177,6 +3177,12 @@ backend = "pypi:aiautocommit"
 specifiers = ["latest"]
 uv = { path = "locks/pypi-aiautocommit/0.32.0", digest = "sha256:b6645920382dc93e2496522000d00987e3d2a01c8ef4f6347e357d5dd782c3be" }
 
+[[tools."pypi:google-colab-cli"]]
+version = "0.8.1"
+backend = "pypi:google-colab-cli"
+specifiers = ["latest"]
+uv = { path = "locks/pypi-google-colab-cli/0.8.1", digest = "sha256:d1b74996c34d6a62aab33aaf68e58c193fa8da95b43fa68970d3293bbd9d799b" }
+
 [[tools.python]]
 version = "3.15.2"
 backend = "core:python"
