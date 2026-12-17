@@ -25,12 +25,20 @@ upgrade:
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
     if command -v amber >/dev/null; then amber self-update && amber install --plain && amber update --plain; fi
 
-    # zinit update has job-control/pager quirks in non-interactive subshells
-    echo "Please run \`zinit update\` in an interactive shell to update zinit plugins."
+    just upgrade-zinit
 
     just sync
     mise prune -y
     git add -A -- .config/mise/mise.lock .config/mise/locks .config/nvim/lazy-lock.json
+
+# Update Zinit, all installed plugins/snippets, and prune broken completion symlinks.
+# `zinit delete --clean` stays in interactive `zinit-update` because Turbo (`wait`) plugins don't register non-interactively.
+[script('zsh')]
+upgrade-zinit:
+    z="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git/zinit.zsh"
+    [[ -f "$z" ]] || exit 0
+    source "$z"
+    zinit update --all --parallel --no-pager && zinit cclear
 
 # linux installs have a custom sync command that is run
 [macos]
