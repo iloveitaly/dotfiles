@@ -3018,12 +3018,6 @@ aube = { path = "locks/npm-hostile/1.4.0", digest = "sha256:896bb49a666a340c9961
 backend = "npm:hostile"
 specifiers = ["latest"]
 
-[[tools."npm:wrangler"]]
-version = "4.174.0"
-aube = { path = "locks/npm-wrangler/4.174.0", digest = "sha256:21cb9d48353df4b2305dad6cc80b241337cf1340e704ed0bbe70cb3dc521d1ed" }
-backend = "npm:wrangler"
-specifiers = ["latest"]
-
 [[tools."npm:yalc"]]
 version = "1.0.0-pre.53"
 aube = { path = "locks/npm-yalc/1.0.0-pre.53", digest = "sha256:7308265c19f0a9ad443befd33e71f0354bff2cad5f1a532eb32c1269a581653f" }
