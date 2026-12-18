@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "chrome-devtools-mcp": "1.16.0"
+    "@todoist/mcp": "24.2.5"
   }
 }
