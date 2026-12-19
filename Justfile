@@ -13,6 +13,7 @@ upgrade:
     gh extension upgrade --all
 
     mise self-update -y
+    mise backends switch -y
     mise upgrade -y --no-global
 
     if command -v uv >/dev/null; then uv tool upgrade --all; fi
