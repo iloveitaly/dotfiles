@@ -31,7 +31,6 @@
         "/^x.com/",
         "youtube.com",
 
-        "my.lunchmoney.app",
         "investor.vanguard.com",
         "alliantcreditunion.com",
 
@@ -72,7 +71,6 @@
         "/^x.com/",
         "feedbin.com",
         "youtube.com",
-        "my.lunchmoney.com",
         "news.ycombinator.com",
 
         "instacart.com",
@@ -131,9 +129,7 @@
     //     "youtube.com",
 
     //     "airbnb.com",
-    //     "my.lunchmoney.app",
     //     "investor.vanguard.com",
-    //     "chase.com",
 
     //     "costco.com",
     //     "walmart.com",
@@ -180,10 +176,8 @@
     //   "description": "Reading blogs, listening to podcasts, etc.",
     //   "block_hosts": [
     //     "airbnb.com",
-    //     "my.lunchmoney.app",
     //     "investor.vanguard.com",
     //     "alliantcreditunion.com",
-    //     "chase.com",
 
     //     "instacart.com",
     //     "costco.com",
@@ -211,7 +205,6 @@
     //     "twitter.com",
     //     "x.com",
     //     "feedbin.com",
-    //     "my.lunchmoney.com",
     //     "news.ycombinator.com",
 
     //     "instacart.com",
@@ -233,7 +226,6 @@
         "/^x.com/",
         "youtube.com",
 
-        "my.lunchmoney.app",
         "investor.vanguard.com",
 
         "aliexpress.us",
