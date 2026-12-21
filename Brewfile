@@ -181,6 +181,10 @@ if OS.mac?
     cask "openusage"
     cask "vibe-island"
     cask "anomalyco/tap/spaceman"
+    cask "superhuman-docs"
+    tap "chessper53/notificationnanny", "https://github.com/chessper53/NotificationNanny"
+    cask "chessper53/notificationnanny/notificationnanny"
+    cask "mcuelenaere/tap/regi"
 
     # == Experimental
     cask "tip"
