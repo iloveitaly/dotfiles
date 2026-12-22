@@ -43,6 +43,7 @@ pnpx skills add GoogleChrome/modern-web-guidance -g --agent "${SKILLS_AGENTS[@]}
 pnpx skills add https://github.com/anthropics/claude-plugins-official -g --skill skill-creator --agent "${SKILLS_AGENTS[@]}" -y
 pnpx skills add anthropics/skills -g --skill docx --agent "${SKILLS_AGENTS[@]}" -y
 pnpm dlx skills add agavra/tuicr --skill tuicr -g --agent "${SKILLS_AGENTS[@]}" -y
+pnpx skills add google-gemini/demolab -g --skill '*' --agent "${SKILLS_AGENTS[@]}" -y
 
 # gwscli only extracts files to --dir (no per-agent symlinks, errors on re-run without --overwrite).
 # Stage into a temp dir so `skills add -g` copies to ~/.agents/skills and links all SKILLS_AGENTS idempotently.
