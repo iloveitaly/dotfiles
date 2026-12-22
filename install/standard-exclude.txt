@@ -24,9 +24,7 @@ metadata.json
 /.antigravitycli
 /.claude
 AGENTS.md
-pty.plist
 wifi-auto-toggle.plist
-git-auto-update.plist
 /.cursor
 /.gemini
 /.grok

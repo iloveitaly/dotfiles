@@ -14,7 +14,8 @@ install-rex:
 list-quicklook:
     qlmanage -m plugins
 
-# Install LaunchAgent that toggles Wi-Fi off when wired Ethernet is connected
+# Install LaunchAgent that toggles Wi-Fi off when wired Ethernet is connected.
+# Kept manual because mise's [bootstrap.macos.launchd.agents] does not support WatchPaths.
 [macos]
 [group('macos')]
 install-wifi-auto-toggle:
@@ -28,10 +29,8 @@ install-wifi-auto-toggle:
 [group('macos')]
 configure-launchagents:
     just install-wifi-auto-toggle
-    just install-git-auto-update
-
-    sudo cp ./pty.plist /Library/LaunchDaemons/mikebianco.pty.plist
-    sudo launchctl bootstrap system /Library/LaunchDaemons/mikebianco.pty.plist
+    mise -C ~ bootstrap macos launchd-agents apply --yes
+    mise -C ~ bootstrap macos launchd-daemons apply --yes
 
 # Apply default macOS file/URL handlers via utiluti
 [macos]

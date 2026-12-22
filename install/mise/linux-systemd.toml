@@ -1,0 +1,18 @@
+# Linux systemd user units (installed to ~/.config/mise/conf.d/linux-systemd.toml
+# by Linux server installers and omarchy/Justfile).
+# Kept separate from install/mise/linux.toml so Omarchy gets the shared systemd
+# units without inheriting server-only tool disables (erlang/elixir/ruby).
+
+[bootstrap.linux.systemd.units.git-auto-update]
+description = "Auto-update clean opted-in Git repositories"
+after = ["network-online.target"]
+type = "oneshot"
+exec_start = "/usr/bin/env zsh %h/.config/mbianco/git-auto-update.zsh run"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.git-auto-update-timer]
+description = "Periodically auto-update clean opted-in Git repositories"
+on_boot_sec = "2m"
+on_unit_active_sec = "15m"
+unit = "git-auto-update"

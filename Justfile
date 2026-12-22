@@ -31,6 +31,7 @@ upgrade:
     just sync
     mise bootstrap packages apply --yes
     mise bootstrap packages upgrade --yes
+    mise bootstrap macos launchd-agents apply --yes
     mise prune -y
     git add -A -- .config/mise/mise.lock .config/mise/locks .config/nvim/lazy-lock.json
 
@@ -70,29 +71,25 @@ _sync: sync
 
 [macos]
 install-git-auto-update:
-    mkdir -p ~/.config/mbianco ~/Library/LaunchAgents
+    mkdir -p ~/.config/mbianco ~/.config/mise/conf.d
     install -m 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
-    sed "s|/Users/mike|$HOME|g" ./git-auto-update.plist > ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
-    launchctl bootout gui/$(id -u)/mikebianco.git-auto-update 2>/dev/null || true
-    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
+    install -m 0644 ./install/mise/macos.toml ~/.config/mise/conf.d/macos.toml
+    mise -C ~ bootstrap macos launchd-agents apply --yes
 
 [macos]
 uninstall-git-auto-update:
-    launchctl bootout gui/$(id -u)/mikebianco.git-auto-update 2>/dev/null || true
-    rm -f ~/Library/LaunchAgents/mikebianco.git-auto-update.plist
+    mise -C ~ bootstrap services remove git-auto-update
 
 [linux]
 install-git-auto-update:
     install -Dm 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
-    install -Dm 0644 ./omarchy/.config/systemd/user/git-auto-update.service ~/.config/systemd/user/git-auto-update.service
-    install -Dm 0644 ./omarchy/.config/systemd/user/git-auto-update.timer ~/.config/systemd/user/git-auto-update.timer
-    systemctl --user daemon-reload
-    systemctl --user enable --now git-auto-update.timer
+    install -Dm 0644 ./install/mise/linux-systemd.toml ~/.config/mise/conf.d/linux-systemd.toml
+    mise -C ~ bootstrap linux systemd-units apply --yes
 
 [linux]
 uninstall-git-auto-update:
-    systemctl --user disable --now git-auto-update.timer 2>/dev/null || true
-    rm -f ~/.config/systemd/user/git-auto-update.service ~/.config/systemd/user/git-auto-update.timer
+    systemctl --user disable --now dev.mise.git-auto-update-timer.timer dev.mise.git-auto-update.service 2>/dev/null || true
+    rm -f ~/.config/systemd/user/dev.mise.git-auto-update-timer.timer ~/.config/systemd/user/dev.mise.git-auto-update.service
     systemctl --user daemon-reload
 
 # Drop package-manager / toolchain caches and project build junk older than 30d.

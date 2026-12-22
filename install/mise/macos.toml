@@ -10,3 +10,20 @@ url = "https://github.com/PostHog/posthog/releases/download/desktop-v{{version}}
 sha256 = "0e484d6e8287a6d14556a5881903dbcffbac9bbb5eeb7736fa2382ea75675707"
 artifact = "PostHog.app"
 os = "macos/arm64"
+
+# LaunchAgents (~/Library/LaunchAgents/dev.mise.<name>.plist)
+# Note: wifi-auto-toggle.plist stays manual because mise's launchd schema does
+# not support WatchPaths yet.
+[bootstrap.macos.launchd.agents.git-auto-update]
+program = "/bin/zsh"
+args = ["{{ config_root }}/.config/mbianco/git-auto-update.zsh", "run"]
+run_at_load = true
+start_interval = 900
+stdout_path = "/var/tmp/git_auto_update_out.log"
+stderr_path = "/var/tmp/git_auto_update_err.log"
+
+# LaunchDaemons (/Library/LaunchDaemons/dev.mise.<name>.plist; requires sudo on change)
+[bootstrap.macos.launchd.daemons.pty]
+program = "/usr/sbin/sysctl"
+args = ["kern.tty.ptmx_max=2048"]
+run_at_load = true

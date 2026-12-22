@@ -21,6 +21,8 @@ rsync --exclude-from="install/standard-exclude.txt" \
 # rather than including them in the cross-platform dotfiles rsync above.
 install -Dm 0644 install/mise/linux.toml \
   "${HOME}/.config/mise/conf.d/linux.toml"
+install -Dm 0644 install/mise/linux-systemd.toml \
+  "${HOME}/.config/mise/conf.d/linux-systemd.toml"
 install -Dm 0644 install/mise/amazon-linux.toml \
   "${HOME}/.config/mise/conf.d/amazon-linux.toml"
 

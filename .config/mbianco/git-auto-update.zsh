@@ -269,11 +269,11 @@ check_repo_readiness() {
   fi
 
   if [[ "$OSTYPE" == darwin* ]]; then
-    if ! launchctl print "gui/$(id -u)/mikebianco.git-auto-update" >/dev/null 2>&1; then
+    if ! launchctl print "gui/$(id -u)/dev.mise.git-auto-update" >/dev/null 2>&1; then
       print -u2 -- "Warning: launchd timer is not loaded; run 'just install-git-auto-update' in your dotfiles."
     fi
   elif (( $+commands[systemctl] )); then
-    if ! systemctl --user is-active --quiet git-auto-update.timer 2>/dev/null; then
+    if ! systemctl --user is-active --quiet dev.mise.git-auto-update-timer.timer 2>/dev/null; then
       print -u2 -- "Warning: systemd timer is not active; run 'just install-git-auto-update' in your dotfiles."
     fi
   fi
@@ -347,15 +347,15 @@ cmd_run() {
 
 cmd_status() {
   if [[ "$OSTYPE" == darwin* ]]; then
-    if launchctl print "gui/$(id -u)/mikebianco.git-auto-update" >/dev/null 2>&1; then
-      print -r -- "Timer: launchd (mikebianco.git-auto-update) active"
+    if launchctl print "gui/$(id -u)/dev.mise.git-auto-update" >/dev/null 2>&1; then
+      print -r -- "Timer: launchd (dev.mise.git-auto-update) active"
     else
-      print -r -- "Timer: launchd (mikebianco.git-auto-update) not loaded — run 'just install-git-auto-update'"
+      print -r -- "Timer: launchd (dev.mise.git-auto-update) not loaded — run 'just install-git-auto-update'"
     fi
   elif (( $+commands[systemctl] )); then
     local state
-    state=$(systemctl --user is-active git-auto-update.timer 2>/dev/null || echo inactive)
-    print -r -- "Timer: systemd --user (git-auto-update.timer) $state"
+    state=$(systemctl --user is-active dev.mise.git-auto-update-timer.timer 2>/dev/null || echo inactive)
+    print -r -- "Timer: systemd --user (dev.mise.git-auto-update-timer.timer) $state"
   fi
 
   local -a repos

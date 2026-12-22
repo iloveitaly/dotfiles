@@ -19,6 +19,8 @@ rsync --exclude-from="install/standard-exclude.txt" \
 # Headless fragments are install-time only — not part of the cross-platform rsync.
 install -Dm 0644 install/mise/linux.toml \
   "${HOME}/.config/mise/conf.d/linux.toml"
+install -Dm 0644 install/mise/linux-systemd.toml \
+  "${HOME}/.config/mise/conf.d/linux-systemd.toml"
 install -Dm 0644 install/mise/server.toml \
   "${HOME}/.config/mise/conf.d/server.toml"
 
