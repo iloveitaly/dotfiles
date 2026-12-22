@@ -112,7 +112,7 @@ work_apps=()
 # close work related apps on sunday
 if [[ $(date +%u) -eq 7 ]]; then
   echo "It's sunday, closing additional apps..."
-  work_apps=(TablePlus "Visual Studio Code" Zui)
+  work_apps=(TablePlus "Visual Studio Code" Zui Slack Discord Buzz Weather)
 fi
 
 apps=(
