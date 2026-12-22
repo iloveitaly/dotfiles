@@ -216,14 +216,18 @@ local function format_ports(ports_list)
   return out
 end
 
-local function decode_file_uri(raw)
-  if raw:sub(1, 7) ~= "file://" then
-    return raw
+local function decode_pwd_uri(raw)
+  -- Kitty's OSC 7 extension sends raw paths without percent-encoding
+  if raw:sub(1, 18) == "kitty-shell-cwd://" then
+    return (raw:gsub("^kitty%-shell%-cwd://[^/]*", ""))
   end
-  local path = raw:gsub("^file://[^/]*", "")
-  return (path:gsub("%%(%x%x)", function(hex)
-    return string.char(tonumber(hex, 16))
-  end))
+  if raw:sub(1, 7) == "file://" then
+    local path = raw:gsub("^file://[^/]*", "")
+    return (path:gsub("%%(%x%x)", function(hex)
+      return string.char(tonumber(hex, 16))
+    end))
+  end
+  return raw
 end
 
 local function get_block_metadata(api, session_id, block)
@@ -260,7 +264,7 @@ local function get_block_metadata(api, session_id, block)
 
   local pwd_res = blk:pwd({})
   if pwd_res and type(pwd_res.pwd) == "string" and pwd_res.pwd ~= "" then
-    local stripped = decode_file_uri(pwd_res.pwd)
+    local stripped = decode_pwd_uri(pwd_res.pwd)
     if stripped ~= "" then
       pwd_path = stripped
     end
