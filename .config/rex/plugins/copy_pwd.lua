@@ -12,21 +12,25 @@ local function show_toast(title, msg)
   })
 end
 
-local function decode_file_uri(raw)
-  if raw:sub(1, 7) ~= "file://" then
-    return raw
+local function decode_pwd_uri(raw)
+  -- Kitty's OSC 7 extension sends raw paths without percent-encoding
+  if raw:sub(1, 18) == "kitty-shell-cwd://" then
+    return (raw:gsub("^kitty%-shell%-cwd://[^/]*", ""))
   end
-  local path = raw:gsub("^file://[^/]*", "")
-  return (path:gsub("%%(%x%x)", function(hex)
-    return string.char(tonumber(hex, 16))
-  end))
+  if raw:sub(1, 7) == "file://" then
+    local path = raw:gsub("^file://[^/]*", "")
+    return (path:gsub("%%(%x%x)", function(hex)
+      return string.char(tonumber(hex, 16))
+    end))
+  end
+  return raw
 end
 
 local function get_block_pwd(blk)
   -- 1. Check reported PWD (e.g. from OSC 7)
   local pwd_res = blk:pwd({})
   if pwd_res and pwd_res.pwd and pwd_res.pwd ~= "" then
-    local path = decode_file_uri(pwd_res.pwd)
+    local path = decode_pwd_uri(pwd_res.pwd)
     if path ~= "" then return path end
   end
 
