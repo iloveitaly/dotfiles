@@ -97,11 +97,6 @@ set-docker-config:
     }' > "$tmp"
     mv "$tmp" "$cfg"
 
-    # Stop Apple's container runtime so it doesn't run alongside OrbStack.
-    if command -v container >/dev/null; then
-        container system stop 2>/dev/null || true
-    fi
-
     if command -v orb >/dev/null; then
         # Keep container and Linux VM ports bound to loopback instead of LAN interfaces.
         orb config set docker.expose_ports_to_lan false
@@ -364,8 +359,6 @@ time-machine-excludes dry_run="0":
       "$HOME/Library/Developer"
       # Shared Application Support cache bucket
       "$HOME/Library/Application Support/Caches"
-      # Apple Container (containers CLI / VM images and runtime data)
-      "$HOME/Library/Application Support/com.apple.container"
       "$HOME/Library/Application Support/superwhisper"
       "$HOME/Library/Application Support/MacWhisper"
       "$HOME/Library/Application Support/Claude"
