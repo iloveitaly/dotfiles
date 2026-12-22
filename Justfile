@@ -69,29 +69,6 @@ watch:
 [macos]
 _sync: sync
 
-[macos]
-install-git-auto-update:
-    mkdir -p ~/.config/mbianco ~/.config/mise/conf.d
-    install -m 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
-    install -m 0644 ./install/mise/macos.toml ~/.config/mise/conf.d/macos.toml
-    mise -C ~ bootstrap macos launchd-agents apply --yes
-
-[macos]
-uninstall-git-auto-update:
-    mise -C ~ bootstrap services remove git-auto-update
-
-[linux]
-install-git-auto-update:
-    install -Dm 0755 ./.config/mbianco/git-auto-update.zsh ~/.config/mbianco/git-auto-update.zsh
-    install -Dm 0644 ./install/mise/linux-systemd.toml ~/.config/mise/conf.d/linux-systemd.toml
-    mise -C ~ bootstrap linux systemd-units apply --yes
-
-[linux]
-uninstall-git-auto-update:
-    systemctl --user disable --now dev.mise.git-auto-update-timer.timer dev.mise.git-auto-update.service 2>/dev/null || true
-    rm -f ~/.config/systemd/user/dev.mise.git-auto-update-timer.timer ~/.config/systemd/user/dev.mise.git-auto-update.service
-    systemctl --user daemon-reload
-
 # Drop package-manager / toolchain caches and project build junk older than 30d.
 # Safe regenerable state only — not Docker (see clean-docker) and not full mise installs
 # wipe (mise prune only removes unreferenced versions).
