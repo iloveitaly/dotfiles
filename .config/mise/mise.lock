@@ -504,74 +504,74 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.cargo-binstall]]
-version = "1.30.0"
+version = "1.31.0"
 backend = "aqua:cargo-bins/cargo-binstall"
 specifiers = ["latest"]
 
 [tools.cargo-binstall."platforms.linux-arm64"]
-checksum = "sha256:2cd9442a9e63aa054c2480c348b734c4199d99e36309224d88fcdf34a04a2d42"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870828876"
+checksum = "sha256:bfcb4a82e38fb8275dd314c26934e67f03bae51d4c92b1011af55676d943664b"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911788997"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-arm64-musl"]
-checksum = "sha256:a6ecf6ba095275c13bf859566a541e820c699346250c57ea8d17b222050aaef7"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870828919"
+checksum = "sha256:73c7779ddadec62e9186622613e2ac6c3afa5501b7dfbbefe06c095e053a54b9"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-unknown-linux-musl.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789099"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64"]
-checksum = "sha256:e469056e76921e9b09201e170a84970a62f2bac91cdb6e58db722f5d478cb9fe"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829442"
+checksum = "sha256:1d847cf0f8ef1a8ef8fca22efd0a0978ef1f3d5e999e24b6b0f3b8570179c76a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789821"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64-baseline"]
-checksum = "sha256:e469056e76921e9b09201e170a84970a62f2bac91cdb6e58db722f5d478cb9fe"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829442"
+checksum = "sha256:1d847cf0f8ef1a8ef8fca22efd0a0978ef1f3d5e999e24b6b0f3b8570179c76a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789821"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64-musl"]
-checksum = "sha256:228d7123924318c2c1d86dbdac773660d8234e2c3de72f3f364de470b1f79467"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829481"
+checksum = "sha256:de50c507b1af1c336d4d2f509af572a432a635d5555168d9990648a537ad4e1a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789878"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:228d7123924318c2c1d86dbdac773660d8234e2c3de72f3f364de470b1f79467"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829481"
+checksum = "sha256:de50c507b1af1c336d4d2f509af572a432a635d5555168d9990648a537ad4e1a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789878"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-arm64"]
-checksum = "sha256:8314c340c0fa8c14e86cc3f7201dbb06b6be9a6a734a40b1dbf0e2f8260594c4"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870828700"
+checksum = "sha256:9dad838c85cd01419f0d8ad91c79a420f3e3d64ddaddd9fbed4187086540e6ea"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911788717"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-x64"]
-checksum = "sha256:c3308a126b28d782b7ce40f395615d6091a56e94b982286939764bcf2737d709"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829266"
+checksum = "sha256:77012bc83ef535d485dc505f1f944aedd08773377fb1ff228c3a5658aae5154c"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789613"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-x64-baseline"]
-checksum = "sha256:c3308a126b28d782b7ce40f395615d6091a56e94b982286939764bcf2737d709"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829266"
+checksum = "sha256:77012bc83ef535d485dc505f1f944aedd08773377fb1ff228c3a5658aae5154c"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789613"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.windows-x64"]
-checksum = "sha256:3e70541bcd136ad02c9391e87d385c475ada606940e86c49761ec00c6e7cfe4b"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829315"
+checksum = "sha256:bcda6107df07f74dd6bcf9163aedff2368e68dcbbe16c19af7df4b677ec8864d"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789675"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.windows-x64-baseline"]
-checksum = "sha256:3e70541bcd136ad02c9391e87d385c475ada606940e86c49761ec00c6e7cfe4b"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829315"
+checksum = "sha256:bcda6107df07f74dd6bcf9163aedff2368e68dcbbe16c19af7df4b677ec8864d"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789675"
 provenance = "github-attestations"
 
 [[tools."cargo:fastmod"]]
@@ -1693,7 +1693,7 @@ url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8
 url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378333178"
 
 [[tools."github:harehare/mq"]]
-version = "0.11.1"
+version = "0.12.0"
 backend = "github:harehare/mq"
 specifiers = ["latest"]
 unsupported_platforms = [
@@ -1702,118 +1702,129 @@ unsupported_platforms = [
 ]
 
 [tools."github:harehare/mq"."platforms.linux-arm64"]
-checksum = "sha256:434cc906dd930260aa0d727d530d02936a9236255a08cbd30b72bee50d426d54"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752150"
+checksum = "sha256:b6a0f3f30657d673f085f579b8dc6ff71178faaa7f7de9428cb41550c31e9d34"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916170605"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.linux-arm64-musl"]
-checksum = "sha256:d055ddaa99f06c579d228cf1baf3a3a77e811266865437645b8de4777182c1b4"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-aarch64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752264"
+checksum = "sha256:fc0307f89e148704784ae20e77813114064d26d026512024cb1c0f4fac6550f4"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-aarch64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916170837"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.linux-x64"]
-checksum = "sha256:ed1519cd8ee8f95c8c99a4ca85f0341a1fde71206df3fa6e35f71d95f95190a2"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752592"
+checksum = "sha256:50b94c76fc2b69f33607c018e05f99877c3695d67064406aeab0e3633ff697ea"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171390"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.linux-x64-baseline"]
-checksum = "sha256:ed1519cd8ee8f95c8c99a4ca85f0341a1fde71206df3fa6e35f71d95f95190a2"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752592"
+checksum = "sha256:50b94c76fc2b69f33607c018e05f99877c3695d67064406aeab0e3633ff697ea"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171390"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.linux-x64-musl"]
-checksum = "sha256:0ef70405900a0fa2b08c478d261fbf9237915b065c4aa22b83097622c33c0f96"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752704"
+checksum = "sha256:391ea502cc0cb95353010910ea91b219ed5c570e803981635604c7c372ff5e05"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171634"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0ef70405900a0fa2b08c478d261fbf9237915b065c4aa22b83097622c33c0f96"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752704"
+checksum = "sha256:391ea502cc0cb95353010910ea91b219ed5c570e803981635604c7c372ff5e05"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171634"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.macos-arm64"]
-checksum = "sha256:5aa63ab581b288d697bff7509b7e9cc39109936600ca21532e7acc4b6cc34172"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836751960"
+checksum = "sha256:aa8d46c500a656dff5888305bd6608b7191fc6b4f1b1f97594c59c665937a76e"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916170235"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.windows-x64"]
-checksum = "sha256:22189e14bc075b6f00368c00226d7b7c8d6b91370265d5857f9aaf91b8dc83a2"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752461"
+checksum = "sha256:ccb6a153c5cc1fdd597f6eb47e0988dcf0de6b5446c91b37bf87930b165a1874"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171181"
 provenance = "github-attestations"
 
 [tools."github:harehare/mq"."platforms.windows-x64-baseline"]
-checksum = "sha256:22189e14bc075b6f00368c00226d7b7c8d6b91370265d5857f9aaf91b8dc83a2"
-url = "https://github.com/harehare/mq/releases/download/v0.11.1/mq-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/harehare/mq/releases/assets/836752461"
+checksum = "sha256:ccb6a153c5cc1fdd597f6eb47e0988dcf0de6b5446c91b37bf87930b165a1874"
+url = "https://github.com/harehare/mq/releases/download/v0.12.0/mq-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/harehare/mq/releases/assets/916171181"
 provenance = "github-attestations"
 
 [[tools."github:iloveitaly/richclip"]]
-version = "1.3.0"
+version = "1.4.0"
 backend = "github:iloveitaly/richclip"
 specifiers = ["latest"]
 
 [tools."github:iloveitaly/richclip"."platforms.linux-arm64"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.linux-arm64-musl"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.linux-x64"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.linux-x64-baseline"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.linux-x64-musl"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.macos-arm64"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.macos-x64"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.macos-x64-baseline"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.windows-x64"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [tools."github:iloveitaly/richclip"."platforms.windows-x64-baseline"]
-checksum = "sha256:be6b6bde3b70d38d84503c73ee5e5ad65801e48ff124e5af26d022fba709be73"
-url = "https://github.com/iloveitaly/richclip/releases/download/v1.3.0/richclip.zip"
-url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/375807887"
+checksum = "sha256:f96ce8b02d9e97862f8cb455436d0e75faed86b63231b6e0c03d4784027b0723"
+checksum_source = "mise-versions"
+url = "https://github.com/iloveitaly/richclip/releases/download/v1.4.0/richclip.zip"
+url_api = "https://api.github.com/repos/iloveitaly/richclip/releases/assets/906836795"
 
 [[tools."github:moncho/dry"]]
 version = "0.13.0"
@@ -2080,74 +2091,74 @@ url = "https://github.com/nnnkkk7/lazyactions/releases/download/v0.0.13/lazyacti
 url_api = "https://api.github.com/repos/nnnkkk7/lazyactions/releases/assets/374567697"
 
 [[tools."github:railwayapp/cli"]]
-version = "5.90.8"
+version = "5.91.2"
 backend = "github:railwayapp/cli"
 specifiers = ["latest"]
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64"]
-checksum = "sha256:c717acc9ab3f123ffff1f157c7e9c4da4c06da6305e1f1a39f1e93b3714904f5"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898891245"
+checksum = "sha256:0c075e9d3cad8215c526fb11daafbb6c8e8611773e9a94a45759301b31257d46"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903883677"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:c717acc9ab3f123ffff1f157c7e9c4da4c06da6305e1f1a39f1e93b3714904f5"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898891245"
+checksum = "sha256:0c075e9d3cad8215c526fb11daafbb6c8e8611773e9a94a45759301b31257d46"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903883677"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64"]
-checksum = "sha256:5130996a1ca6220306a2f0bfad390655314a520e245b38911b28d1c5c405f552"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898894757"
+checksum = "sha256:925961d6f8231cd9351165f8c7eb842675f971456fe4a062305555a231025e28"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903885230"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:5130996a1ca6220306a2f0bfad390655314a520e245b38911b28d1c5c405f552"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898894757"
+checksum = "sha256:925961d6f8231cd9351165f8c7eb842675f971456fe4a062305555a231025e28"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903885230"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl"]
-checksum = "sha256:ddbb3d278f029181ee7cc0a2b3050e5d9e8c5d715e545cc7f6d1b67454267171"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898892696"
+checksum = "sha256:eac856867cad046f08f02bf6e5ae009cd483fd0fd36a68033d0ec05de97403d9"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903881419"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:ddbb3d278f029181ee7cc0a2b3050e5d9e8c5d715e545cc7f6d1b67454267171"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898892696"
+checksum = "sha256:eac856867cad046f08f02bf6e5ae009cd483fd0fd36a68033d0ec05de97403d9"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903881419"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-arm64"]
-checksum = "sha256:8bdea1faa502b5f98eb234c393cdbd32ffb074f3c5d183b7388e5ba2ad710c27"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898927647"
+checksum = "sha256:c6ee6c823796161a8a8bb21fc9b576245780254dbcdfd1f8f39f1212639f6cb0"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903915582"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64"]
-checksum = "sha256:600be990437c419147a6473b1bab00e6e76a5f9687e1cceb86f67d3fcb61683a"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898912440"
+checksum = "sha256:f42fa5944c9f9298196a994ce6e611879dd619dd32a3c5c59c191db67e0eb8bf"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903888258"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:600be990437c419147a6473b1bab00e6e76a5f9687e1cceb86f67d3fcb61683a"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898912440"
+checksum = "sha256:f42fa5944c9f9298196a994ce6e611879dd619dd32a3c5c59c191db67e0eb8bf"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903888258"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64"]
-checksum = "sha256:d3e5094641daa69de445dceb453aeb43687072816c479e5423028eb5a135fca2"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898891987"
+checksum = "sha256:d5d704c6ee1ce0e231ecf939bcf169e1b2bc9851af9c807a94e7fb58387db49c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903895704"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:4dd337666c517968c0c54cf89669780f29023b0cc9a6c4ff5fb273e1c8237084"
-url = "https://github.com/railwayapp/cli/releases/download/v5.90.8/railway-v5.90.8-x86_64-pc-windows-gnu.zip"
-url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/898903605"
+checksum = "sha256:afaa474c8fc029098ff599537d7c5d4a5b9c5bd1b25183ae6ea88dc0c310061c"
+url = "https://github.com/railwayapp/cli/releases/download/v5.91.2/railway-v5.91.2-x86_64-pc-windows-gnu.zip"
+url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/903891733"
 provenance = "github-attestations"
 
 [[tools."github:railwayapp/railpack"]]
@@ -2678,64 +2689,74 @@ url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
 provenance = "github-attestations"
 
 [[tools.just]]
-version = "1.59.0"
+version = "1.60.0"
 backend = "aqua:casey/just"
 specifiers = ["latest"]
 
 [tools.just."platforms.linux-arm64"]
-checksum = "sha256:23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642950086"
+checksum = "sha256:0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892178"
 
 [tools.just."platforms.linux-arm64-musl"]
-checksum = "sha256:23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642950086"
+checksum = "sha256:0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892178"
 
 [tools.just."platforms.linux-x64"]
-checksum = "sha256:409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642949555"
+checksum = "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908891807"
 
 [tools.just."platforms.linux-x64-baseline"]
-checksum = "sha256:409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642949555"
+checksum = "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908891807"
 
 [tools.just."platforms.linux-x64-musl"]
-checksum = "sha256:409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642949555"
+checksum = "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908891807"
 
 [tools.just."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/642949555"
+checksum = "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908891807"
 
 [tools.just."platforms.macos-arm64"]
-checksum = "sha256:6574cea774ed4cae12e24b6aa11857de33e80dab4667cf628fd5840df96a2a9d"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/643129724"
+checksum = "sha256:e106705404a9d8a6309378437503bc32d5e81c60afb194996ea8079f0936debd"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892554"
 
 [tools.just."platforms.macos-x64"]
-checksum = "sha256:036ead9df9bc31dbae9934ae3b4236ed124d0bafcffd33439460ae084d5c9cb7"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/643131819"
+checksum = "sha256:b6eb1eac785f2cde6257b5414848e45402151b491ca1fa18db622c7c8554eb77"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892092"
 
 [tools.just."platforms.macos-x64-baseline"]
-checksum = "sha256:036ead9df9bc31dbae9934ae3b4236ed124d0bafcffd33439460ae084d5c9cb7"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/643131819"
+checksum = "sha256:b6eb1eac785f2cde6257b5414848e45402151b491ca1fa18db622c7c8554eb77"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892092"
 
 [tools.just."platforms.windows-x64"]
-checksum = "sha256:9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/643131303"
+checksum = "sha256:a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892111"
 
 [tools.just."platforms.windows-x64-baseline"]
-checksum = "sha256:9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0"
-url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/643131303"
+checksum = "sha256:a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0"
+checksum_source = "mise-versions"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892111"
 
 [[tools.lazydocker]]
 version = "0.25.2"
@@ -2977,8 +2998,8 @@ backend = "npm:@askjo/camofox-browser-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@bufferapp/cli"]]
-version = "3.0.0"
-aube = { path = "locks/npm-bufferapp-cli/3.0.0", digest = "sha256:bfef5b463e8ace50cf2e22c8b1f30c1b6fe6e1ae35834b2ed896922e32e8deee" }
+version = "3.1.0"
+aube = { path = "locks/npm-bufferapp-cli/3.1.0", digest = "sha256:39ae0798a3e3d9bef239b4cccdf5d309dfd8aa5a24bb90753cfddce9e6a459ad" }
 backend = "npm:@bufferapp/cli"
 specifiers = ["latest"]
 
@@ -2989,14 +3010,14 @@ backend = "npm:@jtalk22/slack-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/cli"]]
-version = "7.10.3"
-aube = { path = "locks/npm-todoist-cli/7.10.3", digest = "sha256:4f71dbd7f5b537b0709e58f935a89766c4f5bbeb80409b244cb9383b1d0b2a8d" }
+version = "8.0.2"
+aube = { path = "locks/npm-todoist-cli/8.0.2", digest = "sha256:a685affeabeb3533c4580d51ee1438da5c3aad581da380909caea0b574235938" }
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/mcp"]]
-version = "24.3.1"
-aube = { path = "locks/npm-todoist-mcp/24.3.1", digest = "sha256:946882b7bcb02341b3ad3b7b2262a31ddaeea71d0acb9f41f3a513ae17585116" }
+version = "26.1.0"
+aube = { path = "locks/npm-todoist-mcp/26.1.0", digest = "sha256:c41dece0d3b92d59de7cec3ee11c1eebee245af6ab05909664d76656896b907f" }
 backend = "npm:@todoist/mcp"
 specifiers = ["latest"]
 
@@ -3498,75 +3519,74 @@ url = "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-x86_64-pc-
 url_api = "https://api.github.com/repos/chmln/sd/releases/assets/362325573"
 
 [[tools.starship]]
-version = "1.28.0"
+version = "1.28.1"
 backend = "aqua:starship/starship"
 specifiers = ["latest"]
 
 [tools.starship."platforms.linux-arm64"]
-checksum = "sha256:d29296faadd11db877086492dca0a3e8bb042ddaf9c3501323102a35ea20a499"
+checksum = "sha256:d75976c3c9dc52da148657e7615ac04f7aa93ae0c87e5c67cd938e252812bdb4"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245104"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013650"
 
 [tools.starship."platforms.linux-arm64-musl"]
-checksum = "sha256:d29296faadd11db877086492dca0a3e8bb042ddaf9c3501323102a35ea20a499"
+checksum = "sha256:d75976c3c9dc52da148657e7615ac04f7aa93ae0c87e5c67cd938e252812bdb4"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245104"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013650"
 
 [tools.starship."platforms.linux-x64"]
-checksum = "sha256:354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
+checksum = "sha256:8bff47a7f67f38cd540eb2de91e7a9664b23653de6721484e248e86aa948a0b0"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245351"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013920"
 
 [tools.starship."platforms.linux-x64-baseline"]
-checksum = "sha256:354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
+checksum = "sha256:8bff47a7f67f38cd540eb2de91e7a9664b23653de6721484e248e86aa948a0b0"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245351"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013920"
 
 [tools.starship."platforms.linux-x64-musl"]
-checksum = "sha256:fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04"
+checksum = "sha256:e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245358"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013954"
 
 [tools.starship."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04"
+checksum = "sha256:e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245358"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013954"
 
 [tools.starship."platforms.macos-arm64"]
-checksum = "sha256:216b41285a4e07ba8029ecc3e084f7c695186c274f4ae157d8787de25d93498e"
-checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245030"
+checksum = "sha256:96fa6d873e164a4a426bdf4189858c6b8ccf7d29375ca2f5b2e6f8082509c8e5"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013563"
 
 [tools.starship."platforms.macos-x64"]
-checksum = "sha256:bd4eca9c15938f848002e8c87b33d5a6eb15d4126e20049482bbd1186623a55c"
+checksum = "sha256:d889ede64e6adfc030c3c096ba876f36ac2f9ccbf65e77a97541720ebb300f7e"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245254"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013799"
 
 [tools.starship."platforms.macos-x64-baseline"]
-checksum = "sha256:bd4eca9c15938f848002e8c87b33d5a6eb15d4126e20049482bbd1186623a55c"
+checksum = "sha256:d889ede64e6adfc030c3c096ba876f36ac2f9ccbf65e77a97541720ebb300f7e"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245254"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013799"
 
 [tools.starship."platforms.windows-x64"]
-checksum = "sha256:072c2829e53d009b32bfa11a176900c2e7ee8348245bcc5b48e4f283519be227"
+checksum = "sha256:902e7e321b0021e88a27d4faabd0d04798346a18721b857f139ef62e2d532601"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245308"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013854"
 
 [tools.starship."platforms.windows-x64-baseline"]
-checksum = "sha256:072c2829e53d009b32bfa11a176900c2e7ee8348245bcc5b48e4f283519be227"
+checksum = "sha256:902e7e321b0021e88a27d4faabd0d04798346a18721b857f139ef62e2d532601"
 checksum_source = "mise-versions"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245308"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013854"
 
 [[tools.tealdeer]]
 version = "1.9.1"
@@ -3639,73 +3659,73 @@ url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer
 url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/673323013"
 
 [[tools.usage]]
-version = "7.6.1"
+version = "7.7.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:e06bc65fb2df18fe2cca37e3d5d572eb4fc233e3f32dbcb9f58e1cdcc9193f03"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:93f0e6ada569430a11e9a5a9be812968dc3ee78f00c41a2d0e8a6ae39a2b82b7"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:e55955fb820ea2a0b4b41b0364251b1e61ef1363388da82485e77cede9c8d5b9"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:626087d6068df6d86e0d2eb5b29b733cc68d5121c307827ef1bc5dbfd02f6443"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:a2d104b85ae5cfd95b544b301ed37f6e6222fa33327447c333c23af7e3a52f5d"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-baseline"]
-checksum = "sha256:a2d104b85ae5cfd95b544b301ed37f6e6222fa33327447c333c23af7e3a52f5d"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:815761db2bfb98551f3ab9615d91524efa3f2d7b3404717a1f2d82e5f1c0c8f5"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:22c86a27800d94914d018d8262bf31ef5a03bfd8bc23a5f8307d155a1c912de1"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:815761db2bfb98551f3ab9615d91524efa3f2d7b3404717a1f2d82e5f1c0c8f5"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:22c86a27800d94914d018d8262bf31ef5a03bfd8bc23a5f8307d155a1c912de1"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:40e56f0eaccb34d369d45dd576e0c3eccfd1a1f9aae0272403610c530df879a2"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64"]
-checksum = "sha256:40e56f0eaccb34d369d45dd576e0c3eccfd1a1f9aae0272403610c530df879a2"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64-baseline"]
-checksum = "sha256:40e56f0eaccb34d369d45dd576e0c3eccfd1a1f9aae0272403610c530df879a2"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:385c960cb8bdad7d4db4716ffbefb99129e70d376fa54f3ca998794c1d455937"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:025d931cae3f68a4b21327c5c444cf607c355d74fac6d66ce66f9085dd59ceeb"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64-baseline"]
-checksum = "sha256:385c960cb8bdad7d4db4716ffbefb99129e70d376fa54f3ca998794c1d455937"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:025d931cae3f68a4b21327c5c444cf607c355d74fac6d66ce66f9085dd59ceeb"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 

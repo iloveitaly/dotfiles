@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@bufferapp/cli':
-        specifier: 3.0.0
-        version: 3.0.0
+        specifier: 3.1.0
+        version: 3.1.0
 
 packages:
 
-  '@bufferapp/cli@3.0.0':
-    resolution: {integrity: sha512-T/6bMYhkIQVthJpTAQxSUQBwZFS5QpMQrvymZla1YLW4pglv0flcVwBTmfHhEseEl8p8cAOpi30axjz+9Wngzg==}
+  '@bufferapp/cli@3.1.0':
+    resolution: {integrity: sha512-oPd5ARycv0p3CQ8PDvKC/uCpqqxUbrWiZo7J/5eqyUb/nlm7URbNC9RNV5nTBs6NhsbXsprUxJLL5GiN7Fi92A==}
     hasBin: true
 
   '@inquirer/ansi@2.1.2':
@@ -107,8 +107,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/prompts@8.5.2':
-    resolution: {integrity: sha512-IYR/3C/paEVVQYQvdDlFZVjRCJVYHHON0XXMH91KO9GSxs0TdKYWlUdvfQl2EfAHDxUaN3IBffkE/BDTh5nJ6g==}
+  '@inquirer/prompts@8.8.2':
+    resolution: {integrity: sha512-ijlUuQW495uTQwxeRWRFMe9IcjMxenxzcWPx5xE8Q7r8sSNPyU3YZlajaohnAQLzQ4LibCFvYlS3UmnDIuhqew==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -192,8 +192,8 @@ packages:
     resolution: {integrity: sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==}
     engines: {node: '>=8'}
 
-  js-base64@3.9.10:
-    resolution: {integrity: sha512-XDQbwx7/EfGJwLTer+lFIA0OD38pZ/VtRcII4KgeflAP4IwQyB7raVMF6I0f3ai+w28D9do97ggR6ARG0627Mw==}
+  js-base64@3.9.11:
+    resolution: {integrity: sha512-5reCJYPiIOJl+K3uUO/++s/Rylw+aoMSHur11GZ2vN85gJ0/gYyNxUU6Zi6oKABmrmvJTwpme3Z8pCGLcOVu9A==}
 
   lodash._baseiteratee@4.7.0:
     resolution: {integrity: sha512-nqB9M+wITz0BX/Q2xg6fQ8mLkyfF7MU7eE+MNBNjTHFKeKaZAPEzEg+E8LWxKWf1DQVflNEn9N49yAuqKh2mWQ==}
@@ -255,9 +255,9 @@ packages:
 
 snapshots:
 
-  '@bufferapp/cli@3.0.0':
+  '@bufferapp/cli@3.1.0':
     dependencies:
-      '@inquirer/prompts': 8.5.2
+      '@inquirer/prompts': 8.8.2
       commander: 9.5.0
       tus-js-client: 4.3.1
     transitivePeerDependencies:
@@ -322,7 +322,7 @@ snapshots:
       '@inquirer/core': 12.1.2
       '@inquirer/type': 4.3.2
 
-  '@inquirer/prompts@8.5.2':
+  '@inquirer/prompts@8.8.2':
     dependencies:
       '@inquirer/checkbox': 5.3.2
       '@inquirer/confirm': 6.4.2
@@ -388,7 +388,7 @@ snapshots:
 
   is-stream@2.0.1: {}
 
-  js-base64@3.9.10: {}
+  js-base64@3.9.11: {}
 
   lodash._baseiteratee@4.7.0:
     dependencies:
@@ -441,7 +441,7 @@ snapshots:
       buffer-from: 1.1.2
       combine-errors: 3.0.4
       is-stream: 2.0.1
-      js-base64: 3.9.10
+      js-base64: 3.9.11
       lodash.throttle: 4.1.1
       proper-lockfile: 4.1.2
       url-parse: 1.5.10
