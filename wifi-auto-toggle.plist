@@ -10,8 +10,6 @@
     </array>
     <key>RunAtLoad</key>
     <true/>
-    <key>StartInterval</key>
-    <integer>10</integer>
     <key>ThrottleInterval</key>
     <integer>2</integer>
     <key>WatchPaths</key>
