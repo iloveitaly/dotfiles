@@ -29,6 +29,8 @@ upgrade:
     just upgrade-zinit
 
     just sync
+    mise bootstrap packages apply --yes
+    mise bootstrap packages upgrade --yes
     mise prune -y
     git add -A -- .config/mise/mise.lock .config/mise/locks .config/nvim/lazy-lock.json
 
@@ -54,6 +56,10 @@ sync:
     # Share ~/.config/pnpm with non-XDG macOS processes (GUI apps, MCP servers, launchd)
     # Note: pnpm mutates ~/.config/pnpm/config.yaml on `pnpm approve-builds -g`; sync overwrites it.
     [[ -L ~/Library/Preferences/pnpm ]] || { rm -rf ~/Library/Preferences/pnpm && ln -s ~/.config/pnpm ~/Library/Preferences/pnpm; }
+
+    # macOS-only mise fragment (Linux/server installers drop their own fragments into conf.d/)
+    mkdir -p ~/.config/mise/conf.d
+    install -m 0644 install/mise/macos.toml ~/.config/mise/conf.d/macos.toml
 
 [macos]
 watch:

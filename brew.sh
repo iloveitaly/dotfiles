@@ -32,6 +32,7 @@ sudo dscl . -create $HOME UserShell /opt/homebrew/bin/zsh
 curl https://mise.run | sh
 eval "$(mise activate zsh)"
 mise install -y
+mise bootstrap packages apply --yes
 
 # TODO is this the best place? Maybe in zsh plugins or something?
 ya pkg add yazi-rs/plugins:git

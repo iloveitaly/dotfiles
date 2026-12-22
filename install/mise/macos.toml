@@ -1,0 +1,12 @@
+# macOS-only mise configuration (installed to ~/.config/mise/conf.d/macos.toml
+# by `just sync` and `bootstrap.sh`, mirroring install/mise/{linux,server,amazon-linux}.toml).
+# Kept outside .config/mise/ so Linux hosts never load macOS bootstrap declarations.
+
+# PostHog Desktop has no Homebrew cask and sunsets 2026-12-31; installed directly
+# from GitHub Releases into /Applications via mise's macos-app bootstrap manager.
+[bootstrap.packages."macos-app:posthog-desktop"]
+version = "0.61.1180"
+url = "https://github.com/PostHog/posthog/releases/download/desktop-v{{version}}/PostHog-Desktop-{{version}}-arm64-mac.dmg"
+sha256 = "0e484d6e8287a6d14556a5881903dbcffbac9bbb5eeb7736fa2382ea75675707"
+artifact = "PostHog.app"
+os = "macos/arm64"

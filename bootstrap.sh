@@ -11,6 +11,8 @@ if [[ $(uname) == "Linux" ]]; then
 fi
 
 # if not, then we are on macos
+mkdir -p "${HOME}/.config/mise/conf.d"
+install -m 0644 install/mise/macos.toml "${HOME}/.config/mise/conf.d/macos.toml"
 ./brew.sh
 
 # https://apple.stackexchange.com/questions/92710/why-is-safari-ignoring-my-etc-hosts-file
