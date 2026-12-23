@@ -76,7 +76,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 # =============
 
 setopt interactive_comments
-setopt prompt_subst
+# NOTE: prompt_subst is intentionally left off (see Starship workaround in ~/.zsh_plugins).
 setopt extended_glob            # Allow extended matchers like ^file, etc
 setopt long_list_jobs
 setopt auto_cd

@@ -162,13 +162,25 @@ zinit wait'10' lucid for \
     multisrc"${HOME}/.config/mbianco/zsh_plugins/10/*.zsh" \
     zdharma-continuum/null
 
-# Prompt : https://github.com/starship/starship (installed via mise)
-# Rewrite Starship's resolved versioned path back to mise's `latest` symlink so
-# already-open shells survive `mise upgrade` / `mise prune`.
+# Prompt: Starship (installed via mise). Rewrite versioned path to `latest` so open shells survive `mise prune`.
+# Pre-expand `$PROMPT` in `precmd` with `unsetopt promptsubst` to avoid a Zsh SIGWINCH + `emulate -LR zsh`
+# race (Zinit Turbo / fast-syntax-highlighting) that renders literal `$(starship ...)` on resize.
+# TODO: restore `setopt prompt_subst` in ~/.zshrc if Zsh stops running `reexpandprompt` under local `emulate -LR`.
 () {
   local bin="$XDG_DATA_HOME/mise/installs/starship/latest/starship"
   local init="$("$bin" init zsh --print-full-init)"
   eval "${init//"${bin:A}"/$bin}"
+
+  _starship_prompt_cmd="$PROMPT"
+  _starship_prompt2="$PROMPT2"
+  _starship_eval_prompt() {
+    PROMPT=${(e)_starship_prompt_cmd}
+    # Reset PROMPT2 alongside PROMPT so ghostty-integration doesn't stack OSC 133 marks on empty Enter.
+    PROMPT2="$_starship_prompt2"
+  }
+  add-zsh-hook precmd _starship_eval_prompt
+  RPROMPT=""
+  unsetopt promptsubst
 }
 
 # OSC 133 (semantic prompts for Rex cmd+up/cmd+down) + OSC 7 (cwd).
