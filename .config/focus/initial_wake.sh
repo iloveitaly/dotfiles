@@ -75,6 +75,18 @@ if (( ! user_phase_only )); then
 
     # Reset CoreAudio daemon (runs as _coreaudiod, requires root) so accumulated client listeners clear cleanly.
     killall coreaudiod || true
+    # Restart CoreAudio consumers that run as root so they don't keep stale HAL handles and spam logs.
+    killall mediaremoted audioaccessoryd || true
+
+    # Reset fseventsd if its in-memory event queue/heap has ballooned (>512 MB) and Time Machine is idle.
+    fsevents_pid=$(pgrep -x fseventsd 2>/dev/null | head -n 1 || true)
+    if [[ -n "$fsevents_pid" ]]; then
+      fsevents_rss_kb=$(ps -o rss= -p "$fsevents_pid" 2>/dev/null | tr -d ' ' || true)
+      if [[ "$fsevents_rss_kb" =~ ^[0-9]+$ ]] && (( fsevents_rss_kb > 524288 )) && tmutil status 2>/dev/null | grep -q 'Running = 0'; then
+        echo "fseventsd RSS is ${fsevents_rss_kb}KB; restarting..."
+        killall fseventsd || true
+      fi
+    fi
   fi
 fi
 
@@ -281,6 +293,15 @@ killall avconferenced || true
 # ControlCenter owns native macOS volume hotkeys and can keep a stale CoreAudio default-output
 # handle after Phase 1's `killall coreaudiod` (showing a disabled volume banner); launchd respawns it.
 killall ControlCenter || true
+
+# Restart Spotlight knowledge updater if its DAS scheduler is wedged in a fault loop.
+sk_faults=$(/usr/bin/log show --last 2m \
+  --predicate 'process == "spotlightknowledged.updater" AND messageType == 17 AND eventMessage CONTAINS "Task is running"' \
+  --style compact 2>/dev/null | grep -Ec '^[0-9]{4}-' || true)
+if [[ "$sk_faults" =~ ^[0-9]+$ ]] && (( sk_faults > 20 )); then
+  echo "spotlightknowledged.updater wedged (${sk_faults} DAS faults in 2m); restarting..."
+  killall spotlightknowledged spotlightknowledged.updater || true
+fi
 
 # it seems to get junked up after a while and slow down
 # a daily restart keeps it operating quickly
