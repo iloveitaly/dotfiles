@@ -3010,8 +3010,8 @@ backend = "npm:@jtalk22/slack-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/cli"]]
-version = "8.0.2"
-aube = { path = "locks/npm-todoist-cli/8.0.2", digest = "sha256:a685affeabeb3533c4580d51ee1438da5c3aad581da380909caea0b574235938" }
+version = "8.0.3"
+aube = { path = "locks/npm-todoist-cli/8.0.3", digest = "sha256:b81a84ae6bc52f56a4e5459bd9e9a5346f4f2df6ed95a29baa1c70ed2e11b4c7" }
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
@@ -3022,8 +3022,8 @@ backend = "npm:@todoist/mcp"
 specifiers = ["latest"]
 
 [[tools."npm:cf"]]
-version = "1.2.0"
-aube = { path = "locks/npm-cf/1.2.0", digest = "sha256:9cf8eaf7ed0007d7212f88410d4af6edd82adcd82bfc2f8b7dbee3761039a2a5" }
+version = "1.3.0"
+aube = { path = "locks/npm-cf/1.3.0", digest = "sha256:255aac0f105695b51ec37313b58ed249816316190717d22941c6d26d0dbda5f7" }
 backend = "npm:cf"
 specifiers = ["latest"]
 
