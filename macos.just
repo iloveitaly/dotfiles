@@ -152,6 +152,12 @@ spotlight-excludes dry_run="0" undo="0" list="0":
       # Code repositories (searched via rg/fd/IDE rather than Spotlight; avoids node_modules/.venv/target)
       "$HOME/Projects"
 
+      # AI assistant workspaces (git repos, .venv, node_modules, logs, and data caches)
+      "$HOME/Assistants"
+
+      # SuperWhisper dictation recordings, local ML models, and JSON metadata (searched in-app)
+      "$HOME/Documents/superwhisper"
+
       # Electron/AI/IDE app data, logs, and local history (modern macOS Contacts/Mail/Notes use CoreSpotlight)
       "$HOME/Library/Application Support"
     )
