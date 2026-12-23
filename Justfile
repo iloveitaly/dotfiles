@@ -26,7 +26,9 @@ upgrade:
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
     # Wait synchronously for async nvim-treesitter (main) parser builds using the updated plugin commit
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless -c 'lua require("nvim-treesitter").update():wait(300000)' +qa
-    if command -v amber >/dev/null; then amber self-update && amber install --plain && amber update --plain; fi
+    # TODO: remove fallback once rawnly/amber supports GITHUB_TOKEN/GH_TOKEN in `amber self-update`
+    # (currently sends an unauthenticated api.github.com request and hits the 60 req/hr IP limit with 403)
+    if command -v amber >/dev/null; then (amber self-update || echo "Warning: amber self-update failed (likely GitHub API rate limit)") && amber install --plain && amber update --plain; fi
 
     just upgrade-zinit
 
