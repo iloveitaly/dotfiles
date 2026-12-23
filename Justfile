@@ -24,6 +24,8 @@ upgrade:
     pnpm update -g --latest -y
     pnpx skills update -g -y
     XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless "+Lazy! update" +qa
+    # Wait synchronously for async nvim-treesitter (main) parser builds using the updated plugin commit
+    XDG_CONFIG_HOME="{{ justfile_directory() }}/.config" nvim --headless -c 'lua require("nvim-treesitter").update():wait(300000)' +qa
     if command -v amber >/dev/null; then amber self-update && amber install --plain && amber update --plain; fi
 
     just upgrade-zinit
