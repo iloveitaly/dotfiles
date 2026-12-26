@@ -22,6 +22,14 @@ start_interval = 900
 stdout_path = "/var/tmp/git_auto_update_out.log"
 stderr_path = "/var/tmp/git_auto_update_err.log"
 
+[bootstrap.macos.launchd.agents.ssh-add]
+program = "/bin/zsh"
+args = [
+  "-c",
+  "/usr/bin/ssh-add --apple-load-keychain; for pub in ~/.ssh/*.pub(N); do key=${pub%.pub}; [[ -f $key ]] && /usr/bin/ssh-add $key </dev/null 2>/dev/null; done; true",
+]
+run_at_load = true
+
 # LaunchDaemons (/Library/LaunchDaemons/dev.mise.<name>.plist; requires sudo on change)
 [bootstrap.macos.launchd.daemons.pty]
 program = "/usr/sbin/sysctl"
