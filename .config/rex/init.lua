@@ -33,6 +33,7 @@ if has_amber then
         "iloveitaly/rex-antigravity-resume",
         path = data_dir .. "/rex/plugins/iloveitaly/rex-antigravity-resume",
       },
+      { "iloveitaly/rex-activitywatch" },
       {
         "xeind/rex-fingers",
         build = "zsh -l -c 'go build -o bin/rex-fingers .'",

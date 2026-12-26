@@ -10,6 +10,7 @@ Rex is the Superlogical terminal multiplexer. This directory holds its Lua confi
   - `iloveitaly/rex-extrakto`
   - `iloveitaly/rex-process-tree`
   - `iloveitaly/rex-antigravity-resume` (local Amber plugin at `~/.local/share/rex/plugins/iloveitaly/rex-antigravity-resume`; registers `resume.trust.agy` and manages the OSC 7577 hook in `~/.gemini/config/hooks.json`)
+  - `iloveitaly/rex-activitywatch` (registers `activitywatch_*` actions and ships the event-driven `scripts/watcher.lua` daemon managed via `install/mise/macos.toml`)
   - `xeind/rex-fingers` (compiled on install/update via `zsh -l -c 'go build -o bin/rex-fingers .'`)
   - `DeepanshuMishraa/leaf` (installs the matching prebuilt `leaf` binary to `~/.local/bin` via `site/public/install.sh`)
   - `arrokh/rex-annotation` (local Amber plugin at `~/.local/share/rex/plugins/arrokh/rex-annotation`, adapted with `lua/rex-annotation/init.lua` and Antigravity `agy` harness support, bound to `ctrl+h>r`)

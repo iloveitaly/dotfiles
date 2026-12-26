@@ -30,6 +30,21 @@ args = [
 ]
 run_at_load = true
 
+[bootstrap.macos.launchd.agents.rex-activitywatch]
+program = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+args = [
+  "do",
+  "--all",
+  "--autostart=false",
+  "{{ config_root }}/.local/share/rex/plugins/iloveitaly/rex-activitywatch/scripts/watcher.lua",
+]
+run_at_load = true
+keep_alive = true
+throttle_interval = 30
+process_type = "Background"
+stdout_path = "/var/tmp/rex_activitywatch_out.log"
+stderr_path = "/var/tmp/rex_activitywatch_err.log"
+
 # LaunchDaemons (/Library/LaunchDaemons/dev.mise.<name>.plist; requires sudo on change)
 [bootstrap.macos.launchd.daemons.pty]
 program = "/usr/sbin/sysctl"
