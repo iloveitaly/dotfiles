@@ -9,6 +9,9 @@
 [gpg]
   format = ssh
 
+# Intentionally disabled on macOS: op-ssh-sign prompts for 1Password auth on every commit.
+# Instead, git delegates SSH signing to ssh-keygen via SSH_AUTH_SOCK (macOS ssh-agent),
+# which signs silently once the key is loaded (e.g. `/usr/bin/ssh-add --apple-load-keychain` after reboot).
 # [gpg "ssh"]
 #   # macOS 1Password. On Linux, set this in ~/.gitconfig-local (included last).
 #   program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
