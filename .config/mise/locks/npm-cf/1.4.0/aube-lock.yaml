@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       cf:
-        specifier: 1.3.0
-        version: 1.3.0(@types/node@26.6.12)
+        specifier: 1.4.0
+        version: 1.4.0(@types/node@26.6.12)
 
 packages:
 
@@ -257,8 +257,8 @@ packages:
   '@types/ws@8.5.10':
     resolution: {integrity: sha512-vmQSUcfalpIq0R9q7uTo2lXs6eGIpt9wtnLdMv9LVpIjCA/+ufZRozlVoVelIYixx1ugCBKDhn89vnsEGOCx9A==}
 
-  cf@1.3.0:
-    resolution: {integrity: sha512-rY1iTrwsIwTEo2nH1JnOWjlU9+qp1Q/i+7RnfCComYIrRAhuDn4Dbjk8unkejfWyfzfZkVRiy9mWmJyTGhTbfg==}
+  cf@1.4.0:
+    resolution: {integrity: sha512-GTnhtXyZ8DxHu0Gm7Y1sR+Aqu40M8v1ywq1S6VYVAwMq4lx2+Sjqa7r/y89W63IOspZ25RwDqnE0j2/rv0Shxg==}
     engines: {node: '>=22.19.0'}
     hasBin: true
 
@@ -525,7 +525,7 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  cf@1.3.0(@types/node@26.6.12):
+  cf@1.4.0(@types/node@26.6.12):
     dependencies:
       '@cloudflare/build-output-utils': 1.0.5
       '@cloudflare/config': 1.3.1

@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@todoist/mcp':
-        specifier: 26.1.0
-        version: 26.1.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)
+        specifier: 26.4.0
+        version: 26.4.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)
 
 packages:
 
   '@doist/sdk-kmp@0.6.0':
     resolution: {integrity: sha512-YgnsXxgrdaIvNC8iL9yDB3Vv/zNYTfVE8jB+PB1KXUunEeJHQORhE6IJfLj7X2RRuR83U47a8trVAc4IU7PoBw==}
 
-  '@hono/node-server@2.1.13':
-    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
-    engines: {node: '>=20'}
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
@@ -73,16 +73,16 @@ packages:
       '@modelcontextprotocol/server': ^2.2.0
       zod: ^4.3.0
 
-  '@todoist/mcp@26.1.0':
-    resolution: {integrity: sha512-d6DjI/pnyXJcAVuAm16APPRuVC9jV2kYISPHJrOhRcM1XvM3GZHpRRfyXVAOeTCVnN77Fs4YnImp3pvWUhVY9A==}
+  '@todoist/mcp@26.4.0':
+    resolution: {integrity: sha512-30bNy+XpvlP1kLntK/of0SDmxdWapBwcD+6waPGJWu2+6sz6TyhwfCWhNPP8Ij481kpo2zaDAPag3sHuNwxxLA==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
     peerDependencies:
       '@modelcontextprotocol/node': ^2.1.0
       '@modelcontextprotocol/server': ^2.4.0
 
-  '@todoist/sdk@25.2.0':
-    resolution: {integrity: sha512-rEJ84MKrrIZkit8MFJBweLNwPPut4Z6/SuXCQ79dsU57EnEQtTed02WIkEzYeSitkhyrjb5z7TlDKOCGfH+oqw==}
+  '@todoist/sdk@25.3.0':
+    resolution: {integrity: sha512-D4N/5iJpd998DRP5VKF5v/k8Z10Ohfs0K3wl/f1TItWjSAL46m6rTnJTI3YuunakceHqOGukG+2EyNjsJAj6Og==}
     engines: {node: '>=24', npm: '>=11'}
     peerDependencies:
       type-fest: ^4.12.0 || ^5.5.0
@@ -241,8 +241,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.27:
-    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
+  hono@4.13.28:
+    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
 
   http-errors@2.0.1:
@@ -438,9 +438,9 @@ snapshots:
 
   '@doist/sdk-kmp@0.6.0': {}
 
-  '@hono/node-server@2.1.13(hono@4.13.27)':
+  '@hono/node-server@2.2.0(hono@4.13.28)':
     dependencies:
-      hono: 4.13.27
+      hono: 4.13.28
 
   '@modelcontextprotocol/client@2.6.0':
     dependencies:
@@ -468,9 +468,9 @@ snapshots:
 
   '@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0)':
     dependencies:
-      '@hono/node-server': 2.1.13(hono@4.13.27)
+      '@hono/node-server': 2.2.0(hono@4.13.28)
       '@modelcontextprotocol/server': 2.6.0
-      hono: 4.13.27
+      hono: 4.13.28
 
   '@modelcontextprotocol/server@2.6.0':
     dependencies:
@@ -487,13 +487,13 @@ snapshots:
       '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
 
-  '@todoist/mcp@26.1.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)':
+  '@todoist/mcp@26.4.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)':
     dependencies:
       '@modelcontextprotocol/ext-apps': 2.0.4(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(zod@4.6.7)
       '@modelcontextprotocol/node': 2.1.3(@modelcontextprotocol/server@2.6.0)
       '@modelcontextprotocol/server': 2.6.0
       '@todoist/mcp-core': 2.3.0(@modelcontextprotocol/server@2.6.0)(zod@4.6.7)
-      '@todoist/sdk': 25.2.0(type-fest@5.10.0)
+      '@todoist/sdk': 25.3.0(type-fest@5.10.0)
       date-fns: 4.4.0
       dompurify: 3.5.0
       dotenv: 17.4.2
@@ -508,7 +508,7 @@ snapshots:
       - supports-color
       - type-fest
 
-  '@todoist/sdk@25.2.0(type-fest@5.10.0)':
+  '@todoist/sdk@25.3.0(type-fest@5.10.0)':
     dependencies:
       '@doist/sdk-kmp': 0.6.0
       camelcase: 6.3.0
@@ -692,7 +692,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.27: {}
+  hono@4.13.28: {}
 
   http-errors@2.0.1:
     dependencies:
