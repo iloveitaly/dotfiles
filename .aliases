@@ -23,6 +23,9 @@ alias fixcamera="sudo killall VDCAssistant; sudo killall AppleCameraAssistant"
 # list all paths in $PATH
 alias list-paths='echo "$PATH" | tr ":" "\n" | fzf'
 
+# show $PATH from a cold-start non-interactive login agent shell
+alias agent-path='env -i HOME="$HOME" USER="$USER" TERM=dumb zsh -lc "print -rl -- \$path"'
+
 # pbcopy does not allow you to mutate public.html
 alias pbcopy-html="pbpaste | hexdump -ve '1/1 \"%.2x\"' | xargs printf 'set the clipboard to {«class HTML»:«data HTML%s»}' | osascript -"
 alias pbpaste-html="pbpaste -Prefer public.html"
