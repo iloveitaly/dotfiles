@@ -2547,74 +2547,74 @@ backend = "go:github.com/karol-broda/snitch"
 specifiers = ["latest"]
 
 [[tools.hunk]]
-version = "0.26.0"
+version = "0.27.0"
 backend = "aqua:modem-dev/hunk"
 specifiers = ["latest"]
 
 [tools.hunk."platforms.linux-arm64"]
-checksum = "sha256:6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468647"
+checksum = "sha256:b5fa56c17575f27c429442c97fd37f6a440c5481b4d9285db859c2a4cbb76a9d"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809859"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-arm64-musl"]
-checksum = "sha256:6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468647"
+checksum = "sha256:b5fa56c17575f27c429442c97fd37f6a440c5481b4d9285db859c2a4cbb76a9d"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809859"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64"]
-checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+checksum = "sha256:23fec72a3260af0c018ae31cccdb42cfb2908fd1f8ab20b3c036954baabc6aac"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809847"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-baseline"]
-checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+checksum = "sha256:23fec72a3260af0c018ae31cccdb42cfb2908fd1f8ab20b3c036954baabc6aac"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809847"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-musl"]
-checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+checksum = "sha256:23fec72a3260af0c018ae31cccdb42cfb2908fd1f8ab20b3c036954baabc6aac"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809847"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468645"
+checksum = "sha256:23fec72a3260af0c018ae31cccdb42cfb2908fd1f8ab20b3c036954baabc6aac"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809847"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-arm64"]
-checksum = "sha256:a54444e4dafadbe63ef2221a4d91acadd9ff9ff67171bec88a6bd2f67b8d5543"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468653"
+checksum = "sha256:1068e6d2594cccd70eb91f6d903e108c13120bb855d29e4c1188a0365de32067"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809842"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-x64"]
-checksum = "sha256:095b5ff96e81ec20bc3dd8238b4b80e0fb39a4d7ce79c729c4b4cb27dd070ecd"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468660"
+checksum = "sha256:7d6bff0eaf990910638bdaed438acbe8f8ba1e8fd313444b3d9edb600adf3f35"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809837"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.macos-x64-baseline"]
-checksum = "sha256:095b5ff96e81ec20bc3dd8238b4b80e0fb39a4d7ce79c729c4b4cb27dd070ecd"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468660"
+checksum = "sha256:7d6bff0eaf990910638bdaed438acbe8f8ba1e8fd313444b3d9edb600adf3f35"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809837"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.windows-x64"]
-checksum = "sha256:9d44c96f2ef54244606f5e1a1632b7e0606c8fb2373331f27f4bd5a74721a6ff"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468700"
+checksum = "sha256:126e84ae29253a40894216a62d147ef5ed681bf82248df00664112bca0e70c0d"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809877"
 provenance = "github-attestations"
 
 [tools.hunk."platforms.windows-x64-baseline"]
-checksum = "sha256:9d44c96f2ef54244606f5e1a1632b7e0606c8fb2373331f27f4bd5a74721a6ff"
-url = "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/880468700"
+checksum = "sha256:126e84ae29253a40894216a62d147ef5ed681bf82248df00664112bca0e70c0d"
+url = "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/modem-dev/hunk/releases/assets/961809877"
 provenance = "github-attestations"
 
 [[tools.jq]]
@@ -3010,14 +3010,14 @@ backend = "npm:@jtalk22/slack-mcp"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/cli"]]
-version = "8.1.1"
-aube = { path = "locks/npm-todoist-cli/8.1.1", digest = "sha256:f09bb8220fccc23badef2bff86dc18d6d9293341e6584858bb3572f87d91b78a" }
+version = "8.1.2"
+aube = { path = "locks/npm-todoist-cli/8.1.2", digest = "sha256:e9a21270e0f7b7ebc4834671ca850fbdc15fc082d0d0c757ec0fb103e93ac3c1" }
 backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@todoist/mcp"]]
-version = "26.4.0"
-aube = { path = "locks/npm-todoist-mcp/26.4.0", digest = "sha256:7c2edc2aacea5aa8c5833e262a5bec740b90693007df0f76b684f5993c0f764a" }
+version = "26.4.3"
+aube = { path = "locks/npm-todoist-mcp/26.4.3", digest = "sha256:ac044c2a7e7aca56ba7903010fb5e567ce5a0a2c9555c01ccbeb58dbf563ffbf" }
 backend = "npm:@todoist/mcp"
 specifiers = ["latest"]
 
@@ -3046,74 +3046,74 @@ backend = "npm:yalc"
 specifiers = ["latest"]
 
 [[tools.opentofu]]
-version = "1.13.13"
+version = "1.13.14"
 backend = "aqua:opentofu/opentofu"
 specifiers = ["latest"]
 
 [tools.opentofu."platforms.linux-arm64"]
-checksum = "sha256:379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e"
+checksum = "sha256:e266cf6a58b8e03c4ea49c1a8e56b764864f95ce2235cfbd56bf67478bf112fa"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922255874"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/960001763"
 
 [tools.opentofu."platforms.linux-arm64-musl"]
-checksum = "sha256:379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e"
+checksum = "sha256:e266cf6a58b8e03c4ea49c1a8e56b764864f95ce2235cfbd56bf67478bf112fa"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922255874"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/960001763"
 
 [tools.opentofu."platforms.linux-x64"]
-checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
+checksum = "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959999243"
 
 [tools.opentofu."platforms.linux-x64-baseline"]
-checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
+checksum = "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959999243"
 
 [tools.opentofu."platforms.linux-x64-musl"]
-checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
+checksum = "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959999243"
 
 [tools.opentofu."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
+checksum = "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959999243"
 
 [tools.opentofu."platforms.macos-arm64"]
-checksum = "sha256:adc367bc4250e6654d937750c45c9d07eab312ada42dabbb9c5d52faaa0e1268"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922252302"
+checksum = "sha256:69c4cf501e9baf654238978d96f5fef4d08c9be5e012d22a7c259f3928114047"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959996704"
 
 [tools.opentofu."platforms.macos-x64"]
-checksum = "sha256:a6af28fad7da89039391e2b5f9b1fc98ea022c974f839f00b12caee41a102530"
+checksum = "sha256:67c6dd9c31f2856225837f2d2bfebf282fb9d58c89a03afcc5fc3f834b11ac5b"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922252301"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959996707"
 
 [tools.opentofu."platforms.macos-x64-baseline"]
-checksum = "sha256:a6af28fad7da89039391e2b5f9b1fc98ea022c974f839f00b12caee41a102530"
+checksum = "sha256:67c6dd9c31f2856225837f2d2bfebf282fb9d58c89a03afcc5fc3f834b11ac5b"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922252301"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/959996707"
 
 [tools.opentofu."platforms.windows-x64"]
-checksum = "sha256:673b2b4ceb26ed53a72ff12f66deba083d0f67f6acedd37974111a44372173c4"
+checksum = "sha256:98e4ff0ed37afb19ba006a3910276437dd541878845ed75710ac7dd3f27e117e"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922257110"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_windows_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/960005838"
 
 [tools.opentofu."platforms.windows-x64-baseline"]
-checksum = "sha256:673b2b4ceb26ed53a72ff12f66deba083d0f67f6acedd37974111a44372173c4"
+checksum = "sha256:98e4ff0ed37afb19ba006a3910276437dd541878845ed75710ac7dd3f27e117e"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922257110"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_windows_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/960005838"
 
 [[tools.pnpm]]
 version = "12.31.0"
@@ -3187,10 +3187,10 @@ url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/937693541"
 provenance = "github-attestations"
 
 [[tools."pypi:aiautocommit"]]
-version = "0.32.0"
+version = "0.33.0"
 backend = "pypi:aiautocommit"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-aiautocommit/0.32.0", digest = "sha256:b6645920382dc93e2496522000d00987e3d2a01c8ef4f6347e357d5dd782c3be" }
+uv = { path = "locks/pypi-aiautocommit/0.33.0", digest = "sha256:0f27b53ec2773f39eade827f5a19019938ec3d18af6ad9581750a67c59835ef4" }
 
 [[tools."pypi:google-colab-cli"]]
 version = "0.8.1"
@@ -3659,73 +3659,73 @@ url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer
 url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/673323013"
 
 [[tools.usage]]
-version = "7.7.0"
+version = "7.8.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:93f0e6ada569430a11e9a5a9be812968dc3ee78f00c41a2d0e8a6ae39a2b82b7"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:859abde809565d648568b1f5157886e7c79e41e547fb428771bfdb0548ef1d72"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:626087d6068df6d86e0d2eb5b29b733cc68d5121c307827ef1bc5dbfd02f6443"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:db9e9c643ad735741fa4256b57a99e332f68f9e9f4fc6ef66c4f8e097e56ba04"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:97b075ec81689095b98e5235d4514bba7537df8bcb0977fbe1a9c3aa42877b51"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-baseline"]
-checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:97b075ec81689095b98e5235d4514bba7537df8bcb0977fbe1a9c3aa42877b51"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:22c86a27800d94914d018d8262bf31ef5a03bfd8bc23a5f8307d155a1c912de1"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8ffecc05a3d57eca09b4de089b57a2d505594d3ca728feb4635c55d5b796a563"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:22c86a27800d94914d018d8262bf31ef5a03bfd8bc23a5f8307d155a1c912de1"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8ffecc05a3d57eca09b4de089b57a2d505594d3ca728feb4635c55d5b796a563"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64"]
-checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64-baseline"]
-checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:025d931cae3f68a4b21327c5c444cf607c355d74fac6d66ce66f9085dd59ceeb"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:b3b9eeae4f081f4ea3e64d1caecdaabf232db78f7eda259561088615e5255818"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64-baseline"]
-checksum = "sha256:025d931cae3f68a4b21327c5c444cf607c355d74fac6d66ce66f9085dd59ceeb"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:b3b9eeae4f081f4ea3e64d1caecdaabf232db78f7eda259561088615e5255818"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
