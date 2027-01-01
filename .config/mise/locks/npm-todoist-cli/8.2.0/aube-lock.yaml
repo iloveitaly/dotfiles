@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/cli':
-        specifier: 8.1.2
-        version: 8.1.2(supports-color@10.2.2)(type-fest@5.10.0)
+        specifier: 8.2.0
+        version: 8.2.0(supports-color@10.2.2)(type-fest@5.10.0)
 
 packages:
 
@@ -262,8 +262,8 @@ packages:
       zod:
         optional: true
 
-  '@todoist/cli@8.1.2':
-    resolution: {integrity: sha512-e6GIFUe/UZoRyzbHeI20soEtqAAr4MCMNyb6hw8iBtbkwOxBoLFsjQCY36oWGFEPHs/TqTIzD888SXxS57Z7iw==}
+  '@todoist/cli@8.2.0':
+    resolution: {integrity: sha512-xYzsU9rFfZUCYYUZxSwgffjlwyaJTZ6ZnzjSgBEXcI8x51Mlqey6pJHUVipch8TIPU9QWOabbOLi7vahj4313w==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
 
@@ -1262,7 +1262,7 @@ snapshots:
       open: 11.0.4
       zod: 4.6.7
 
-  '@todoist/cli@8.1.2(supports-color@10.2.2)(type-fest@5.10.0)':
+  '@todoist/cli@8.2.0(supports-color@10.2.2)(type-fest@5.10.0)':
     dependencies:
       '@napi-rs/keyring': 2.1.3
       '@pnpm/tabtab': 0.5.4(supports-color@10.2.2)

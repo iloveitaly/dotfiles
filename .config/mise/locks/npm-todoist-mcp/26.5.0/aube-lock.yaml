@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@todoist/mcp':
-        specifier: 26.4.3
-        version: 26.4.3(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)
+        specifier: 26.5.0
+        version: 26.5.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)
 
 packages:
 
@@ -73,8 +73,8 @@ packages:
       '@modelcontextprotocol/server': ^2.2.0
       zod: ^4.3.0
 
-  '@todoist/mcp@26.4.3':
-    resolution: {integrity: sha512-/MX0sdmksh92NtJkERHWagNEckyFNr6xX1+zJkJcEwTXoHQPgo2x53K8ARzSDOEH/aVHmi5w20zYKHG/6bBTbA==}
+  '@todoist/mcp@26.5.0':
+    resolution: {integrity: sha512-oE9oSHACIzQsT+XXYVnFG2YXX3fbq/o7gi5vXYTA6buHK5eA4bd/YzMYaTxz+DoL11sBqQNY5TFkvnZ0/ALuKg==}
     engines: {node: '>=24', npm: '>=11'}
     hasBin: true
     peerDependencies:
@@ -500,7 +500,7 @@ snapshots:
       '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
 
-  '@todoist/mcp@26.4.3(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)':
+  '@todoist/mcp@26.5.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/node@2.1.3(@modelcontextprotocol/server@2.6.0))(@modelcontextprotocol/server@2.6.0)(type-fest@5.10.0)':
     dependencies:
       '@modelcontextprotocol/ext-apps': 2.2.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(zod@4.6.7)
       '@modelcontextprotocol/node': 2.1.3(@modelcontextprotocol/server@2.6.0)
